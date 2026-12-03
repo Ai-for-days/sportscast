@@ -10,9 +10,15 @@ import { SIDEBAR_SPORTS, feedLeagueForSport } from '../src/lib/sportsbook-sports
 import { FEED_LEAGUES } from '../src/lib/odds-feed';
 
 test('a sport the feed does not carry maps to no league, never NFL', () => {
-  assert.equal(feedLeagueForSport('basketball/college-basketball'), null);
-  assert.equal(feedLeagueForSport('ice-hockey/nhl'), null);
+  assert.equal(feedLeagueForSport('tennis/tennis'), null);
+  assert.equal(feedLeagueForSport('ice-hockey/ahl'), null);
   assert.equal(feedLeagueForSport(''), null);
+});
+
+test('basketball and hockey map to their own lines-only leagues (DBD 2026-12-03)', () => {
+  assert.equal(feedLeagueForSport('basketball/nba'), 'nba');
+  assert.equal(feedLeagueForSport('basketball/college-basketball'), 'ncaa-basketball');
+  assert.equal(feedLeagueForSport('ice-hockey/nhl'), 'nhl');
 });
 
 test('each offered sport maps to its own league', () => {

@@ -91,9 +91,14 @@ export interface FeedSummary {
 const LAST_INGEST_WRITE_MS = 60_000;
 let lastIngestWritten: { at: number; source: LastIngest['source'] } | null = null;
 
-/** Test hook: forget the per-instance write throttle. */
+/** Finished-game cleanup: one full read of a league's summary per hour per instance. */
+const CLEANUP_EVERY_MS = 3600_000;
+const lastCleanupAt = new Map<string, number>();
+
+/** Test hook: forget the per-instance write throttles. */
 export function resetIngestThrottle(): void {
   lastIngestWritten = null;
+  lastCleanupAt.clear();
 }
 
 export interface LastIngest {
@@ -218,17 +223,28 @@ export interface IngestResult {
 export async function ingestFeed(payload: FeedPayload, now = Date.now(), redis: FeedRedis = getRedis()): Promise<IngestResult> {
   const result: IngestResult = { stored: 0, moved: 0, rejected: [] };
 
-  // Current summaries for every league touched, so each game merges with what we hold.
+  // Current summaries for the games this push touches, so each merges with
+  // what we hold. One command per league either way: HMGET of just those
+  // games, or (scraper pushes, once an hour per league per instance) the whole
+  // hash, so finished games can be dropped. Reading the whole hash on every
+  // push moved the full league each time, and college basketball's is large
+  // (2026-12-03).
   const leagues = [...new Set([...payload.games.map((g) => g.league), ...payload.seen.map((s) => s.league)])];
   const summaries = new Map<string, Record<string, FeedSummary>>();
+  const cleaned = new Set<string>();
   for (const league of leagues) {
-    const raw = ((await redis.hgetall(k.summary(league))) ?? {}) as Record<string, unknown>;
+    const ids = [...new Set([...payload.games.filter((g) => g.league === league).map((g) => g.id), ...payload.seen.filter((s) => s.league === league).map((s) => s.id)])];
+    const cleanup = payload.source === 'scraper' && now - (lastCleanupAt.get(league) ?? -Infinity) >= CLEANUP_EVERY_MS;
+    const raw = (cleanup
+      ? (await redis.hgetall(k.summary(league)))
+      : (await redis.hmget(k.summary(league), ...ids))) ?? {};
     const m: Record<string, FeedSummary> = {};
-    for (const [id, v] of Object.entries(raw)) {
+    for (const [id, v] of Object.entries(raw as Record<string, unknown>)) {
       const s = parse<FeedSummary>(v);
       if (s) m[id] = s;
     }
     summaries.set(league, m);
+    if (cleanup) cleaned.add(league);
   }
   const dirty = new Map<string, Record<string, string>>();
   const markDirty = (league: string, s: FeedSummary) => {
@@ -294,12 +310,10 @@ export async function ingestFeed(payload: FeedPayload, now = Date.now(), redis: 
   for (const [league, fields] of dirty) p.hset(k.summary(league), fields);
   for (const c of closes) p.set(k.close(c.feedId), JSON.stringify(c), { ex: CLOSE_OPEN_TTL });
   for (const o of opens) p.set(k.open(o.feedId), JSON.stringify(o), { ex: CLOSE_OPEN_TTL, nx: true });
-  // Finished games drop off the summary once the full scrape runs.
-  if (payload.source === 'scraper') {
-    for (const [league, m] of summaries) {
-      const old = Object.values(m).filter((s) => s.startTime < now - SUMMARY_KEEP_AFTER_START_MS).map((s) => s.id);
-      if (old.length) p.hdel(k.summary(league), ...old);
-    }
+  // Finished games drop off the summary on the hourly full read (above).
+  for (const league of cleaned) {
+    const old = Object.values(summaries.get(league)!).filter((s) => s.startTime < now - SUMMARY_KEEP_AFTER_START_MS).map((s) => s.id);
+    if (old.length) p.hdel(k.summary(league), ...old);
   }
   const last: LastIngest = { at: now, source: payload.source, games: payload.games.length, stored: result.stored, rejected: result.rejected.length };
   const lastDue = !lastIngestWritten || lastIngestWritten.source !== payload.source || result.rejected.length > 0
@@ -309,6 +323,7 @@ export async function ingestFeed(payload: FeedPayload, now = Date.now(), redis: 
   if (result.rejected.length) p.ltrim(k.rejected, 0, REJECTED_KEEP - 1);
   await p.exec();
   if (lastDue) lastIngestWritten = { at: now, source: payload.source };
+  for (const league of cleaned) lastCleanupAt.set(league, now);
   return result;
 }
 
@@ -361,6 +376,24 @@ export async function getFeedSummary(league: string, id: string): Promise<FeedSu
     return parse<FeedSummary>(await getRedis().hget(k.summary(league), id));
   } catch {
     return null;
+  }
+}
+
+/**
+ * Many games at once, in input order, in ONE MGET (2026-12-03). The sidebar
+ * used to call getFeedGame per game, one command each; college basketball
+ * lists 100+ games. Null where a game is not stored.
+ */
+export async function getFeedGames(ids: readonly string[]): Promise<({ game: FeedGame & { receivedAt?: number }; live: (FeedGame & { receivedAt?: number }) | null } | null)[]> {
+  if (!ids.length) return [];
+  try {
+    const raw = (await getRedis().mget(...ids.flatMap((id) => [k.game(id), k.live(id)]))) as unknown[];
+    return ids.map((_, i) => {
+      const g = parse<FeedGame & { receivedAt?: number }>(raw[2 * i]);
+      return g ? { game: g, live: parse<FeedGame & { receivedAt?: number }>(raw[2 * i + 1]) } : null;
+    });
+  } catch {
+    return ids.map(() => null);
   }
 }
 

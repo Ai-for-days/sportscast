@@ -32,10 +32,11 @@ export const SIDEBAR_SPORTS: readonly SidebarSport[] = [
   // The feed stores MLS and NWSL together under 'mls' (see FeedGame.league),
   // so they are one entry, labeled like the MLS & Soccer Weatherboard.
   { name: 'MLS & Soccer', path: 'soccer/north-america/united-states/mls', icon: '⚽', league: 'mls' },
+  // Lines only (DBD 2026-12-03): main lines from the scraper, no weather.
+  { name: 'NBA', path: 'basketball/nba', icon: '🏀', league: 'nba' },
+  { name: 'College Basketball', path: 'basketball/college-basketball', icon: '🏀', league: 'ncaa-basketball' },
+  { name: 'NHL', path: 'ice-hockey/nhl', icon: '🏒', league: 'nhl' },
   // Listed, no odds in the feed yet.
-  { name: 'College Basketball', path: 'basketball/college-basketball', icon: '🏀', league: null },
-  { name: 'NBA', path: 'basketball/nba', icon: '🏀', league: null },
-  { name: 'NHL', path: 'ice-hockey/nhl', icon: '🏒', league: null },
   { name: 'AHL', path: 'ice-hockey/ahl', icon: '🏒', league: null },
   { name: 'UFC / MMA', path: 'mma/ufc', icon: '🥊', league: null },
   { name: 'Boxing', path: 'boxing/boxing', icon: '🥊', league: null },

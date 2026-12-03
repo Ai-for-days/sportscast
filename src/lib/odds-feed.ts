@@ -69,7 +69,7 @@ export interface FeedCompetitor {
 
 export interface FeedGame {
   id: string;
-  /** The site's league key: nfl, ncaa-football, mlb, mls (MLS and NWSL). */
+  /** The site's league key: nfl, ncaa-football, mlb, mls (MLS and NWSL), or a lines-only league (nba, ncaa-basketball, nhl). */
   league: string;
   leagueName?: string | null;
   sportPath?: string | null;
@@ -101,7 +101,18 @@ export interface FeedPayload {
   seen: FeedSeen[];
 }
 
-export const FEED_LEAGUES = ['nfl', 'ncaa-football', 'mlb', 'mls'] as const;
+/** The outdoor leagues: Weatherboards, weather wagers, ESPN schedule matching. */
+export const WEATHER_FEED_LEAGUES = ['nfl', 'ncaa-football', 'mlb', 'mls'] as const;
+/**
+ * Indoor leagues carried for sportsbook LINES only (DBD 2026-12-03: "yes" to
+ * basketball and hockey lines on the Place a Bet sidebar). No Weatherboard,
+ * no weather wagers (indoors), no ESPN schedule match, no rotation numbers.
+ * The scraper sends their main lines only, pre-game only (no live pusher), to
+ * keep the database cost down.
+ */
+export const LINES_ONLY_LEAGUES = ['nba', 'ncaa-basketball', 'nhl'] as const;
+export const FEED_LEAGUES = [...WEATHER_FEED_LEAGUES, ...LINES_ONLY_LEAGUES] as const;
+export type FeedLeague = (typeof FEED_LEAGUES)[number];
 
 const LIMITS = {
   games: 400,

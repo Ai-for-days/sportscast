@@ -87,7 +87,7 @@ test('a suspended outcome is left out of the hold', () => {
 });
 
 test('payload validation drops bad games but keeps good ones', () => {
-  const r = parseFeedPayload({ v: 1, source: 'scraper', sentAt: 1, games: [game(), { id: 'x', league: 'cricket' }], seen: [{ id: '1', league: 'nfl' }, { id: '2', league: 'nba' }] });
+  const r = parseFeedPayload({ v: 1, source: 'scraper', sentAt: 1, games: [game(), { id: 'x', league: 'cricket' }], seen: [{ id: '1', league: 'nfl' }, { id: '2', league: 'cricket' }] });
   assert.ok(r.ok);
   if (!r.ok) return;
   assert.equal(r.value.payload.games.length, 1);

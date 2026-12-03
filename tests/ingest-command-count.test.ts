@@ -112,3 +112,29 @@ describe('what the cuts keep', () => {
     assert.equal(lastWrites(), 5, 'refused games are always recorded');
   });
 });
+
+describe('summary reads (2026-12-03): only the games in the push, full hash once an hour', () => {
+  it('reads with HMGET between hourly cleanups, and the cleanup still drops finished games', async () => {
+    resetIngestThrottle();
+    const r = new FakeRedis();
+    const t0 = KICK - 3 * 86400_000;
+    // A finished game already in the summary.
+    r.hashes.set('oddsfeed:summary:nfl', new Map([['old', JSON.stringify({ id: 'old', league: 'nfl', startTime: t0 - 3 * 86400_000, seenAt: t0 - 3 * 86400_000 })]]));
+    const reads = () => r.calls.filter((c) => c.key === 'oddsfeed:summary:nfl' && (c.cmd === 'hgetall' || c.cmd === 'hmget')).map((c) => c.cmd);
+    await ingestFeed(payload([game('g', -3)], 'scraper'), t0, r as any);
+    assert.deepEqual(reads(), ['hgetall']);
+    assert.equal(r.hashes.get('oddsfeed:summary:nfl')!.has('old'), false, 'finished game dropped');
+    r.hashes.get('oddsfeed:summary:nfl')!.set('old2', JSON.stringify({ id: 'old2', league: 'nfl', startTime: t0 - 3 * 86400_000, seenAt: 0 }));
+    await ingestFeed(payload([game('g', -4)], 'scraper'), t0 + 15 * MIN, r as any);
+    await ingestFeed(payload([game('g', -5, 'main')], 'live'), t0 + 16 * MIN, r as any);
+    assert.deepEqual(reads(), ['hgetall', 'hmget', 'hmget']);
+    assert.ok(r.hashes.get('oddsfeed:summary:nfl')!.has('old2'), 'kept until the next hourly cleanup');
+    // The merge still sees the stored summary: fullAt from the scrape survives the live push.
+    const g = JSON.parse(String(r.hashes.get('oddsfeed:summary:nfl')!.get('g')));
+    assert.equal(g.fullAt, t0 + 15 * MIN);
+    assert.equal(g.lines.spreadHome.point, -4);
+    await ingestFeed(payload([game('g', -6)], 'scraper'), t0 + 61 * MIN, r as any);
+    assert.equal(reads().at(-1), 'hgetall');
+    assert.equal(r.hashes.get('oddsfeed:summary:nfl')!.has('old2'), false);
+  });
+});

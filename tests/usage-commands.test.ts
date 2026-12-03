@@ -32,7 +32,7 @@ export const EXPECTED = {
   weatherboardCold: 131, // before the cuts: 168
   weatherboardWarm: 53, // before the cuts: 90
   balancePoll: 3,
-  sportsbookGames: 23,
+  sportsbookGames: 18, // 23 until 2026-12-03 (one MGET for every game instead of one per game)
   wagersViewData: 6, // before the cuts: 68
   wagersByDate: 2, // before the cuts: 11
   lockExpired: 18, // before the cuts: 81

@@ -1,6 +1,6 @@
 import type { APIRoute } from 'astro';
-import { getFeedSummaries, getFeedGame } from '../../../lib/odds-feed-store';
-import type { FeedGame } from '../../../lib/odds-feed';
+import { getFeedSummaries, getFeedGames } from '../../../lib/odds-feed-store';
+import { LINES_ONLY_LEAGUES, type FeedGame } from '../../../lib/odds-feed';
 import { feedLeagueForSport } from '../../../lib/sportsbook-sports';
 import { getGameLines } from '../../../lib/sportsbook-odds';
 import { getPublicRotationPairs } from '../../../lib/public-rotations';
@@ -85,7 +85,8 @@ export const GET: APIRoute = async ({ url }) => {
     // Scores, from the same ESPN schedule the Weatherboard reads. Any failure
     // just means no scores; the prices still show.
     let scores = new Map<string, SidebarScore>();
-    if (summaries.some((s) => s.startTime <= now)) {
+    const linesOnly = (LINES_ONLY_LEAGUES as readonly string[]).includes(league);
+    if (!linesOnly && summaries.some((s) => s.startTime <= now)) {
       try {
         const sched = await getScheduleGames(league as SiteLeague, 1, undefined, { lite: true });
         scores = scoresByFeedId(league, sched.games, summaries);
@@ -107,8 +108,10 @@ export const GET: APIRoute = async ({ url }) => {
       summaries.map((s) => ({ homeTeam: s.home, awayTeam: s.away, kickoffUTC: new Date(s.startTime).toISOString() })),
     );
 
+    // Every game's stored copy in one MGET, not one read per game.
+    const fullGames = await getFeedGames(summaries.map((s) => s.id));
     for (const [idx, summary] of summaries.entries()) {
-      const fullGame = await getFeedGame(summary.id);
+      const fullGame = fullGames[idx];
       const allMarkets = fullGame ? extractAllMarketGroups(fullGame.game) : {};
 
       // Stored lines are already-parsed GameLines numbers (odds-feed.ts

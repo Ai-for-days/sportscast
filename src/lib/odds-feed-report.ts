@@ -13,7 +13,7 @@
 import { getScheduleGames } from './league-schedule';
 import { getFeedSummaries, type FeedSummary } from './odds-feed-store';
 import { matchFeedGame } from './odds-feed-match';
-import { FEED_LEAGUES } from './odds-feed';
+import { WEATHER_FEED_LEAGUES } from './odds-feed';
 import { chooseFeedLines } from './odds-source';
 
 export interface LeagueMatchReport {
@@ -31,7 +31,8 @@ export interface LeagueMatchReport {
 export async function buildMatchReport(windowDays = 3): Promise<LeagueMatchReport[]> {
   const now = Date.now();
   return Promise.all(
-    FEED_LEAGUES.map(async (league): Promise<LeagueMatchReport> => {
+    // Lines-only leagues (basketball, hockey) have no ESPN schedule to match against.
+    WEATHER_FEED_LEAGUES.map(async (league): Promise<LeagueMatchReport> => {
       try {
         const [{ games }, feed] = await Promise.all([
           getScheduleGames(league as any, windowDays, undefined, { lite: true }),
