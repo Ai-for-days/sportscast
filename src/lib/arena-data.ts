@@ -12,13 +12,16 @@
 // from those addresses. Data lives in src/data/arenas.json.
 
 import arenasJson from '../data/arenas.json';
+import collegeArenasJson from '../data/college-arenas.json';
 import { buildLocationSlug } from './slug-utils';
 
-export type ArenaLeague = 'nba' | 'nhl';
+export type ArenaLeague = 'nba' | 'nhl' | 'ncaab';
 
 export interface ArenaTeam {
   league: ArenaLeague;
   name: string;
+  /** College only: the other names sportsbooks use for the school ("CS Bakersfield", "VCU"). */
+  aliases?: string[];
 }
 
 export interface Arena {
@@ -38,7 +41,7 @@ export interface Arena {
 interface ArenaRow {
   id: string;
   name: string;
-  teams: [string, string][];
+  teams: ([string, string] | [string, string, string[]])[];
   street: string;
   city: string;
   state: string;
@@ -48,10 +51,14 @@ interface ArenaRow {
   lon: number;
 }
 
-export const ARENAS: readonly Arena[] = (arenasJson as ArenaRow[]).map((r) => ({
+// College arenas (2026-12-03): names and cities from ESPN's team list, street,
+// ZIP and coordinates geocoded from OpenStreetMap. Street is '' where the map
+// has none. A college team that plays in an NBA/NHL arena is listed on that
+// arena's row in arenas.json instead.
+export const ARENAS: readonly Arena[] = ([...(arenasJson as ArenaRow[]), ...(collegeArenasJson as ArenaRow[])]).map((r) => ({
   id: r.id,
   name: r.name,
-  teams: r.teams.map(([league, name]) => ({ league: league as ArenaLeague, name })),
+  teams: r.teams.map(([league, name, aliases]) => ({ league: league as ArenaLeague, name, ...(aliases ? { aliases } : {}) })),
   street: r.street,
   city: r.city,
   state: r.state,
@@ -61,10 +68,10 @@ export const ARENAS: readonly Arena[] = (arenasJson as ArenaRow[]).map((r) => ({
   lon: r.lon,
 }));
 
-export const ARENA_LEAGUE_NAMES: Record<ArenaLeague, string> = { nba: 'NBA', nhl: 'NHL' };
+export const ARENA_LEAGUE_NAMES: Record<ArenaLeague, string> = { nba: 'NBA', nhl: 'NHL', ncaab: 'College Basketball' };
 
 /** The odds-feed league each arena league's games are stored under. */
-export const ARENA_FEED_LEAGUE: Record<ArenaLeague, 'nba' | 'nhl'> = { nba: 'nba', nhl: 'nhl' };
+export const ARENA_FEED_LEAGUE: Record<ArenaLeague, 'nba' | 'nhl' | 'ncaa-basketball'> = { nba: 'nba', nhl: 'nhl', ncaab: 'ncaa-basketball' };
 
 export function getArenaById(id: string): Arena | undefined {
   return ARENAS.find((a) => a.id === id);
@@ -84,7 +91,8 @@ export function arenaHref(a: Pick<Arena, 'id'>): string {
 
 export function arenaAddressLine(a: Arena): string {
   // Bell Centre: sources disagree on its postal code, so none is shown (2026-12-03).
-  return `${a.street}, ${a.city}, ${a.state}${a.zip ? ` ${a.zip}` : ''}${a.country === 'CA' ? ', Canada' : ''}`;
+  // Some college arenas have no street on the map: city and state only.
+  return `${a.street ? `${a.street}, ` : ''}${a.city}, ${a.state}${a.zip ? ` ${a.zip}` : ''}${a.country === 'CA' ? ', Canada' : ''}`;
 }
 
 /** The site's ZIP weather page for a US arena (where open weather wagers for the city show). Null in Canada. */
@@ -97,12 +105,34 @@ export function arenaMapUrl(a: Arena): string {
   return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${a.name}, ${arenaAddressLine(a)}`)}`;
 }
 
+/** Lower case, no ranking ("(#19)"), no punctuation, "saint"/"state" shortened. */
+export function normalizeSchool(s: string): string {
+  return s
+    .toLowerCase()
+    .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+    .replace(/\(#\d+\)/g, ' ')
+    .replace(/&/g, ' and ')
+    .replace(/['’.]/g, '')
+    .replace(/[^a-z0-9]+/g, ' ')
+    .replace(/\bsaint\b/g, 'st')
+    .replace(/\bstate\b/g, 'st')
+    .replace(/\buniversity\b/g, 'u')
+    .trim();
+}
+
 /**
- * Does a feed (sportsbook) team name belong to this team? The feed and the arena
- * list can differ on the city part ("LA Clippers" / "Los Angeles Clippers"),
- * never on the nickname, and nicknames are unique within each league. Pure.
+ * Does a feed (sportsbook) team name belong to this team? Pro teams: the feed
+ * and the arena list can differ on the city part ("LA Clippers" / "Los Angeles
+ * Clippers"), never on the nickname, and nicknames are unique within each
+ * league. College: the feed gives the school only, often with a ranking, so it
+ * must equal the school or one of its known aliases (nicknames repeat). Pure.
  */
 export function feedTeamMatches(feedName: string, team: ArenaTeam): boolean {
+  if (!feedName) return false;
+  if (team.league === 'ncaab') {
+    const n = normalizeSchool(feedName);
+    return !!n && (team.aliases ?? []).some((a) => normalizeSchool(a) === n);
+  }
   const nick = (s: string) => s.trim().toLowerCase().split(/\s+/).pop() ?? '';
-  return !!feedName && nick(feedName) === nick(team.name);
+  return nick(feedName) === nick(team.name);
 }

@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
 import { CountingRedis, strict } from './helpers/counting-redis';
 import { NOW, forecastAt, forecastKey } from './helpers/usage-fixtures';
 import { bootAstro, type AstroHarness } from './helpers/astro-render';
-import { ARENAS, arenasByLeague, arenaAddressLine, arenaZipUrl, feedTeamMatches, getArenaById } from '../src/lib/arena-data';
+import { ARENAS, arenasByLeague, arenaAddressLine, arenaZipUrl, feedTeamMatches, getArenaById, normalizeSchool } from '../src/lib/arena-data';
 import { venues } from '../src/lib/venue-data';
 import { buildPagesShard } from '../src/lib/seo/sitemap-shards';
 
@@ -20,11 +20,13 @@ describe('arena data', () => {
     assert.equal(new Set(ARENAS.map((a) => a.id)).size, ARENAS.length, 'ids unique');
   });
 
-  it('every arena has a street address and coordinates inside North America', () => {
+  it('every arena has a city, state and coordinates inside North America or Hawaii (and pro arenas a street)', () => {
     for (const a of ARENAS) {
-      assert.ok(a.street && a.city && a.state, a.id);
-      assert.ok(a.lat > 24 && a.lat < 60 && a.lon > -130 && a.lon < -60, `${a.id} ${a.lat},${a.lon}`);
-      if (a.country === 'US') assert.match(a.zip, /^\d{5}$/, a.id);
+      assert.ok(a.city && a.state, a.id);
+      if (a.teams.some((t) => t.league !== 'ncaab')) assert.ok(a.street, a.id);
+      assert.ok((a.lat > 24 && a.lat < 60 && a.lon > -130 && a.lon < -60) || (a.state === 'HI' && a.lat > 18 && a.lon > -161), `${a.id} ${a.lat},${a.lon}`);
+      if (a.country === 'US' && a.teams.some((t) => t.league !== 'ncaab')) assert.match(a.zip, /^\d{5}$/, a.id);
+      if (a.zip && a.country === 'US') assert.match(a.zip, /^\d{5}$/, a.id);
     }
   });
 
@@ -58,6 +60,38 @@ describe('arena data', () => {
     assert.ok(!feedTeamMatches('', blazers));
   });
 
+  it('college: 350+ schools, each once', () => {
+    const teams = ARENAS.flatMap((a) => a.teams.filter((t) => t.league === 'ncaab').map((t) => t.name));
+    assert.ok(teams.length >= 350, String(teams.length));
+    assert.equal(new Set(teams).size, teams.length);
+  });
+
+  it('college: every school name seen on the board on 2026-12-03 finds exactly one team', () => {
+    const seen = ['Vermont', 'Princeton', 'Indiana (#19)', 'Western Illinois', 'Le Moyne College', 'Binghamton', 'Virginia Commonwealth',
+      'Coppin State', 'Elon', 'James Madison', 'North Florida', 'South Dakota', 'Wisconsin Green Bay', 'Northern Illinois', 'Howard',
+      'Grambling', 'Northern Colorado', 'Idaho', 'Arkansas State', 'Missouri State', 'Northern Arizona', 'Montana', 'North Dakota State',
+      'UC Davis', 'Nicholls State', 'UT Rio Grande Valley', 'Southern Illinois', 'Washington State', 'Wisconsin Milwaukee', 'Wright State',
+      'Southern Utah', 'Idaho State', 'Utah Tech', 'Weber State', 'CS Bakersfield', 'UC Santa Barbara', 'CS Northridge', 'Cal Poly',
+      'Portland State', 'Eastern Washington', 'CS Fullerton', 'Sacramento State', 'UC Irvine', 'UC Riverside', 'Long Beach State',
+      'Utah Valley', 'UC San Diego', 'California Baptist'];
+    const college = ARENAS.flatMap((a) => a.teams.filter((t) => t.league === 'ncaab'));
+    for (const name of seen) {
+      const hits = college.filter((t) => feedTeamMatches(name, t)).map((t) => t.name);
+      assert.equal(hits.length, 1, `${name}: ${hits.join(', ')}`);
+    }
+    assert.ok(!feedTeamMatches('Indiana State', college.find((t) => t.name === 'Indiana Hoosiers')!));
+  });
+
+  it('college: no alias points at two schools', () => {
+    const owner = new Map<string, string>();
+    for (const t of ARENAS.flatMap((a) => a.teams.filter((x) => x.league === 'ncaab'))) {
+      for (const al of new Set((t.aliases ?? []).map(normalizeSchool))) {
+        assert.ok(!owner.has(al) || owner.get(al) === t.name, `${al}: ${owner.get(al)} / ${t.name}`);
+        owner.set(al, t.name);
+      }
+    }
+  });
+
   it('the sitemap lists the arena index and every arena page', () => {
     const locs = buildPagesShard().map((e) => e.loc);
     assert.ok(locs.some((l) => l.endsWith('/venues/arenas')));
@@ -83,13 +117,14 @@ describe('arena pages render', () => {
     (globalThis as any).fetch = realFetch;
   });
 
-  it('the index lists both leagues', async () => {
+  it('the index lists all three leagues', async () => {
     setRedis(strict(new CountingRedis()));
     const res = await h.render('/src/pages/venues/arenas/index.astro', 'https://wageronweather.com/venues/arenas', { params: {} });
     const html = await res.text();
     assert.equal(res.status, 200);
     assert.ok(html.includes('NBA Arenas') && html.includes('NHL Arenas'));
     assert.ok(html.includes('Xfinity Mobile Arena') && html.includes('Canada Life Centre'));
+    assert.ok(html.includes('College Basketball Arenas') && html.includes('Rupp Arena'));
   });
 
   it('an arena page: address, the indoor note, the forecast and the next home game with its Bovada line', async () => {
@@ -114,6 +149,26 @@ describe('arena pages render', () => {
     assert.ok(html.includes('+180 / -220'));
     assert.ok(html.includes('BOS -5.5 (-110)'));
     assert.ok(html.includes('7-Day Weather Outside TD Garden'));
+  });
+
+  it('a college arena page finds its game under the board name with a ranking', async () => {
+    const a = getArenaById('simon-skjodt-assembly-hall')!;
+    const r = new CountingRedis();
+    r.kv.set(forecastKey(a.lat, a.lon), JSON.stringify(forecastAt(a.lat, a.lon)));
+    const game = {
+      id: '2', league: 'ncaa-basketball', startTime: NOW + 20 * 3600_000, description: 'Western Illinois @ Indiana (#19)',
+      home: 'Indiana (#19)', away: 'Western Illinois', homeShort: null, awayShort: null,
+      lines: { moneylineAway: null, moneylineHome: null, spreadHome: { point: -24.5, price: -110 }, spreadAway: { point: 24.5, price: -110 }, total: { point: 148.5, overPrice: -110, underPrice: -110 }, live: false },
+      liveLines: null, marketCount: 2, groups: [], fullAt: NOW - 60_000, seenAt: NOW - 60_000, liveAt: null, liveSeenAt: null,
+    };
+    r.hashes.set('oddsfeed:summary:ncaa-basketball', new Map([['2', JSON.stringify(game)]]));
+    setRedis(strict(r));
+    const res = await h.render('/src/pages/venues/arenas/[id].astro', `https://wageronweather.com/venues/arenas/${a.id}`, { params: { id: a.id } });
+    const html = await res.text();
+    assert.equal(res.status, 200);
+    assert.ok(html.includes('Indiana Hoosiers') && html.includes('College Basketball'));
+    assert.ok(html.includes('Western Illinois @ Indiana (#19)'));
+    assert.ok(html.includes('Indoor arena'));
   });
 
   it('an unknown arena redirects to the index', async () => {

@@ -8,13 +8,23 @@ import { VENUE_PAGE_CACHE_CONTROL } from '../../../lib/cache-headers';
 
 export const prerender = false;
 
-const sections: { league: ArenaLeague; logoUrl: string }[] = [
+const sections: { league: ArenaLeague; logoUrl: string | null }[] = [
   { league: 'nba', logoUrl: 'https://a.espncdn.com/i/teamlogos/leagues/500/nba.png' },
   { league: 'nhl', logoUrl: 'https://a.espncdn.com/i/teamlogos/leagues/500/nhl.png' },
+  { league: 'ncaab', logoUrl: null },
 ];
 
-const title = 'NBA & NHL Arena Weather, Addresses and Lines';
-const description = `Addresses, weather and betting lines for all ${ARENAS.length} NBA and NHL arenas. Every game is indoors, but you can still bet on the weather outside.`;
+// College: 360+ schools, so grouped by state.
+const collegeByState = new Map<string, ReturnType<typeof arenasByLeague>>();
+for (const a of arenasByLeague('ncaab')) {
+  const list = collegeByState.get(a.state) ?? [];
+  list.push(a);
+  collegeByState.set(a.state, list);
+}
+const collegeStates = [...collegeByState.keys()].sort();
+
+const title = 'NBA, NHL & College Basketball Arena Weather, Addresses and Lines';
+const description = `Addresses, weather and betting lines for all ${ARENAS.length} NBA, NHL and college basketball arenas. Every game is indoors, but you can still bet on the weather outside.`;
 const jsonLd = [getBreadcrumbSchema([{ name: 'Home', url: '/' }, { name: 'Venues', url: '/venues' }, { name: 'Arenas', url: '/venues/arenas' }])];
 
 Astro.response.headers.set('Cache-Control', VENUE_PAGE_CACHE_CONTROL);
@@ -23,17 +33,36 @@ Astro.response.headers.set('Cache-Control', VENUE_PAGE_CACHE_CONTROL);
 <BaseLayout title={title} description={description} jsonLd={jsonLd}>
   <div class="mx-auto max-w-5xl px-4 py-6">
     <Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: 'Venues', href: '/venues' }, { label: 'Arenas' }]} />
-    <h1 class="mt-3 text-3xl font-bold text-text dark:text-text-dark">NBA &amp; NHL Arenas</h1>
+    <h1 class="mt-3 text-3xl font-bold text-text dark:text-text-dark">NBA, NHL &amp; College Basketball Arenas</h1>
     <p class="mt-2 text-text-muted dark:text-text-dark-muted">
       Every arena is indoors, so the weather does not affect the game. You can still bet on the weather in each arena's city.
     </p>
+    <nav class="mt-3 flex gap-4 text-sm font-semibold">
+      {sections.map(({ league }) => <a href={`#${league}`} class="text-field hover:underline dark:text-field-light">{ARENA_LEAGUE_NAMES[league]}</a>)}
+    </nav>
 
     {sections.map(({ league, logoUrl }) => (
       <section id={league} class="mt-8">
         <h2 class="flex items-center gap-2 text-xl font-bold text-text dark:text-text-dark">
-          <img src={logoUrl} alt="" width="28" height="28" loading="lazy" decoding="async" class="h-7 w-7 object-contain" />
+          {logoUrl ? <img src={logoUrl} alt="" width="28" height="28" loading="lazy" decoding="async" class="h-7 w-7 object-contain" /> : <span aria-hidden="true">🏀</span>}
           {ARENA_LEAGUE_NAMES[league]} Arenas
         </h2>
+        {league === 'ncaab' ? (
+          collegeStates.map((st) => (
+            <div class="mt-4">
+              <h3 class="text-sm font-bold uppercase tracking-wide text-text-muted dark:text-text-dark-muted">{st}</h3>
+              <div class="mt-2 grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
+                {collegeByState.get(st)!.map((a) => (
+                  <a href={arenaHref(a)} class="rounded-lg border border-border bg-surface px-3 py-2 text-sm hover:border-field/30 dark:border-border-dark dark:bg-surface-dark-alt">
+                    <span class="block font-semibold text-text dark:text-text-dark">{a.teams.find((t) => t.league === league)?.name}</span>
+                    <span class="block truncate text-text dark:text-text-dark">{a.name}</span>
+                    <span class="block truncate text-xs text-text-muted dark:text-text-dark-muted">{a.city}</span>
+                  </a>
+                ))}
+              </div>
+            </div>
+          ))
+        ) : (
         <div class="mt-3 grid gap-2 sm:grid-cols-2">
           {arenasByLeague(league).map((a) => (
             <a href={arenaHref(a)} class="rounded-lg border border-border bg-surface px-3 py-2 text-sm hover:border-field/30 dark:border-border-dark dark:bg-surface-dark-alt">
@@ -43,6 +72,7 @@ Astro.response.headers.set('Cache-Control', VENUE_PAGE_CACHE_CONTROL);
             </a>
           ))}
         </div>
+        )}
       </section>
     ))}
   </div>

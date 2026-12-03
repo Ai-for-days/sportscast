@@ -56,8 +56,9 @@ for (const team of arena.teams) {
 homeGames.sort((a, b) => a.s.startTime - b.s.startTime);
 const nextGames = homeGames.slice(0, 6);
 
+// College: other schools in the same state; pro: the rest of the league.
 const related = arena.teams
-  .flatMap((t) => arenasByLeague(t.league))
+  .flatMap((t) => arenasByLeague(t.league).filter((a) => t.league !== 'ncaab' || a.state === arena.state))
   .filter((a, i, all) => a.id !== arena.id && all.findIndex((b) => b.id === a.id) === i)
   .slice(0, 8);
 
@@ -196,7 +197,7 @@ Astro.response.headers.set('Cache-Control', VENUE_PAGE_CACHE_CONTROL);
             </a>
           ))}
         </div>
-        <a href="/venues/arenas" class="mt-4 inline-block text-sm font-semibold text-field hover:underline dark:text-field-light">← All NBA &amp; NHL arenas</a>
+        <a href="/venues/arenas" class="mt-4 inline-block text-sm font-semibold text-field hover:underline dark:text-field-light">← All arenas</a>
       </section>
     )}
   </div>

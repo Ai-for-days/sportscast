@@ -268,6 +268,15 @@
    [
     "nba",
     "Memphis Grizzlies"
+   ],
+   [
+    "ncaab",
+    "Memphis Tigers",
+    [
+     "MEM",
+     "Memphis",
+     "Memphis Tigers"
+    ]
    ]
   ],
   "street": "191 Beale St",
@@ -302,6 +311,15 @@
    [
     "nba",
     "Milwaukee Bucks"
+   ],
+   [
+    "ncaab",
+    "Marquette Golden Eagles",
+    [
+     "MARQ",
+     "Marquette",
+     "Marquette Golden Eagles"
+    ]
    ]
   ],
   "street": "1111 Vel R. Phillips Ave",
@@ -543,6 +561,15 @@
    [
     "nhl",
     "Washington Capitals"
+   ],
+   [
+    "ncaab",
+    "Georgetown Hoyas",
+    [
+     "GTWN",
+     "Georgetown",
+     "Georgetown Hoyas"
+    ]
    ]
   ],
   "street": "601 F St NW",
@@ -611,6 +638,16 @@
    [
     "nhl",
     "Carolina Hurricanes"
+   ],
+   [
+    "ncaab",
+    "NC State Wolfpack",
+    [
+     "NC State",
+     "NC State Wolfpack",
+     "NCSU",
+     "North Carolina State"
+    ]
    ]
   ],
   "street": "1400 Edwards Mill Rd",
@@ -730,6 +767,15 @@
    [
     "nhl",
     "New Jersey Devils"
+   ],
+   [
+    "ncaab",
+    "Seton Hall Pirates",
+    [
+     "HALL",
+     "Seton Hall",
+     "Seton Hall Pirates"
+    ]
    ]
   ],
   "street": "25 Lafayette St",

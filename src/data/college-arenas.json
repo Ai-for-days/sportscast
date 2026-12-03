@@ -1,0 +1,8034 @@
+[
+ {
+  "id": "abessinio-court-at-eleanor-r-baldwin-arena",
+  "name": "Abessinio Court at Eleanor R. Baldwin Arena",
+  "teams": [
+   [
+    "ncaab",
+    "Florida Atlantic Owls",
+    [
+     "FAU",
+     "Florida Atlantic",
+     "Florida Atlantic Owls"
+    ]
+   ]
+  ],
+  "street": "",
+  "city": "Boca Raton",
+  "state": "FL",
+  "zip": "",
+  "country": "US",
+  "lat": 26.3587,
+  "lon": -80.0831
+ },
+ {
+  "id": "addition-financial-arena",
+  "name": "Addition Financial Arena",
+  "teams": [
+   [
+    "ncaab",
+    "UCF Knights",
+    [
+     "Central Florida",
+     "UCF",
+     "UCF Knights"
+    ]
+   ]
+  ],
+  "street": "12777 Gemini Boulevard North",
+  "city": "Orlando",
+  "state": "FL",
+  "zip": "32816",
+  "country": "US",
+  "lat": 28.6073,
+  "lon": -81.1973
+ },
+ {
+  "id": "al-lawson-center",
+  "name": "Al Lawson Center",
+  "teams": [
+   [
+    "ncaab",
+    "Florida A&M Rattlers",
+    [
+     "FAMU",
+     "Florida A and M",
+     "Florida A&M",
+     "Florida A&M Rattlers"
+    ]
+   ]
+  ],
+  "street": "",
+  "city": "Tallahassee",
+  "state": "FL",
+  "zip": "",
+  "country": "US",
+  "lat": 30.4381,
+  "lon": -84.2809
+ },
+ {
+  "id": "alaska-airlines-arena",
+  "name": "Alaska Airlines Arena",
+  "teams": [
+   [
+    "ncaab",
+    "Washington Huskies",
+    [
+     "WASH",
+     "Washington",
+     "Washington Huskies"
+    ]
+   ]
+  ],
+  "street": "3870 Montlake Boulevard Northeast",
+  "city": "Seattle",
+  "state": "WA",
+  "zip": "98195",
+  "country": "US",
+  "lat": 47.6522,
+  "lon": -122.3021
+ },
+ {
+  "id": "alex-g-spanos-center",
+  "name": "Alex G. Spanos Center",
+  "teams": [
+   [
+    "ncaab",
+    "Pacific Tigers",
+    [
+     "PAC",
+     "Pacific",
+     "Pacific Tigers"
+    ]
+   ]
+  ],
+  "street": "",
+  "city": "Stockton",
+  "state": "CA",
+  "zip": "95204",
+  "country": "US",
+  "lat": 37.9767,
+  "lon": -121.3151
+ },
+ {
+  "id": "alico-arena",
+  "name": "Alico Arena",
+  "teams": [
+   [
+    "ncaab",
+    "Florida Gulf Coast Eagles",
+    [
+     "FGCU",
+     "Florida Gulf Coast",
+     "Florida Gulf Coast Eagles"
+    ]
+   ]
+  ],
+  "street": "12181 FGCU Lake Parkway East",
+  "city": "Fort Myers",
+  "state": "FL",
+  "zip": "33965",
+  "country": "US",
+  "lat": 26.4711,
+  "lon": -81.7646
+ },
+ {
+  "id": "allen-arena",
+  "name": "Allen Arena",
+  "teams": [
+   [
+    "ncaab",
+    "Lipscomb Bisons",
+    [
+     "LIP",
+     "Lipscomb",
+     "Lipscomb Bisons"
+    ]
+   ]
+  ],
+  "street": "",
+  "city": "Nashville",
+  "state": "TN",
+  "zip": "37204",
+  "country": "US",
+  "lat": 36.1038,
+  "lon": -86.7989
+ },
+ {
+  "id": "allen-fieldhouse",
+  "name": "Allen Fieldhouse",
+  "teams": [
+   [
+    "ncaab",
+    "Kansas Jayhawks",
+    [
+     "KU",
+     "Kansas",
+     "Kansas Jayhawks"
+    ]
+   ]
+  ],
+  "street": "1651 Naismith Drive",
+  "city": "Lawrence",
+  "state": "KS",
+  "zip": "66045",
+  "country": "US",
+  "lat": 38.9543,
+  "lon": -95.2528
+ },
+ {
+  "id": "alumni-hall",
+  "name": "Alumni Hall",
+  "teams": [
+   [
+    "ncaab",
+    "Navy Midshipmen",
+    [
+     "NAVY",
+     "Navy",
+     "Navy Midshipmen"
+    ]
+   ]
+  ],
+  "street": "90 Decatur Road",
+  "city": "Annapolis",
+  "state": "MD",
+  "zip": "21411",
+  "country": "US",
+  "lat": 38.9844,
+  "lon": -76.4878
+ },
+ {
+  "id": "america-first-event-center",
+  "name": "America First Event Center",
+  "teams": [
+   [
+    "ncaab",
+    "Southern Utah Thunderbirds",
+    [
+     "SUU",
+     "Southern Utah",
+     "Southern Utah Thunderbirds"
+    ]
+   ]
+  ],
+  "street": "",
+  "city": "Cedar City",
+  "state": "UT",
+  "zip": "",
+  "country": "US",
+  "lat": 37.6774,
+  "lon": -113.0618
+ },
+ {
+  "id": "amica-mutual-pavilion",
+  "name": "Amica Mutual Pavilion",
+  "teams": [
+   [
+    "ncaab",
+    "Providence Friars",
+    [
+     "PROV",
+     "Providence",
+     "Providence Friars"
+    ]
+   ]
+  ],
+  "street": "1 Aborn Street",
+  "city": "Providence",
+  "state": "RI",
+  "zip": "02902",
+  "country": "US",
+  "lat": 41.8236,
+  "lon": -71.4181
+ },
+ {
+  "id": "arena-auditorium",
+  "name": "Arena-Auditorium",
+  "teams": [
+   [
+    "ncaab",
+    "Wyoming Cowboys",
+    [
+     "WYO",
+     "Wyoming",
+     "Wyoming Cowboys"
+    ]
+   ]
+  ],
+  "street": "",
+  "city": "Laramie",
+  "state": "WY",
+  "zip": "82071",
+  "country": "US",
+  "lat": 41.3133,
+  "lon": -105.5693
+ },
+ {
+  "id": "athletics-recreation-center",
+  "name": "Athletics-Recreation Center",
+  "teams": [
+   [
+    "ncaab",
+    "Valparaiso Beacons",
+    [
+     "VAL",
+     "Valparaiso",
+     "Valparaiso Beacons"
+    ]
+   ]
+  ],
+  "street": "",
+  "city": "Valparaiso",
+  "state": "IN",
+  "zip": "46383",
+  "country": "US",
+  "lat": 41.4643,
+  "lon": -87.0483
+ },
+ {
+  "id": "atlantic-union-bank-center",
+  "name": "Atlantic Union Bank Center",
+  "teams": [
+   [
+    "ncaab",
+    "James Madison Dukes",
+    [
+     "JMU",
+     "James Madison",
+     "James Madison Dukes"
+    ]
+   ]
+  ],
+  "street": "",
+  "city": "Harrisonburg",
+  "state": "VA",
+  "zip": "22807",
+  "country": "US",
+  "lat": 38.4305,
+  "lon": -78.8596
+ },
+ {
+  "id": "avron-b-fogelman-arena-in-the-devlin-fieldhouse",
+  "name": "Avron B. Fogelman Arena in the Devlin Fieldhouse",
+  "teams": [
+   [
+    "ncaab",
+    "Tulane Green Wave",
+    [
+     "TULN",
+     "Tulane",
+     "Tulane Green Wave"
+    ]
+   ]
+  ],
+  "street": "",
+  "city": "New Orleans",
+  "state": "LA",
+  "zip": "",
+  "country": "US",
+  "lat": 29.9575,
+  "lon": -90.0629
+ },
+ {
+  "id": "b1bank-fant-coliseum",
+  "name": "b1Bank Fant Coliseum",
+  "teams": [
+   [
+    "ncaab",
+    "UL Monroe Warhawks",
+    [
+     "Louisiana Monroe",
+     "UL Monroe",
+     "UL Monroe Warhawks",
+     "UL-Monroe",
+     "ULM"
+    ]
+   ]
+  ],
+  "street": "",
+  "city": "Monroe",
+  "state": "LA",
+  "zip": "",
+  "country": "US",
+  "lat": 32.5025,
+  "lon": -92.1162
+ },
+ {
+  "id": "bank-of-colorado-arena",
+  "name": "Bank of Colorado Arena",
+  "teams": [
+   [
+    "ncaab",
+    "Northern Colorado Bears",
+    [
+     "Northern Colorado",
+     "Northern Colorado Bears",
+     "UNCO"
+    ]
+   ]
+  ],
+  "street": "",
+  "city": "Greeley",
+  "state": "CO",
+  "zip": "",
+  "country": "US",
+  "lat": 40.4233,
+  "lon": -104.7091
+ },
+ {
+  "id": "banterra-center",
+  "name": "Banterra Center",
+  "teams": [
+   [
+    "ncaab",
+    "Southern Illinois Salukis",
+    [
+     "SIU",
+     "Southern Illinois",
+     "Southern Illinois Salukis"
+    ]
+   ]
+  ],
+  "street": "1415 Arena Drive",
+  "city": "Carbondale",
+  "state": "IL",
+  "zip": "62901",
+  "country": "US",
+  "lat": 37.7083,
+  "lon": -89.2187
+ },
+ {
+  "id": "baptist-health-arena",
+  "name": "Baptist Health Arena",
+  "teams": [
+   [
+    "ncaab",
+    "Eastern Kentucky Colonels",
+    [
+     "EKU",
+     "Eastern Kentucky",
+     "Eastern Kentucky Colonels"
+    ]
+   ]
+  ],
+  "street": "",
+  "city": "Richmond",
+  "state": "KY",
+  "zip": "",
+  "country": "US",
+  "lat": 37.7479,
+  "lon": -84.2947
+ },
+ {
+  "id": "bartow-arena",
+  "name": "Bartow Arena",
+  "teams": [
+   [
+    "ncaab",
+    "UAB Blazers",
+    [
+     "Alabama Birmingham",
+     "UAB",
+     "UAB Blazers"
+    ]
+   ]
+  ],
+  "street": "617 13th Street South",
+  "city": "Birmingham",
+  "state": "AL",
+  "zip": "35233",
+  "country": "US",
+  "lat": 33.5021,
+  "lon": -86.8092
+ },
+ {
+  "id": "baxter-arena",
+  "name": "Baxter Arena",
+  "teams": [
+   [
+    "ncaab",
+    "Omaha Mavericks",
+    [
+     "Nebraska Omaha",
+     "OMA",
+     "Omaha",
+     "Omaha Mavericks"
+    ]
+   ]
+  ],
+  "street": "2425 South 67th Street",
+  "city": "Omaha",
+  "state": "NE",
+  "zip": "68106",
+  "country": "US",
+  "lat": 41.2361,
+  "lon": -96.013
+ },
+ {
+  "id": "beasley-coliseum",
+  "name": "Beasley Coliseum",
+  "teams": [
+   [
+    "ncaab",
+    "Washington State Cougars",
+    [
+     "WSU",
+     "Washington State",
+     "Washington State Cougars"
+    ]
+   ]
+  ],
+  "street": "925 Northeast North Fairway Road",
+  "city": "Pullman",
+  "state": "WA",
+  "zip": "99164",
+  "country": "US",
+  "lat": 46.7352,
+  "lon": -117.1581
+ },
+ {
+  "id": "bender-arena",
+  "name": "Bender Arena",
+  "teams": [
+   [
+    "ncaab",
+    "American University Eagles",
+    [
+     "AMER",
+     "American",
+     "American University",
+     "American University Eagles"
+    ]
+   ]
+  ],
+  "street": "",
+  "city": "Washington",
+  "state": "DC",
+  "zip": "20016",
+  "country": "US",
+  "lat": 38.9377,
+  "lon": -77.0899
+ },
+ {
+  "id": "bernard-g-johnson-coliseum",
+  "name": "Bernard G. Johnson Coliseum",
+  "teams": [
+   [
+    "ncaab",
+    "Sam Houston Bearkats",
+    [
+     "SHSU",
+     "Sam Houston",
+     "Sam Houston Bearkats",
+     "Sam Houston State"
+    ]
+   ]
+  ],
+  "street": "1964 Bobby K Marks Drive",
+  "city": "Huntsville",
+  "state": "TX",
+  "zip": "77340",
+  "country": "US",
+  "lat": 30.7129,
+  "lon": -95.5462
+ },
+ {
+  "id": "betty-engelstad-sioux-center",
+  "name": "Betty Engelstad Sioux Center",
+  "teams": [
+   [
+    "ncaab",
+    "North Dakota Fighting Hawks",
+    [
+     "North Dakota",
+     "North Dakota Fighting Hawks",
+     "UND"
+    ]
+   ]
+  ],
+  "street": "",
+  "city": "Grand Forks",
+  "state": "ND",
+  "zip": "58203",
+  "country": "US",
+  "lat": 47.9276,
+  "lon": -97.0733
+ },
+ {
+  "id": "bob-carpenter-center",
+  "name": "Bob Carpenter Center",
+  "teams": [
+   [
+    "ncaab",
+    "Delaware Blue Hens",
+    [
+     "DEL",
+     "Delaware",
+     "Delaware Blue Hens"
+    ]
+   ]
+  ],
+  "street": "",
+  "city": "Newark",
+  "state": "DE",
+  "zip": "19716",
+  "country": "US",
+  "lat": 39.6604,
+  "lon": -75.7487
+ },
+ {
+  "id": "bodford-arena",
+  "name": "Bodford Arena",
+  "teams": [
+   [
+    "ncaab",
+    "UNC Greensboro Spartans",
+    [
+     "NC Greensboro",
+     "UNC Greensboro",
+     "UNC Greensboro Spartans",
+     "UNCG"
+    ]
+   ]
+  ],
+  "street": "",
+  "city": "Greensboro",
+  "state": "NC",
+  "zip": "",
+  "country": "US",
+  "lat": 36.0726,
+  "lon": -79.792
+ },
+ {
+  "id": "bogota-savings-bank-center",
+  "name": "Bogota Savings Bank Center",
+  "teams": [
+   [
+    "ncaab",
+    "Fairleigh Dickinson Knights",
+    [
+     "FDU",
+     "Fairleigh Dickinson",
+     "Fairleigh Dickinson Knights"
+    ]
+   ]
+  ],
+  "street": "",
+  "city": "Hackensack",
+  "state": "NJ",
+  "zip": "",
+  "country": "US",
+  "lat": 40.8871,
+  "lon": -74.0411
+ },
+ {
+  "id": "bramlage-coliseum",
+  "name": "Bramlage Coliseum",
+  "teams": [
+   [
+    "ncaab",
+    "Kansas State Wildcats",
+    [
+     "KSU",
+     "Kansas State",
+     "Kansas State Wildcats"
+    ]
+   ]
+  ],
+  "street": "1800 College Avenue",
+  "city": "Manhattan",
+  "state": "KS",
+  "zip": "66502",
+  "country": "US",
+  "lat": 39.2003,
+  "lon": -96.5938
+ },
+ {
+  "id": "bren-events-center",
+  "name": "Bren Events Center",
+  "teams": [
+   [
+    "ncaab",
+    "UC Irvine Anteaters",
+    [
+     "UC Irvine",
+     "UC Irvine Anteaters",
+     "UCI"
+    ]
+   ]
+  ],
+  "street": "100 Mesa Road",
+  "city": "Irvine",
+  "state": "CA",
+  "zip": "92697",
+  "country": "US",
+  "lat": 33.6495,
+  "lon": -117.8469
+ },
+ {
+  "id": "breslin-center",
+  "name": "Breslin Center",
+  "teams": [
+   [
+    "ncaab",
+    "Michigan State Spartans",
+    [
+     "MSU",
+     "Michigan State",
+     "Michigan State Spartans"
+    ]
+   ]
+  ],
+  "street": "",
+  "city": "East Lansing",
+  "state": "MI",
+  "zip": "48825",
+  "country": "US",
+  "lat": 42.7282,
+  "lon": -84.492
+ },
+ {
+  "id": "broadview-arena",
+  "name": "Broadview Arena",
+  "teams": [
+   [
+    "ncaab",
+    "Buffalo Bulls",
+    [
+     "BUF",
+     "Buffalo",
+     "Buffalo Bulls"
+    ]
+   ]
+  ],
+  "street": "80 Coventry Loop",
+  "city": "Buffalo",
+  "state": "NY",
+  "zip": "14260",
+  "country": "US",
+  "lat": 43.0002,
+  "lon": -78.7812
+ },
+ {
+  "id": "broadview-center",
+  "name": "Broadview Center",
+  "teams": [
+   [
+    "ncaab",
+    "UAlbany Great Danes",
+    [
+     "Albany",
+     "Albany NY",
+     "UALB",
+     "UAlbany",
+     "UAlbany Great Danes"
+    ]
+   ]
+  ],
+  "street": "",
+  "city": "Albany",
+  "state": "NY",
+  "zip": "12203",
+  "country": "US",
+  "lat": 42.6822,
+  "lon": -73.8283
+ },
+ {
+  "id": "brooklyn-athletic-center",
+  "name": "Brooklyn Athletic Center",
+  "teams": [
+   [
+    "ncaab",
+    "Long Island University Sharks",
+    [
+     "LIU",
+     "LIU Brooklyn",
+     "Long Island",
+     "Long Island University",
+     "Long Island University Sharks"
+    ]
+   ]
+  ],
+  "street": "762 President Street",
+  "city": "Brooklyn",
+  "state": "NY",
+  "zip": "11215",
+  "country": "US",
+  "lat": 40.6742,
+  "lon": -73.9777
+ },
+ {
+  "id": "bryce-jordan-center",
+  "name": "Bryce Jordan Center",
+  "teams": [
+   [
+    "ncaab",
+    "Penn State Nittany Lions",
+    [
+     "PSU",
+     "Penn State",
+     "Penn State Nittany Lions"
+    ]
+   ]
+  ],
+  "street": "720 Curtin Road",
+  "city": "University Park",
+  "state": "PA",
+  "zip": "16801",
+  "country": "US",
+  "lat": 40.8086,
+  "lon": -77.8555
+ },
+ {
+  "id": "buccaneer-fieldhouse",
+  "name": "Buccaneer Fieldhouse",
+  "teams": [
+   [
+    "ncaab",
+    "Charleston Southern Buccaneers",
+    [
+     "CHSO",
+     "Charleston Southern",
+     "Charleston Southern Buccaneers"
+    ]
+   ]
+  ],
+  "street": "",
+  "city": "Charleston",
+  "state": "SC",
+  "zip": "",
+  "country": "US",
+  "lat": 32.7884,
+  "lon": -79.9399
+ },
+ {
+  "id": "bud-walton-arena",
+  "name": "Bud Walton Arena",
+  "teams": [
+   [
+    "ncaab",
+    "Arkansas Razorbacks",
+    [
+     "ARK",
+     "Arkansas",
+     "Arkansas Razorbacks"
+    ]
+   ]
+  ],
+  "street": "1270 West Nolan Richardson Drive",
+  "city": "Fayetteville",
+  "state": "AR",
+  "zip": "72701",
+  "country": "US",
+  "lat": 36.0616,
+  "lon": -94.1781
+ },
+ {
+  "id": "burns-arena",
+  "name": "Burns Arena",
+  "teams": [
+   [
+    "ncaab",
+    "Utah Tech Trailblazers",
+    [
+     "Dixie State",
+     "UTU",
+     "Utah Tech",
+     "Utah Tech Trailblazers"
+    ]
+   ]
+  ],
+  "street": "",
+  "city": "St. George",
+  "state": "UT",
+  "zip": "84771",
+  "country": "US",
+  "lat": 37.1015,
+  "lon": -113.567
+ },
+ {
+  "id": "burr-gymnasium",
+  "name": "Burr Gymnasium",
+  "teams": [
+   [
+    "ncaab",
+    "Howard Bison",
+    [
+     "HOW",
+     "Howard",
+     "Howard Bison"
+    ]
+   ]
+  ],
+  "street": "2827 Georgia Avenue Northwest",
+  "city": "Washington",
+  "state": "DC",
+  "zip": "20001",
+  "country": "US",
+  "lat": 38.9263,
+  "lon": -77.0222
+ },
+ {
+  "id": "cabot-center",
+  "name": "Cabot Center",
+  "teams": [
+   [
+    "ncaab",
+    "Northeastern Huskies",
+    [
+     "NE",
+     "Northeastern",
+     "Northeastern Huskies"
+    ]
+   ]
+  ],
+  "street": "400 Huntington Avenue",
+  "city": "Boston",
+  "state": "MA",
+  "zip": "02115",
+  "country": "US",
+  "lat": 42.3395,
+  "lon": -71.0897
+ },
+ {
+  "id": "cajundome",
+  "name": "Cajundome",
+  "teams": [
+   [
+    "ncaab",
+    "Louisiana Ragin' Cajuns",
+    [
+     "Louisiana",
+     "Louisiana Lafayette",
+     "Louisiana Ragin' Cajuns",
+     "UL",
+     "UL Lafayette"
+    ]
+   ]
+  ],
+  "street": "",
+  "city": "Lafayette",
+  "state": "LA",
+  "zip": "70598",
+  "country": "US",
+  "lat": 30.2301,
+  "lon": -92.0467
+ },
+ {
+  "id": "calihan-hall",
+  "name": "Calihan Hall",
+  "teams": [
+   [
+    "ncaab",
+    "Detroit Mercy Titans",
+    [
+     "DETM",
+     "Detroit",
+     "Detroit Mercy",
+     "Detroit Mercy Titans"
+    ]
+   ]
+  ],
+  "street": "",
+  "city": "Detroit",
+  "state": "MI",
+  "zip": "48221",
+  "country": "US",
+  "lat": 42.4143,
+  "lon": -83.1359
+ },
+ {
+  "id": "cam-henderson-center",
+  "name": "Cam Henderson Center",
+  "teams": [
+   [
+    "ncaab",
+    "Marshall Thundering Herd",
+    [
+     "MRSH",
+     "Marshall",
+     "Marshall Thundering Herd"
+    ]
+   ]
+  ],
+  "street": "3rd Avenue",
+  "city": "Huntington",
+  "state": "WV",
+  "zip": "25755",
+  "country": "US",
+  "lat": 38.4245,
+  "lon": -82.4251
+ },
+ {
+  "id": "cameron-hall",
+  "name": "Cameron Hall",
+  "teams": [
+   [
+    "ncaab",
+    "VMI Keydets",
+    [
+     "VMI",
+     "VMI Keydets",
+     "Virginia Military"
+    ]
+   ]
+  ],
+  "street": "401 North Main Street",
+  "city": "Lexington",
+  "state": "VA",
+  "zip": "24450",
+  "country": "US",
+  "lat": 37.7885,
+  "lon": -79.4366
+ },
+ {
+  "id": "cameron-indoor-stadium",
+  "name": "Cameron Indoor Stadium",
+  "teams": [
+   [
+    "ncaab",
+    "Duke Blue Devils",
+    [
+     "DUKE",
+     "Duke",
+     "Duke Blue Devils"
+    ]
+   ]
+  ],
+  "street": "115 Whitford Drive",
+  "city": "Durham",
+  "state": "NC",
+  "zip": "27705",
+  "country": "US",
+  "lat": 35.9974,
+  "lon": -78.9423
+ },
+ {
+  "id": "canastra-hammer-arena",
+  "name": "Canastra Hammer Arena",
+  "teams": [
+   [
+    "ncaab",
+    "Rider Broncs",
+    [
+     "RID",
+     "Rider",
+     "Rider Broncs"
+    ]
+   ]
+  ],
+  "street": "",
+  "city": "Lawrenceville",
+  "state": "NJ",
+  "zip": "08648",
+  "country": "US",
+  "lat": 40.2789,
+  "lon": -74.7354
+ },
+ {
+  "id": "carnesecca-arena",
+  "name": "Carnesecca Arena",
+  "teams": [
+   [
+    "ncaab",
+    "St. John's Red Storm",
+    [
+     "SJU",
+     "Saint Johns",
+     "St. John's",
+     "St. John's Red Storm"
+    ]
+   ]
+  ],
+  "street": "",
+  "city": "Queens",
+  "state": "NY",
+  "zip": "",
+  "country": "US",
+  "lat": 40.7135,
+  "lon": -73.8283
+ },
+ {
+  "id": "carver-arena",
+  "name": "Carver Arena",
+  "teams": [
+   [
+    "ncaab",
+    "Bradley Braves",
+    [
+     "BRAD",
+     "Bradley",
+     "Bradley Braves"
+    ]
+   ]
+  ],
+  "street": "",
+  "city": "Peoria",
+  "state": "IL",
+  "zip": "61634",
+  "country": "US",
+  "lat": 40.6919,
+  "lon": -89.5936
+ },
+ {
+  "id": "carver-hawkeye-arena",
+  "name": "Carver-Hawkeye Arena",
+  "teams": [
+   [
+    "ncaab",
+    "Iowa Hawkeyes",
+    [
+     "IOWA",
+     "Iowa",
+     "Iowa Hawkeyes"
+    ]
+   ]
+  ],
+  "street": "1 Newton Road",
+  "city": "Iowa City",
+  "state": "IA",
+  "zip": "52246",
+  "country": "US",
+  "lat": 41.664,
+  "lon": -91.5545
+ },
+ {
+  "id": "case-gym",
+  "name": "Case Gym",
+  "teams": [
+   [
+    "ncaab",
+    "Boston University Terriers",
+    [
+     "BU",
+     "Boston U",
+     "Boston University",
+     "Boston University Terriers"
+    ]
+   ]
+  ],
+  "street": "",
+  "city": "Boston",
+  "state": "MA",
+  "zip": "",
+  "country": "US",
+  "lat": 42.3588,
+  "lon": -71.0578
+ },
+ {
+  "id": "cassell-coliseum",
+  "name": "Cassell Coliseum",
+  "teams": [
+   [
+    "ncaab",
+    "Virginia Tech Hokies",
+    [
+     "VT",
+     "Virginia Tech",
+     "Virginia Tech Hokies"
+    ]
+   ]
+  ],
+  "street": "675 Washington Street",
+  "city": "Blacksburg",
+  "state": "VA",
+  "zip": "24061",
+  "country": "US",
+  "lat": 37.2225,
+  "lon": -80.4189
+ },
+ {
+  "id": "cb-s-bank-arena-at-flowers-hall",
+  "name": "CB&S Bank Arena at Flowers Hall",
+  "teams": [
+   [
+    "ncaab",
+    "North Alabama Lions",
+    [
+     "North Alabama",
+     "North Alabama Lions",
+     "UNA"
+    ]
+   ]
+  ],
+  "street": "",
+  "city": "Florence",
+  "state": "AL",
+  "zip": "",
+  "country": "US",
+  "lat": 34.7998,
+  "lon": -87.6773
+ },
+ {
+  "id": "cefcu-arena",
+  "name": "CEFCU Arena",
+  "teams": [
+   [
+    "ncaab",
+    "Illinois State Redbirds",
+    [
+     "ILST",
+     "Illinois State",
+     "Illinois State Redbirds"
+    ]
+   ]
+  ],
+  "street": "232 West College Avenue",
+  "city": "Normal",
+  "state": "IL",
+  "zip": "61761",
+  "country": "US",
+  "lat": 40.5107,
+  "lon": -88.9988
+ },
+ {
+  "id": "cfsb-center",
+  "name": "CFSB Center",
+  "teams": [
+   [
+    "ncaab",
+    "Murray State Racers",
+    [
+     "MUR",
+     "Murray State",
+     "Murray State Racers"
+    ]
+   ]
+  ],
+  "street": "",
+  "city": "Murray",
+  "state": "KY",
+  "zip": "42071",
+  "country": "US",
+  "lat": 36.6227,
+  "lon": -88.3199
+ },
+ {
+  "id": "chace-athletic-center",
+  "name": "Chace Athletic Center",
+  "teams": [
+   [
+    "ncaab",
+    "Bryant Bulldogs",
+    [
+     "BRY",
+     "Bryant",
+     "Bryant Bulldogs"
+    ]
+   ]
+  ],
+  "street": "",
+  "city": "Smithfield",
+  "state": "RI",
+  "zip": "",
+  "country": "US",
+  "lat": 41.922,
+  "lon": -71.5495
+ },
+ {
+  "id": "chaifetz-arena",
+  "name": "Chaifetz Arena",
+  "teams": [
+   [
+    "ncaab",
+    "Saint Louis Billikens",
+    [
+     "SLU",
+     "Saint Louis",
+     "Saint Louis Billikens",
+     "St Louis"
+    ]
+   ]
+  ],
+  "street": "1 South Compton Avenue",
+  "city": "St. Louis",
+  "state": "MO",
+  "zip": "63103",
+  "country": "US",
+  "lat": 38.6325,
+  "lon": -90.2282
+ },
+ {
+  "id": "charles-e-smith-center",
+  "name": "Charles E. Smith Center",
+  "teams": [
+   [
+    "ncaab",
+    "George Washington Revolutionaries",
+    [
+     "GW",
+     "GWU",
+     "George Washington",
+     "George Washington Revolutionaries"
+    ]
+   ]
+  ],
+  "street": "600 22nd Street Northwest",
+  "city": "Washington",
+  "state": "DC",
+  "zip": "20008",
+  "country": "US",
+  "lat": 38.8978,
+  "lon": -77.0494
+ },
+ {
+  "id": "charles-koch-arena",
+  "name": "Charles Koch Arena",
+  "teams": [
+   [
+    "ncaab",
+    "Wichita State Shockers",
+    [
+     "WICH",
+     "Wichita State",
+     "Wichita State Shockers"
+    ]
+   ]
+  ],
+  "street": "",
+  "city": "Wichita",
+  "state": "KS",
+  "zip": "67260",
+  "country": "US",
+  "lat": 37.7218,
+  "lon": -97.2974
+ },
+ {
+  "id": "chartway-arena",
+  "name": "Chartway Arena",
+  "teams": [
+   [
+    "ncaab",
+    "Old Dominion Monarchs",
+    [
+     "ODU",
+     "Old Dominion",
+     "Old Dominion Monarchs"
+    ]
+   ]
+  ],
+  "street": "4320 Hampton Boulevard",
+  "city": "Norfolk",
+  "state": "VA",
+  "zip": "23508",
+  "country": "US",
+  "lat": 36.8841,
+  "lon": -76.3014
+ },
+ {
+  "id": "chesapeake-employers-insurance-arena",
+  "name": "Chesapeake Employers Insurance Arena",
+  "teams": [
+   [
+    "ncaab",
+    "UMBC Retrievers",
+    [
+     "Maryland Baltimore County",
+     "UMBC",
+     "UMBC Retrievers"
+    ]
+   ]
+  ],
+  "street": "1000 Hilltop Circle",
+  "city": "Baltimore",
+  "state": "MD",
+  "zip": "21250",
+  "country": "US",
+  "lat": 39.2519,
+  "lon": -76.707
+ },
+ {
+  "id": "chi-health-center-omaha",
+  "name": "CHI Health Center Omaha",
+  "teams": [
+   [
+    "ncaab",
+    "Creighton Bluejays",
+    [
+     "CREI",
+     "Creighton",
+     "Creighton Bluejays"
+    ]
+   ]
+  ],
+  "street": "455 North 10th Street",
+  "city": "Omaha",
+  "state": "NE",
+  "zip": "68102",
+  "country": "US",
+  "lat": 41.2637,
+  "lon": -95.9279
+ },
+ {
+  "id": "chiles-center",
+  "name": "Chiles Center",
+  "teams": [
+   [
+    "ncaab",
+    "Portland Pilots",
+    [
+     "PORT",
+     "Portland",
+     "Portland Pilots"
+    ]
+   ]
+  ],
+  "street": "",
+  "city": "Portland",
+  "state": "OR",
+  "zip": "97203",
+  "country": "US",
+  "lat": 45.5751,
+  "lon": -122.7285
+ },
+ {
+  "id": "christl-arena",
+  "name": "Christl Arena",
+  "teams": [
+   [
+    "ncaab",
+    "Army Black Knights",
+    [
+     "ARMY",
+     "Army",
+     "Army Black Knights"
+    ]
+   ]
+  ],
+  "street": "",
+  "city": "West Point",
+  "state": "NY",
+  "zip": "",
+  "country": "US",
+  "lat": 41.3913,
+  "lon": -73.9659
+ },
+ {
+  "id": "cintas-center",
+  "name": "Cintas Center",
+  "teams": [
+   [
+    "ncaab",
+    "Xavier Musketeers",
+    [
+     "XAV",
+     "Xavier",
+     "Xavier Musketeers"
+    ]
+   ]
+  ],
+  "street": "1624 Musketeer Drive",
+  "city": "Cincinnati",
+  "state": "OH",
+  "zip": "45207",
+  "country": "US",
+  "lat": 39.1504,
+  "lon": -84.4718
+ },
+ {
+  "id": "clune-arena",
+  "name": "Clune Arena",
+  "teams": [
+   [
+    "ncaab",
+    "Air Force Falcons",
+    [
+     "AF",
+     "Air Force",
+     "Air Force Falcons"
+    ]
+   ]
+  ],
+  "street": "",
+  "city": "Colorado Springs",
+  "state": "CO",
+  "zip": "",
+  "country": "US",
+  "lat": 39.0141,
+  "lon": -104.8836
+ },
+ {
+  "id": "coleman-coliseum",
+  "name": "Coleman Coliseum",
+  "teams": [
+   [
+    "ncaab",
+    "Alabama Crimson Tide",
+    [
+     "ALA",
+     "Alabama",
+     "Alabama Crimson Tide"
+    ]
+   ]
+  ],
+  "street": "",
+  "city": "Tuscaloosa",
+  "state": "AL",
+  "zip": "35487",
+  "country": "US",
+  "lat": 33.2027,
+  "lon": -87.5397
+ },
+ {
+  "id": "college-park-center",
+  "name": "College Park Center",
+  "teams": [
+   [
+    "ncaab",
+    "UT Arlington Mavericks",
+    [
+     "Texas Arlington",
+     "UT Arlington",
+     "UT Arlington Mavericks",
+     "UTA"
+    ]
+   ]
+  ],
+  "street": "600 South Center Street",
+  "city": "Arlington",
+  "state": "TX",
+  "zip": "76010",
+  "country": "US",
+  "lat": 32.7305,
+  "lon": -97.1081
+ },
+ {
+  "id": "colonial-life-arena",
+  "name": "Colonial Life Arena",
+  "teams": [
+   [
+    "ncaab",
+    "South Carolina Gamecocks",
+    [
+     "SC",
+     "South Carolina",
+     "South Carolina Gamecocks"
+    ]
+   ]
+  ],
+  "street": "801 Lincoln Street",
+  "city": "Columbia",
+  "state": "SC",
+  "zip": "29208",
+  "country": "US",
+  "lat": 33.9948,
+  "lon": -81.0374
+ },
+ {
+  "id": "conte-forum",
+  "name": "Conte Forum",
+  "teams": [
+   [
+    "ncaab",
+    "Boston College Eagles",
+    [
+     "BC",
+     "Boston College",
+     "Boston College Eagles"
+    ]
+   ]
+  ],
+  "street": "2599;2601 Beacon Street",
+  "city": "Chestnut Hill",
+  "state": "MA",
+  "zip": "02135",
+  "country": "US",
+  "lat": 42.3351,
+  "lon": -71.1678
+ },
+ {
+  "id": "convocation-center",
+  "name": "Convocation Center",
+  "teams": [
+   [
+    "ncaab",
+    "Hampton Pirates",
+    [
+     "HAMP",
+     "Hampton",
+     "Hampton Pirates"
+    ]
+   ]
+  ],
+  "street": "",
+  "city": "Hampton",
+  "state": "VA",
+  "zip": "23669",
+  "country": "US",
+  "lat": 37.0199,
+  "lon": -76.3311
+ },
+ {
+  "id": "convocation-center-ohio",
+  "name": "Convocation Center",
+  "teams": [
+   [
+    "ncaab",
+    "Ohio Bobcats",
+    [
+     "OHIO",
+     "Ohio",
+     "Ohio Bobcats"
+    ]
+   ]
+  ],
+  "street": "95 Richland Avenue",
+  "city": "Athens",
+  "state": "OH",
+  "zip": "45701",
+  "country": "US",
+  "lat": 39.3232,
+  "lon": -82.1057
+ },
+ {
+  "id": "cotterell-court",
+  "name": "Cotterell Court",
+  "teams": [
+   [
+    "ncaab",
+    "Colgate Raiders",
+    [
+     "COLG",
+     "Colgate",
+     "Colgate Raiders"
+    ]
+   ]
+  ],
+  "street": "",
+  "city": "Hamilton",
+  "state": "NY",
+  "zip": "",
+  "country": "US",
+  "lat": 43.6308,
+  "lon": -74.4659
+ },
+ {
+  "id": "credit-union-1-arena",
+  "name": "Credit Union 1 Arena",
+  "teams": [
+   [
+    "ncaab",
+    "UIC Flames",
+    [
+     "Illinois Chicago",
+     "UIC",
+     "UIC Flames"
+    ]
+   ]
+  ],
+  "street": "525 South Racine Avenue",
+  "city": "Chicago",
+  "state": "IL",
+  "zip": "60607",
+  "country": "US",
+  "lat": 41.8747,
+  "lon": -87.6561
+ },
+ {
+  "id": "crisler-center",
+  "name": "Crisler Center",
+  "teams": [
+   [
+    "ncaab",
+    "Michigan Wolverines",
+    [
+     "MICH",
+     "Michigan",
+     "Michigan Wolverines"
+    ]
+   ]
+  ],
+  "street": "333 East Stadium Boulevard",
+  "city": "Ann Arbor",
+  "state": "MI",
+  "zip": "48109",
+  "country": "US",
+  "lat": 42.265,
+  "lon": -83.7467
+ },
+ {
+  "id": "cu-events-center",
+  "name": "CU Events Center",
+  "teams": [
+   [
+    "ncaab",
+    "Colorado Buffaloes",
+    [
+     "COLO",
+     "Colorado",
+     "Colorado Buffaloes"
+    ]
+   ]
+  ],
+  "street": "950 Regent Drive",
+  "city": "Boulder",
+  "state": "CO",
+  "zip": "80309",
+  "country": "US",
+  "lat": 40.0047,
+  "lon": -105.2606
+ },
+ {
+  "id": "curb-event-center-arena",
+  "name": "Curb Event Center Arena",
+  "teams": [
+   [
+    "ncaab",
+    "Belmont Bruins",
+    [
+     "BEL",
+     "Belmont",
+     "Belmont Bruins"
+    ]
+   ]
+  ],
+  "street": "",
+  "city": "Nashville",
+  "state": "TN",
+  "zip": "",
+  "country": "US",
+  "lat": 36.1623,
+  "lon": -86.7743
+ },
+ {
+  "id": "curry-arena",
+  "name": "Curry Arena",
+  "teams": [
+   [
+    "ncaab",
+    "Queens University Royals",
+    [
+     "QUC",
+     "Queens",
+     "Queens NC",
+     "Queens University",
+     "Queens University Royals"
+    ]
+   ]
+  ],
+  "street": "",
+  "city": "Charlotte",
+  "state": "NC",
+  "zip": "",
+  "country": "US",
+  "lat": 35.2272,
+  "lon": -80.8431
+ },
+ {
+  "id": "dahlberg-arena",
+  "name": "Dahlberg Arena",
+  "teams": [
+   [
+    "ncaab",
+    "Montana Grizzlies",
+    [
+     "MONT",
+     "Montana",
+     "Montana Grizzlies"
+    ]
+   ]
+  ],
+  "street": "",
+  "city": "Missoula",
+  "state": "MT",
+  "zip": "",
+  "country": "US",
+  "lat": 46.8701,
+  "lon": -113.9953
+ },
+ {
+  "id": "dale-e-and-sarah-ann-fowler-events-center",
+  "name": "Dale E. and Sarah Ann Fowler Events Center",
+  "teams": [
+   [
+    "ncaab",
+    "California Baptist Lancers",
+    [
+     "CBU",
+     "Cal Baptist",
+     "California Baptist",
+     "California Baptist Lancers"
+    ]
+   ]
+  ],
+  "street": "",
+  "city": "Riverside",
+  "state": "CA",
+  "zip": "",
+  "country": "US",
+  "lat": 33.9732,
+  "lon": -117.3731
+ },
+ {
+  "id": "daskalakis-athletic-center",
+  "name": "Daskalakis Athletic Center",
+  "teams": [
+   [
+    "ncaab",
+    "Drexel Dragons",
+    [
+     "DREX",
+     "Drexel",
+     "Drexel Dragons"
+    ]
+   ]
+  ],
+  "street": "",
+  "city": "Philadelphia",
+  "state": "PA",
+  "zip": "",
+  "country": "US",
+  "lat": 39.9527,
+  "lon": -75.1635
+ },
+ {
+  "id": "davey-l-whitney-complex",
+  "name": "Davey L. Whitney Complex",
+  "teams": [
+   [
+    "ncaab",
+    "Alcorn State Braves",
+    [
+     "ALCN",
+     "Alcorn State",
+     "Alcorn State Braves"
+    ]
+   ]
+  ],
+  "street": "",
+  "city": "Lorman",
+  "state": "MS",
+  "zip": "",
+  "country": "US",
+  "lat": 31.8732,
+  "lon": -91.1332
+ },
+ {
+  "id": "david-r-stopher-gymnasium",
+  "name": "David R. Stopher Gymnasium",
+  "teams": [
+   [
+    "ncaab",
+    "Nicholls Colonels",
+    [
+     "NICH",
+     "Nicholls",
+     "Nicholls Colonels",
+     "Nicholls State"
+    ]
+   ]
+  ],
+  "street": "",
+  "city": "Thibodaux",
+  "state": "LA",
+  "zip": "",
+  "country": "US",
+  "lat": 29.7958,
+  "lon": -90.8229
+ },
+ {
+  "id": "david-s-mack-sports-and-exhibition-complex",
+  "name": "David S. Mack Sports and Exhibition Complex",
+  "teams": [
+   [
+    "ncaab",
+    "Hofstra Pride",
+    [
+     "HOF",
+     "Hofstra",
+     "Hofstra Pride"
+    ]
+   ]
+  ],
+  "street": "",
+  "city": "Hempstead",
+  "state": "NY",
+  "zip": "",
+  "country": "US",
+  "lat": 40.6737,
+  "lon": -73.6191
+ },
+ {
+  "id": "dean-e-smith-center",
+  "name": "Dean E. Smith Center",
+  "teams": [
+   [
+    "ncaab",
+    "North Carolina Tar Heels",
+    [
+     "North Carolina",
+     "North Carolina Tar Heels",
+     "UNC"
+    ]
+   ]
+  ],
+  "street": "",
+  "city": "Chapel Hill",
+  "state": "NC",
+  "zip": "27599",
+  "country": "US",
+  "lat": 35.8995,
+  "lon": -79.0438
+ },
+ {
+  "id": "dee-events-center",
+  "name": "Dee Events Center",
+  "teams": [
+   [
+    "ncaab",
+    "Weber State Wildcats",
+    [
+     "WEB",
+     "Weber State",
+     "Weber State Wildcats"
+    ]
+   ]
+  ],
+  "street": "4444 Event Center Drive",
+  "city": "Ogden",
+  "state": "UT",
+  "zip": "84408",
+  "country": "US",
+  "lat": 41.1824,
+  "lon": -111.945
+ },
+ {
+  "id": "dee-glen-smith-spectrum",
+  "name": "Dee Glen Smith Spectrum",
+  "teams": [
+   [
+    "ncaab",
+    "Utah State Aggies",
+    [
+     "USU",
+     "Utah State",
+     "Utah State Aggies"
+    ]
+   ]
+  ],
+  "street": "900 North",
+  "city": "Logan",
+  "state": "UT",
+  "zip": "84322",
+  "country": "US",
+  "lat": 41.7476,
+  "lon": -111.8121
+ },
+ {
+  "id": "desert-financial-arena",
+  "name": "Desert Financial Arena",
+  "teams": [
+   [
+    "ncaab",
+    "Arizona State Sun Devils",
+    [
+     "ASU",
+     "Arizona State",
+     "Arizona State Sun Devils"
+    ]
+   ]
+  ],
+  "street": "600 East Veterans Way",
+  "city": "Tempe",
+  "state": "AZ",
+  "zip": "85281",
+  "country": "US",
+  "lat": 33.4245,
+  "lon": -111.931
+ },
+ {
+  "id": "detrick-gymnasium",
+  "name": "Detrick Gymnasium",
+  "teams": [
+   [
+    "ncaab",
+    "Central Connecticut Blue Devils",
+    [
+     "CCSU",
+     "Central Connecticut",
+     "Central Connecticut Blue Devils",
+     "Central Connecticut State"
+    ]
+   ]
+  ],
+  "street": "",
+  "city": "New Britain",
+  "state": "CT",
+  "zip": "",
+  "country": "US",
+  "lat": 41.6612,
+  "lon": -72.7796
+ },
+ {
+  "id": "don-haskins-center",
+  "name": "Don Haskins Center",
+  "teams": [
+   [
+    "ncaab",
+    "UTEP Miners",
+    [
+     "Texas El Paso",
+     "UTEP",
+     "UTEP Miners"
+    ]
+   ]
+  ],
+  "street": "151 Glory Road",
+  "city": "El Paso",
+  "state": "TX",
+  "zip": "79902",
+  "country": "US",
+  "lat": 31.7776,
+  "lon": -106.5057
+ },
+ {
+  "id": "donald-l-tucker-center",
+  "name": "Donald L. Tucker Center",
+  "teams": [
+   [
+    "ncaab",
+    "Florida State Seminoles",
+    [
+     "FSU",
+     "Florida State",
+     "Florida State Seminoles"
+    ]
+   ]
+  ],
+  "street": "505 West Pensacola Street",
+  "city": "Tallahassee",
+  "state": "FL",
+  "zip": "32301",
+  "country": "US",
+  "lat": 30.4378,
+  "lon": -84.2867
+ },
+ {
+  "id": "draddy-gymnasium",
+  "name": "Draddy Gymnasium",
+  "teams": [
+   [
+    "ncaab",
+    "Manhattan Jaspers",
+    [
+     "MAN",
+     "Manhattan",
+     "Manhattan Jaspers"
+    ]
+   ]
+  ],
+  "street": "",
+  "city": "Riverdale",
+  "state": "NY",
+  "zip": "10471",
+  "country": "US",
+  "lat": 40.8907,
+  "lon": -73.9003
+ },
+ {
+  "id": "dunn-oliver-acadome",
+  "name": "Dunn-Oliver Acadome",
+  "teams": [
+   [
+    "ncaab",
+    "Alabama State Hornets",
+    [
+     "ALST",
+     "Alabama State",
+     "Alabama State Hornets"
+    ]
+   ]
+  ],
+  "street": "",
+  "city": "Montgomery",
+  "state": "AL",
+  "zip": "36101",
+  "country": "US",
+  "lat": 32.3618,
+  "lon": -86.2932
+ },
+ {
+  "id": "e-a-diddle-arena",
+  "name": "E.A. Diddle Arena",
+  "teams": [
+   [
+    "ncaab",
+    "Western Kentucky Hilltoppers",
+    [
+     "WKU",
+     "Western Kentucky",
+     "Western Kentucky Hilltoppers"
+    ]
+   ]
+  ],
+  "street": "",
+  "city": "Bowling Green",
+  "state": "KY",
+  "zip": "",
+  "country": "US",
+  "lat": 36.9929,
+  "lon": -86.4429
+ },
+ {
+  "id": "eaglebank-arena",
+  "name": "EagleBank Arena",
+  "teams": [
+   [
+    "ncaab",
+    "George Mason Patriots",
+    [
+     "GMU",
+     "George Mason",
+     "George Mason Patriots"
+    ]
+   ]
+  ],
+  "street": "",
+  "city": "Fairfax",
+  "state": "VA",
+  "zip": "",
+  "country": "US",
+  "lat": 38.8462,
+  "lon": -77.3064
+ },
+ {
+  "id": "eecu-center",
+  "name": "EECU Center",
+  "teams": [
+   [
+    "ncaab",
+    "Tarleton State Texans",
+    [
+     "TAR",
+     "Tarleton",
+     "Tarleton State",
+     "Tarleton State Texans"
+    ]
+   ]
+  ],
+  "street": "300 North Saint Felix Street",
+  "city": "Stephenville",
+  "state": "TX",
+  "zip": "76401",
+  "country": "US",
+  "lat": 32.2131,
+  "lon": -98.2223
+ },
+ {
+  "id": "ellis-corbett-sports-center",
+  "name": "Ellis Corbett Sports Center",
+  "teams": [
+   [
+    "ncaab",
+    "North Carolina A&T Aggies",
+    [
+     "NC A&T",
+     "NCAT",
+     "North Carolina A&T",
+     "North Carolina A&T Aggies"
+    ]
+   ]
+  ],
+  "street": "",
+  "city": "Greensboro",
+  "state": "NC",
+  "zip": "",
+  "country": "US",
+  "lat": 36.0726,
+  "lon": -79.792
+ },
+ {
+  "id": "ellis-t-johnson-arena",
+  "name": "Ellis T. Johnson Arena",
+  "teams": [
+   [
+    "ncaab",
+    "Morehead State Eagles",
+    [
+     "MORE",
+     "Morehead State",
+     "Morehead State Eagles"
+    ]
+   ]
+  ],
+  "street": "",
+  "city": "Morehead",
+  "state": "KY",
+  "zip": "",
+  "country": "US",
+  "lat": 38.184,
+  "lon": -83.4327
+ },
+ {
+  "id": "event-center",
+  "name": "Event Center",
+  "teams": [
+   [
+    "ncaab",
+    "Alabama A&M Bulldogs",
+    [
+     "AAMU",
+     "Alabama A and M",
+     "Alabama A&M",
+     "Alabama A&M Bulldogs"
+    ]
+   ]
+  ],
+  "street": "4200 Stallworth Road",
+  "city": "Huntsville",
+  "state": "AL",
+  "zip": "35810",
+  "country": "US",
+  "lat": 34.7811,
+  "lon": -86.5807
+ },
+ {
+  "id": "events-center",
+  "name": "Events Center",
+  "teams": [
+   [
+    "ncaab",
+    "Binghamton Bearcats",
+    [
+     "BING",
+     "Binghamton",
+     "Binghamton Bearcats"
+    ]
+   ]
+  ],
+  "street": "76 Bearcat Boulevard",
+  "city": "Binghamton",
+  "state": "NY",
+  "zip": "13850",
+  "country": "US",
+  "lat": 42.0934,
+  "lon": -75.9719
+ },
+ {
+  "id": "extramile-arena",
+  "name": "ExtraMile Arena",
+  "teams": [
+   [
+    "ncaab",
+    "Boise State Broncos",
+    [
+     "BOIS",
+     "Boise State",
+     "Boise State Broncos"
+    ]
+   ]
+  ],
+  "street": "1401 South Bronco Lane",
+  "city": "Boise",
+  "state": "ID",
+  "zip": "83706",
+  "country": "US",
+  "lat": 43.6036,
+  "lon": -116.1989
+ },
+ {
+  "id": "f-g-clark-activity-center",
+  "name": "F.G. Clark Activity Center",
+  "teams": [
+   [
+    "ncaab",
+    "Southern Jaguars",
+    [
+     "SOU",
+     "Southern",
+     "Southern Jaguars",
+     "Southern U",
+     "Southern University"
+    ]
+   ]
+  ],
+  "street": "",
+  "city": "Baton Rouge",
+  "state": "LA",
+  "zip": "",
+  "country": "US",
+  "lat": 30.4494,
+  "lon": -91.187
+ },
+ {
+  "id": "f-m-bank-arena",
+  "name": "F&M Bank Arena",
+  "teams": [
+   [
+    "ncaab",
+    "Austin Peay Governors",
+    [
+     "APSU",
+     "Austin Peay",
+     "Austin Peay Governors"
+    ]
+   ]
+  ],
+  "street": "",
+  "city": "Clarksville",
+  "state": "TN",
+  "zip": "37044",
+  "country": "US",
+  "lat": 36.5292,
+  "lon": -87.3601
+ },
+ {
+  "id": "farris-center",
+  "name": "Farris Center",
+  "teams": [
+   [
+    "ncaab",
+    "Central Arkansas Bears",
+    [
+     "CARK",
+     "Central Arkansas",
+     "Central Arkansas Bears"
+    ]
+   ]
+  ],
+  "street": "2300 Bruce Street",
+  "city": "Conway",
+  "state": "AR",
+  "zip": "72034",
+  "country": "US",
+  "lat": 35.0819,
+  "lon": -92.4596
+ },
+ {
+  "id": "fertitta-center",
+  "name": "Fertitta Center",
+  "teams": [
+   [
+    "ncaab",
+    "Houston Cougars",
+    [
+     "HOU",
+     "Houston",
+     "Houston Cougars"
+    ]
+   ]
+  ],
+  "street": "3422 Cullen Boulevard",
+  "city": "Houston",
+  "state": "TX",
+  "zip": "77204",
+  "country": "US",
+  "lat": 29.7247,
+  "lon": -95.347
+ },
+ {
+  "id": "fifth-third-arena",
+  "name": "Fifth Third Arena",
+  "teams": [
+   [
+    "ncaab",
+    "Cincinnati Bearcats",
+    [
+     "CIN",
+     "Cincinnati",
+     "Cincinnati Bearcats"
+    ]
+   ]
+  ],
+  "street": "2700 O’Varsity Way",
+  "city": "Cincinnati",
+  "state": "OH",
+  "zip": "45221",
+  "country": "US",
+  "lat": 39.1311,
+  "lon": -84.5141
+ },
+ {
+  "id": "finneran-pavilion",
+  "name": "Finneran Pavilion",
+  "teams": [
+   [
+    "ncaab",
+    "Villanova Wildcats",
+    [
+     "VILL",
+     "Villanova",
+     "Villanova Wildcats"
+    ]
+   ]
+  ],
+  "street": "",
+  "city": "Villanova",
+  "state": "PA",
+  "zip": "19010",
+  "country": "US",
+  "lat": 40.034,
+  "lon": -75.3366
+ },
+ {
+  "id": "firestone-fieldhouse",
+  "name": "Firestone Fieldhouse",
+  "teams": [
+   [
+    "ncaab",
+    "Pepperdine Waves",
+    [
+     "PEPP",
+     "Pepperdine",
+     "Pepperdine Waves"
+    ]
+   ]
+  ],
+  "street": "",
+  "city": "Malibu",
+  "state": "CA",
+  "zip": "90263",
+  "country": "US",
+  "lat": 34.0385,
+  "lon": -118.7097
+ },
+ {
+  "id": "first-bank-trust-arena",
+  "name": "First Bank & Trust Arena",
+  "teams": [
+   [
+    "ncaab",
+    "South Dakota State Jackrabbits",
+    [
+     "SDST",
+     "South Dakota State",
+     "South Dakota State Jackrabbits"
+    ]
+   ]
+  ],
+  "street": "",
+  "city": "Brookings",
+  "state": "SD",
+  "zip": "57007",
+  "country": "US",
+  "lat": 44.3183,
+  "lon": -96.7792
+ },
+ {
+  "id": "first-community-arena",
+  "name": "First Community Arena",
+  "teams": [
+   [
+    "ncaab",
+    "SIU Edwardsville Cougars",
+    [
+     "SIU Edwardsville",
+     "SIU Edwardsville Cougars",
+     "SIUE",
+     "Southern Illinois Edwardsville"
+    ]
+   ]
+  ],
+  "street": "",
+  "city": "Edwardsville",
+  "state": "IL",
+  "zip": "",
+  "country": "US",
+  "lat": 38.8114,
+  "lon": -89.9532
+ },
+ {
+  "id": "first-national-bank-arena",
+  "name": "First National Bank Arena",
+  "teams": [
+   [
+    "ncaab",
+    "Arkansas State Red Wolves",
+    [
+     "ARST",
+     "Arkansas State",
+     "Arkansas State Red Wolves"
+    ]
+   ]
+  ],
+  "street": "217 Olympic Drive",
+  "city": "Jonesboro",
+  "state": "AR",
+  "zip": "72467",
+  "country": "US",
+  "lat": 35.8454,
+  "lon": -90.6703
+ },
+ {
+  "id": "food-city-center",
+  "name": "Food City Center",
+  "teams": [
+   [
+    "ncaab",
+    "Tennessee Volunteers",
+    [
+     "TENN",
+     "Tennessee",
+     "Tennessee Volunteers"
+    ]
+   ]
+  ],
+  "street": "",
+  "city": "Knoxville",
+  "state": "TN",
+  "zip": "37912",
+  "country": "US",
+  "lat": 36.0049,
+  "lon": -83.9753
+ },
+ {
+  "id": "ford-center",
+  "name": "Ford Center",
+  "teams": [
+   [
+    "ncaab",
+    "Evansville Purple Aces",
+    [
+     "EVAN",
+     "Evansville",
+     "Evansville Purple Aces"
+    ]
+   ]
+  ],
+  "street": "1 Southeast Martin Luther King Jr Boulevard",
+  "city": "Evansville",
+  "state": "IN",
+  "zip": "47708",
+  "country": "US",
+  "lat": 37.9722,
+  "lon": -87.5678
+ },
+ {
+  "id": "foster-pavilion",
+  "name": "Foster Pavilion",
+  "teams": [
+   [
+    "ncaab",
+    "Baylor Bears",
+    [
+     "BAY",
+     "Baylor",
+     "Baylor Bears"
+    ]
+   ]
+  ],
+  "street": "650 South University Parks Drive",
+  "city": "Waco",
+  "state": "TX",
+  "zip": "76710",
+  "country": "US",
+  "lat": 31.5564,
+  "lon": -97.1212
+ },
+ {
+  "id": "fredrick-c-hobdy-assembly-center",
+  "name": "Fredrick C. Hobdy Assembly Center",
+  "teams": [
+   [
+    "ncaab",
+    "Grambling Tigers",
+    [
+     "GRAM",
+     "Grambling",
+     "Grambling State",
+     "Grambling Tigers"
+    ]
+   ]
+  ],
+  "street": "",
+  "city": "Grambling",
+  "state": "LA",
+  "zip": "",
+  "country": "US",
+  "lat": 32.5277,
+  "lon": -92.714
+ },
+ {
+  "id": "freedom-hall",
+  "name": "Freedom Hall",
+  "teams": [
+   [
+    "ncaab",
+    "East Tennessee State Buccaneers",
+    [
+     "ETSU",
+     "East Tennessee State",
+     "East Tennessee State Buccaneers"
+    ]
+   ]
+  ],
+  "street": "1320 Pactolas Road",
+  "city": "Johnson City",
+  "state": "TN",
+  "zip": "37604",
+  "country": "US",
+  "lat": 36.3244,
+  "lon": -82.3752
+ },
+ {
+  "id": "g-b-hodge-center",
+  "name": "G.B. Hodge Center",
+  "teams": [
+   [
+    "ncaab",
+    "South Carolina Upstate Spartans",
+    [
+     "SC Upstate",
+     "South Carolina Upstate",
+     "South Carolina Upstate Spartans",
+     "UPST",
+     "USC Upstate"
+    ]
+   ]
+  ],
+  "street": "",
+  "city": "Spartanburg",
+  "state": "SC",
+  "zip": "29303",
+  "country": "US",
+  "lat": 34.9957,
+  "lon": -81.9689
+ },
+ {
+  "id": "galen-center",
+  "name": "Galen Center",
+  "teams": [
+   [
+    "ncaab",
+    "USC Trojans",
+    [
+     "Southern California",
+     "USC",
+     "USC Trojans"
+    ]
+   ]
+  ],
+  "street": "",
+  "city": "Los Angeles",
+  "state": "CA",
+  "zip": "90089",
+  "country": "US",
+  "lat": 34.0208,
+  "lon": -118.2798
+ },
+ {
+  "id": "gallagher-center",
+  "name": "Gallagher Center",
+  "teams": [
+   [
+    "ncaab",
+    "Niagara Purple Eagles",
+    [
+     "NIA",
+     "Niagara",
+     "Niagara Purple Eagles"
+    ]
+   ]
+  ],
+  "street": "6 Sophomore Drive",
+  "city": "Niagara Falls",
+  "state": "NY",
+  "zip": "14109",
+  "country": "US",
+  "lat": 43.1371,
+  "lon": -79.0381
+ },
+ {
+  "id": "gallagher-iba-arena",
+  "name": "Gallagher-Iba Arena",
+  "teams": [
+   [
+    "ncaab",
+    "Oklahoma State Cowboys",
+    [
+     "OKST",
+     "Oklahoma State",
+     "Oklahoma State Cowboys"
+    ]
+   ]
+  ],
+  "street": "",
+  "city": "Stillwater",
+  "state": "OK",
+  "zip": "74075",
+  "country": "US",
+  "lat": 36.1257,
+  "lon": -97.0652
+ },
+ {
+  "id": "gentile-arena",
+  "name": "Gentile Arena",
+  "teams": [
+   [
+    "ncaab",
+    "Loyola Chicago Ramblers",
+    [
+     "LUC",
+     "Loyola Chicago",
+     "Loyola Chicago Ramblers",
+     "Loyola IL",
+     "Loyola Illinois"
+    ]
+   ]
+  ],
+  "street": "",
+  "city": "Chicago",
+  "state": "IL",
+  "zip": "",
+  "country": "US",
+  "lat": 41.8756,
+  "lon": -87.6244
+ },
+ {
+  "id": "gentry-center",
+  "name": "Gentry Center",
+  "teams": [
+   [
+    "ncaab",
+    "Tennessee State Tigers",
+    [
+     "TNST",
+     "Tennessee State",
+     "Tennessee State Tigers"
+    ]
+   ]
+  ],
+  "street": "",
+  "city": "Nashville",
+  "state": "TN",
+  "zip": "",
+  "country": "US",
+  "lat": 36.1623,
+  "lon": -86.7743
+ },
+ {
+  "id": "gersten-pavilion",
+  "name": "Gersten Pavilion",
+  "teams": [
+   [
+    "ncaab",
+    "Loyola Marymount Lions",
+    [
+     "LMU",
+     "Loyola Marymount",
+     "Loyola Marymount Lions"
+    ]
+   ]
+  ],
+  "street": "",
+  "city": "Los Angeles",
+  "state": "CA",
+  "zip": "90094",
+  "country": "US",
+  "lat": 33.9677,
+  "lon": -118.4156
+ },
+ {
+  "id": "gervin-gameabove-center",
+  "name": "Gervin GameAbove Center",
+  "teams": [
+   [
+    "ncaab",
+    "Eastern Michigan Eagles",
+    [
+     "EMU",
+     "Eastern Michigan",
+     "Eastern Michigan Eagles"
+    ]
+   ]
+  ],
+  "street": "799 North Hewitt Road",
+  "city": "Ypsilanti",
+  "state": "MI",
+  "zip": "48197",
+  "country": "US",
+  "lat": 42.2543,
+  "lon": -83.6474
+ },
+ {
+  "id": "gill-coliseum",
+  "name": "Gill Coliseum",
+  "teams": [
+   [
+    "ncaab",
+    "Oregon State Beavers",
+    [
+     "ORST",
+     "Oregon State",
+     "Oregon State Beavers"
+    ]
+   ]
+  ],
+  "street": "",
+  "city": "Corvallis",
+  "state": "OR",
+  "zip": "97331",
+  "country": "US",
+  "lat": 44.5613,
+  "lon": -123.2806
+ },
+ {
+  "id": "global-credit-union-arena",
+  "name": "Global Credit Union Arena",
+  "teams": [
+   [
+    "ncaab",
+    "Grand Canyon Lopes",
+    [
+     "GCU",
+     "Grand Canyon",
+     "Grand Canyon Lopes"
+    ]
+   ]
+  ],
+  "street": "",
+  "city": "Phoenix",
+  "state": "AZ",
+  "zip": "",
+  "country": "US",
+  "lat": 33.4484,
+  "lon": -112.0741
+ },
+ {
+  "id": "great-southern-bank-arena",
+  "name": "Great Southern Bank Arena",
+  "teams": [
+   [
+    "ncaab",
+    "Missouri State Bears",
+    [
+     "MOST",
+     "Missouri State",
+     "Missouri State Bears"
+    ]
+   ]
+  ],
+  "street": "685 South John Q Hammons Parkway",
+  "city": "Springfield",
+  "state": "MO",
+  "zip": "65897",
+  "country": "US",
+  "lat": 37.2021,
+  "lon": -93.2831
+ },
+ {
+  "id": "groniger-arena",
+  "name": "Groniger Arena",
+  "teams": [
+   [
+    "ncaab",
+    "Eastern Illinois Panthers",
+    [
+     "EIU",
+     "Eastern Illinois",
+     "Eastern Illinois Panthers"
+    ]
+   ]
+  ],
+  "street": "",
+  "city": "Charleston",
+  "state": "IL",
+  "zip": "",
+  "country": "US",
+  "lat": 39.4961,
+  "lon": -88.1762
+ },
+ {
+  "id": "gsu-convocation-center",
+  "name": "GSU Convocation Center",
+  "teams": [
+   [
+    "ncaab",
+    "Georgia State Panthers",
+    [
+     "GAST",
+     "Georgia State",
+     "Georgia State Panthers"
+    ]
+   ]
+  ],
+  "street": "",
+  "city": "Atlanta",
+  "state": "GA",
+  "zip": "",
+  "country": "US",
+  "lat": 33.7545,
+  "lon": -84.3898
+ },
+ {
+  "id": "h-o-clemmons-arena",
+  "name": "H.O. Clemmons Arena",
+  "teams": [
+   [
+    "ncaab",
+    "Arkansas-Pine Bluff Golden Lions",
+    [
+     "AR Pine Bluff",
+     "Arkansas Pine Bluff",
+     "Arkansas-Pine Bluff",
+     "Arkansas-Pine Bluff Golden Lions",
+     "UAPB"
+    ]
+   ]
+  ],
+  "street": "",
+  "city": "Pine Bluff",
+  "state": "AR",
+  "zip": "",
+  "country": "US",
+  "lat": 34.2229,
+  "lon": -92.0043
+ },
+ {
+  "id": "h-pe-arena",
+  "name": "H&PE Arena",
+  "teams": [
+   [
+    "ncaab",
+    "Texas Southern Tigers",
+    [
+     "TXSO",
+     "Texas Southern",
+     "Texas Southern Tigers"
+    ]
+   ]
+  ],
+  "street": "",
+  "city": "Houston",
+  "state": "TX",
+  "zip": "",
+  "country": "US",
+  "lat": 29.7589,
+  "lon": -95.3677
+ },
+ {
+  "id": "haas-pavilion",
+  "name": "Haas Pavilion",
+  "teams": [
+   [
+    "ncaab",
+    "California Golden Bears",
+    [
+     "CAL",
+     "California",
+     "California Golden Bears"
+    ]
+   ]
+  ],
+  "street": "",
+  "city": "Berkeley",
+  "state": "CA",
+  "zip": "94704",
+  "country": "US",
+  "lat": 37.8694,
+  "lon": -122.2622
+ },
+ {
+  "id": "hackensack-meridian-athletic-center",
+  "name": "Hackensack Meridian Athletic Center",
+  "teams": [
+   [
+    "ncaab",
+    "Monmouth Hawks",
+    [
+     "MONM",
+     "Monmouth",
+     "Monmouth Hawks"
+    ]
+   ]
+  ],
+  "street": "",
+  "city": "West Long Branch",
+  "state": "NJ",
+  "zip": "",
+  "country": "US",
+  "lat": 40.2904,
+  "lon": -74.0173
+ },
+ {
+  "id": "halton-arena",
+  "name": "Halton Arena",
+  "teams": [
+   [
+    "ncaab",
+    "Charlotte 49ers",
+    [
+     "CLT",
+     "Charlotte",
+     "Charlotte 49ers"
+    ]
+   ]
+  ],
+  "street": "",
+  "city": "Charlotte",
+  "state": "NC",
+  "zip": "",
+  "country": "US",
+  "lat": 35.2272,
+  "lon": -80.8431
+ },
+ {
+  "id": "hamilton-gymnasium",
+  "name": "Hamilton Gymnasium",
+  "teams": [
+   [
+    "ncaab",
+    "Denver Pioneers",
+    [
+     "DEN",
+     "Denver",
+     "Denver Pioneers"
+    ]
+   ]
+  ],
+  "street": "",
+  "city": "Denver",
+  "state": "CO",
+  "zip": "80210",
+  "country": "US",
+  "lat": 39.6824,
+  "lon": -104.9624
+ },
+ {
+  "id": "hart-center-arena",
+  "name": "Hart Center Arena",
+  "teams": [
+   [
+    "ncaab",
+    "Holy Cross Crusaders",
+    [
+     "HC",
+     "Holy Cross",
+     "Holy Cross Crusaders"
+    ]
+   ]
+  ],
+  "street": "",
+  "city": "Worcester",
+  "state": "MA",
+  "zip": "01607",
+  "country": "US",
+  "lat": 42.2353,
+  "lon": -71.8052
+ },
+ {
+  "id": "hawkins-arena",
+  "name": "Hawkins Arena",
+  "teams": [
+   [
+    "ncaab",
+    "Mercer Bears",
+    [
+     "MER",
+     "Mercer",
+     "Mercer Bears"
+    ]
+   ]
+  ],
+  "street": "",
+  "city": "Macon",
+  "state": "GA",
+  "zip": "31201",
+  "country": "US",
+  "lat": 32.829,
+  "lon": -83.6518
+ },
+ {
+  "id": "hill-field-house",
+  "name": "Hill Field House",
+  "teams": [
+   [
+    "ncaab",
+    "Morgan State Bears",
+    [
+     "MORG",
+     "Morgan State",
+     "Morgan State Bears"
+    ]
+   ]
+  ],
+  "street": "",
+  "city": "Baltimore",
+  "state": "MD",
+  "zip": "21251",
+  "country": "US",
+  "lat": 39.3423,
+  "lon": -76.5851
+ },
+ {
+  "id": "hilliard-center",
+  "name": "Hilliard Center",
+  "teams": [
+   [
+    "ncaab",
+    "Texas A&M-Corpus Christi Islanders",
+    [
+     "AMCC",
+     "TAMU Corpus Christi",
+     "Texas A&M Corpus Christi",
+     "Texas A&M-Corpus Christi",
+     "Texas A&M-Corpus Christi Islanders"
+    ]
+   ]
+  ],
+  "street": "1901 North Shoreline Boulevard",
+  "city": "Corpus Christi",
+  "state": "TX",
+  "zip": "78401",
+  "country": "US",
+  "lat": 27.8073,
+  "lon": -97.3935
+ },
+ {
+  "id": "hilton-coliseum",
+  "name": "Hilton Coliseum",
+  "teams": [
+   [
+    "ncaab",
+    "Iowa State Cyclones",
+    [
+     "ISU",
+     "Iowa State",
+     "Iowa State Cyclones"
+    ]
+   ]
+  ],
+  "street": "1705 Center Drive",
+  "city": "Ames",
+  "state": "IA",
+  "zip": "50011",
+  "country": "US",
+  "lat": 42.021,
+  "lon": -93.6348
+ },
+ {
+  "id": "hinkle-fieldhouse",
+  "name": "Hinkle Fieldhouse",
+  "teams": [
+   [
+    "ncaab",
+    "Butler Bulldogs",
+    [
+     "BTLR",
+     "Butler",
+     "Butler Bulldogs"
+    ]
+   ]
+  ],
+  "street": "510 West 49th Street",
+  "city": "Indianapolis",
+  "state": "IN",
+  "zip": "46208",
+  "country": "US",
+  "lat": 39.8436,
+  "lon": -86.1674
+ },
+ {
+  "id": "holmes-convocation-center",
+  "name": "Holmes Convocation Center",
+  "teams": [
+   [
+    "ncaab",
+    "App State Mountaineers",
+    [
+     "APP",
+     "App State",
+     "App State Mountaineers",
+     "Appalachian State"
+    ]
+   ]
+  ],
+  "street": "111 Rivers Street",
+  "city": "Boone",
+  "state": "NC",
+  "zip": "28608",
+  "country": "US",
+  "lat": 36.2107,
+  "lon": -81.6759
+ },
+ {
+  "id": "hooper-eblen-center",
+  "name": "Hooper Eblen Center",
+  "teams": [
+   [
+    "ncaab",
+    "Tennessee Tech Golden Eagles",
+    [
+     "TNTC",
+     "Tennessee Tech",
+     "Tennessee Tech Golden Eagles"
+    ]
+   ]
+  ],
+  "street": "",
+  "city": "Cookeville",
+  "state": "TN",
+  "zip": "38501",
+  "country": "US",
+  "lat": 36.1784,
+  "lon": -85.5098
+ },
+ {
+  "id": "hope-coliseum",
+  "name": "Hope Coliseum",
+  "teams": [
+   [
+    "ncaab",
+    "West Virginia Mountaineers",
+    [
+     "WVU",
+     "West Virginia",
+     "West Virginia Mountaineers"
+    ]
+   ]
+  ],
+  "street": "",
+  "city": "Morgantown",
+  "state": "WV",
+  "zip": "",
+  "country": "US",
+  "lat": 39.6297,
+  "lon": -79.9559
+ },
+ {
+  "id": "hornet-pavilion",
+  "name": "Hornet Pavilion",
+  "teams": [
+   [
+    "ncaab",
+    "Sacramento State Hornets",
+    [
+     "SAC",
+     "Sacramento State",
+     "Sacramento State Hornets"
+    ]
+   ]
+  ],
+  "street": "",
+  "city": "Sacramento",
+  "state": "CA",
+  "zip": "",
+  "country": "US",
+  "lat": 38.5811,
+  "lon": -121.4939
+ },
+ {
+  "id": "hulman-center",
+  "name": "Hulman Center",
+  "teams": [
+   [
+    "ncaab",
+    "Indiana State Sycamores",
+    [
+     "INST",
+     "Indiana State",
+     "Indiana State Sycamores"
+    ]
+   ]
+  ],
+  "street": "",
+  "city": "Terre Haute",
+  "state": "IN",
+  "zip": "47804",
+  "country": "US",
+  "lat": 39.4685,
+  "lon": -87.4051
+ },
+ {
+  "id": "humphrey-coliseum",
+  "name": "Humphrey Coliseum",
+  "teams": [
+   [
+    "ncaab",
+    "Mississippi State Bulldogs",
+    [
+     "MSST",
+     "Mississippi State",
+     "Mississippi State Bulldogs"
+    ]
+   ]
+  ],
+  "street": "55 Coliseum Boulevard",
+  "city": "Starkville",
+  "state": "MS",
+  "zip": "39762",
+  "country": "US",
+  "lat": 33.4615,
+  "lon": -88.794
+ },
+ {
+  "id": "hyland-arena",
+  "name": "Hyland Arena",
+  "teams": [
+   [
+    "ncaab",
+    "Lindenwood Lions",
+    [
+     "LIN",
+     "Lindenwood",
+     "Lindenwood Lions"
+    ]
+   ]
+  ],
+  "street": "2051 Lions One Roar Drive",
+  "city": "Saint Charles",
+  "state": "MO",
+  "zip": "63301",
+  "country": "US",
+  "lat": 38.7892,
+  "lon": -90.5036
+ },
+ {
+  "id": "hynes-athletics-center",
+  "name": "Hynes Athletics Center",
+  "teams": [
+   [
+    "ncaab",
+    "Iona Gaels",
+    [
+     "IONA",
+     "Iona",
+     "Iona Gaels"
+    ]
+   ]
+  ],
+  "street": "",
+  "city": "New Rochelle",
+  "state": "NY",
+  "zip": "",
+  "country": "US",
+  "lat": 40.9115,
+  "lon": -73.7826
+ },
+ {
+  "id": "hytche-center",
+  "name": "Hytche Center",
+  "teams": [
+   [
+    "ncaab",
+    "Maryland Eastern Shore Hawks",
+    [
+     "Maryland Eastern Shore",
+     "Maryland Eastern Shore Hawks",
+     "UMES"
+    ]
+   ]
+  ],
+  "street": "",
+  "city": "Princess Anne",
+  "state": "MD",
+  "zip": "21853",
+  "country": "US",
+  "lat": 38.211,
+  "lon": -75.6872
+ },
+ {
+  "id": "icardo-center",
+  "name": "Icardo Center",
+  "teams": [
+   [
+    "ncaab",
+    "Cal State Bakersfield Roadrunners",
+    [
+     "CS Bakersfield",
+     "CSU Bakersfield",
+     "CSUB",
+     "Cal State Bakersfield",
+     "Cal State Bakersfield Roadrunners"
+    ]
+   ]
+  ],
+  "street": "",
+  "city": "Bakersfield",
+  "state": "CA",
+  "zip": "93311",
+  "country": "US",
+  "lat": 35.3476,
+  "lon": -119.1026
+ },
+ {
+  "id": "iccu-arena",
+  "name": "ICCU Arena",
+  "teams": [
+   [
+    "ncaab",
+    "Idaho Vandals",
+    [
+     "IDHO",
+     "Idaho",
+     "Idaho Vandals"
+    ]
+   ]
+  ],
+  "street": "",
+  "city": "Moscow",
+  "state": "ID",
+  "zip": "",
+  "country": "US",
+  "lat": 46.7324,
+  "lon": -117.0002
+ },
+ {
+  "id": "insight-credit-union-arena-at-edmunds-center",
+  "name": "Insight Credit Union Arena at Edmunds Center",
+  "teams": [
+   [
+    "ncaab",
+    "Stetson Hatters",
+    [
+     "STET",
+     "Stetson",
+     "Stetson Hatters"
+    ]
+   ]
+  ],
+  "street": "",
+  "city": "DeLand",
+  "state": "FL",
+  "zip": "",
+  "country": "US",
+  "lat": 29.0281,
+  "lon": -81.3034
+ },
+ {
+  "id": "jack-and-ruth-ann-hill-convocation-center",
+  "name": "Jack and Ruth Ann Hill Convocation Center",
+  "teams": [
+   [
+    "ncaab",
+    "Georgia Southern Eagles",
+    [
+     "GASO",
+     "Georgia Southern",
+     "Georgia Southern Eagles"
+    ]
+   ]
+  ],
+  "street": "",
+  "city": "Statesboro",
+  "state": "GA",
+  "zip": "",
+  "country": "US",
+  "lat": 32.449,
+  "lon": -81.7833
+ },
+ {
+  "id": "jack-stephens-center",
+  "name": "Jack Stephens Center",
+  "teams": [
+   [
+    "ncaab",
+    "Little Rock Trojans",
+    [
+     "Arkansas Little Rock",
+     "LR",
+     "Little Rock",
+     "Little Rock Trojans",
+     "UALR"
+    ]
+   ]
+  ],
+  "street": "",
+  "city": "Little Rock",
+  "state": "AR",
+  "zip": "72204",
+  "country": "US",
+  "lat": 34.7285,
+  "lon": -92.3405
+ },
+ {
+  "id": "jadwin-gymnasium",
+  "name": "Jadwin Gymnasium",
+  "teams": [
+   [
+    "ncaab",
+    "Princeton Tigers",
+    [
+     "PRIN",
+     "Princeton",
+     "Princeton Tigers"
+    ]
+   ]
+  ],
+  "street": "",
+  "city": "Princeton",
+  "state": "NJ",
+  "zip": "08544",
+  "country": "US",
+  "lat": 40.3434,
+  "lon": -74.6486
+ },
+ {
+  "id": "james-a-rhodes-arena",
+  "name": "James A. Rhodes Arena",
+  "teams": [
+   [
+    "ncaab",
+    "Akron Zips",
+    [
+     "AKR",
+     "Akron",
+     "Akron Zips"
+    ]
+   ]
+  ],
+  "street": "",
+  "city": "Akron",
+  "state": "OH",
+  "zip": "44304",
+  "country": "US",
+  "lat": 41.0759,
+  "lon": -81.5086
+ },
+ {
+  "id": "james-t-morris-arena",
+  "name": "James T. Morris Arena",
+  "teams": [
+   [
+    "ncaab",
+    "IU Indianapolis Jaguars",
+    [
+     "IU Indianapolis",
+     "IU Indianapolis Jaguars",
+     "IU Indy",
+     "IUIN",
+     "IUPUI"
+    ]
+   ]
+  ],
+  "street": "725 West Ohio Street",
+  "city": "Indianapolis",
+  "state": "IN",
+  "zip": "46202",
+  "country": "US",
+  "lat": 39.77,
+  "lon": -86.1711
+ },
+ {
+  "id": "jeffery-p-hazell-athletics-center",
+  "name": "Jeffery P. Hazell Athletics Center",
+  "teams": [
+   [
+    "ncaab",
+    "New Haven Chargers",
+    [
+     "NHVN",
+     "New Haven",
+     "New Haven Chargers"
+    ]
+   ]
+  ],
+  "street": "",
+  "city": "West Haven",
+  "state": "CT",
+  "zip": "",
+  "country": "US",
+  "lat": 41.2707,
+  "lon": -72.947
+ },
+ {
+  "id": "jenny-craig-pavilion",
+  "name": "Jenny Craig Pavilion",
+  "teams": [
+   [
+    "ncaab",
+    "San Diego Toreros",
+    [
+     "San Diego",
+     "San Diego Toreros",
+     "USD"
+    ]
+   ]
+  ],
+  "street": "",
+  "city": "San Diego",
+  "state": "CA",
+  "zip": "92110",
+  "country": "US",
+  "lat": 32.7745,
+  "lon": -117.1837
+ },
+ {
+  "id": "jerry-richardson-indoor-stadium",
+  "name": "Jerry Richardson Indoor Stadium",
+  "teams": [
+   [
+    "ncaab",
+    "Wofford Terriers",
+    [
+     "WOF",
+     "Wofford",
+     "Wofford Terriers"
+    ]
+   ]
+  ],
+  "street": "",
+  "city": "Spartanburg",
+  "state": "SC",
+  "zip": "29304",
+  "country": "US",
+  "lat": 34.9632,
+  "lon": -81.9329
+ },
+ {
+  "id": "jersey-mikes-arena",
+  "name": "Jersey Mike’s Arena",
+  "teams": [
+   [
+    "ncaab",
+    "Rutgers Scarlet Knights",
+    [
+     "RUTG",
+     "Rutgers",
+     "Rutgers Scarlet Knights"
+    ]
+   ]
+  ],
+  "street": "83 Rockafeller Road",
+  "city": "Piscataway",
+  "state": "NJ",
+  "zip": "08854",
+  "country": "US",
+  "lat": 40.5252,
+  "lon": -74.4414
+ },
+ {
+  "id": "jma-wireless-dome",
+  "name": "JMA Wireless Dome",
+  "teams": [
+   [
+    "ncaab",
+    "Syracuse Orange",
+    [
+     "SYR",
+     "Syracuse",
+     "Syracuse Orange"
+    ]
+   ]
+  ],
+  "street": "901 Irving Avenue",
+  "city": "Syracuse",
+  "state": "NY",
+  "zip": "13210",
+  "country": "US",
+  "lat": 43.0363,
+  "lon": -76.1364
+ },
+ {
+  "id": "joan-perry-brock-center",
+  "name": "Joan Perry Brock Center",
+  "teams": [
+   [
+    "ncaab",
+    "Longwood Lancers",
+    [
+     "LONG",
+     "Longwood",
+     "Longwood Lancers"
+    ]
+   ]
+  ],
+  "street": "",
+  "city": "Farmville",
+  "state": "VA",
+  "zip": "",
+  "country": "US",
+  "lat": 37.3025,
+  "lon": -78.3924
+ },
+ {
+  "id": "joel-diane-bloom-wellness-and-events-center",
+  "name": "Joel & Diane Bloom Wellness and Events Center",
+  "teams": [
+   [
+    "ncaab",
+    "NJIT Highlanders",
+    [
+     "NJIT",
+     "NJIT Highlanders",
+     "New Jersey Tech"
+    ]
+   ]
+  ],
+  "street": "100 Lock Street",
+  "city": "Newark",
+  "state": "NJ",
+  "zip": "07102",
+  "country": "US",
+  "lat": 40.7423,
+  "lon": -74.1804
+ },
+ {
+  "id": "john-glaser-arena",
+  "name": "John Glaser Arena",
+  "teams": [
+   [
+    "ncaab",
+    "La Salle Explorers",
+    [
+     "LAS",
+     "La Salle",
+     "La Salle Explorers"
+    ]
+   ]
+  ],
+  "street": "",
+  "city": "Philadelphia",
+  "state": "PA",
+  "zip": "",
+  "country": "US",
+  "lat": 39.9527,
+  "lon": -75.1635
+ },
+ {
+  "id": "john-j-lee-amphitheater",
+  "name": "John J. Lee Amphitheater",
+  "teams": [
+   [
+    "ncaab",
+    "Yale Bulldogs",
+    [
+     "YALE",
+     "Yale",
+     "Yale Bulldogs"
+    ]
+   ]
+  ],
+  "street": "",
+  "city": "New Haven",
+  "state": "CT",
+  "zip": "",
+  "country": "US",
+  "lat": 41.3082,
+  "lon": -72.9251
+ },
+ {
+  "id": "john-m-belk-arena",
+  "name": "John M. Belk Arena",
+  "teams": [
+   [
+    "ncaab",
+    "Davidson Wildcats",
+    [
+     "DAV",
+     "Davidson",
+     "Davidson Wildcats"
+    ]
+   ]
+  ],
+  "street": "",
+  "city": "Davidson",
+  "state": "NC",
+  "zip": "28036",
+  "country": "US",
+  "lat": 35.7902,
+  "lon": -80.2115
+ },
+ {
+  "id": "john-paul-jones-arena",
+  "name": "John Paul Jones Arena",
+  "teams": [
+   [
+    "ncaab",
+    "Virginia Cavaliers",
+    [
+     "UVA",
+     "Virginia",
+     "Virginia Cavaliers"
+    ]
+   ]
+  ],
+  "street": "",
+  "city": "Charlottesville",
+  "state": "VA",
+  "zip": "22905",
+  "country": "US",
+  "lat": 38.046,
+  "lon": -78.5066
+ },
+ {
+  "id": "john-w-pope-jr-convocation-center",
+  "name": "John W. Pope Jr. Convocation Center",
+  "teams": [
+   [
+    "ncaab",
+    "Campbell Fighting Camels",
+    [
+     "CAM",
+     "Campbell",
+     "Campbell Fighting Camels"
+    ]
+   ]
+  ],
+  "street": "",
+  "city": "Buies Creek",
+  "state": "NC",
+  "zip": "",
+  "country": "US",
+  "lat": 35.4123,
+  "lon": -78.7367
+ },
+ {
+  "id": "jon-m-huntsman-center",
+  "name": "Jon M. Huntsman Center",
+  "teams": [
+   [
+    "ncaab",
+    "Utah Utes",
+    [
+     "UTAH",
+     "Utah",
+     "Utah Utes"
+    ]
+   ]
+  ],
+  "street": "1825 South Campus Drive",
+  "city": "Salt Lake City",
+  "state": "UT",
+  "zip": "84112",
+  "country": "US",
+  "lat": 40.762,
+  "lon": -111.8388
+ },
+ {
+  "id": "jones-convocation-center",
+  "name": "Jones Convocation Center",
+  "teams": [
+   [
+    "ncaab",
+    "Chicago State Cougars",
+    [
+     "CHST",
+     "Chicago State",
+     "Chicago State Cougars"
+    ]
+   ]
+  ],
+  "street": "9501 South Doctor Martin Luther King Junior Drive",
+  "city": "Chicago",
+  "state": "IL",
+  "zip": "60628",
+  "country": "US",
+  "lat": 41.7165,
+  "lon": -87.6085
+ },
+ {
+  "id": "joseph-g-echols-hall",
+  "name": "Joseph G. Echols Hall",
+  "teams": [
+   [
+    "ncaab",
+    "Norfolk State Spartans",
+    [
+     "NORF",
+     "Norfolk State",
+     "Norfolk State Spartans"
+    ]
+   ]
+  ],
+  "street": "2600 Presidential Parkway",
+  "city": "Norfolk",
+  "state": "VA",
+  "zip": "23504",
+  "country": "US",
+  "lat": 36.848,
+  "lon": -76.2582
+ },
+ {
+  "id": "kaplan-arena",
+  "name": "Kaplan Arena",
+  "teams": [
+   [
+    "ncaab",
+    "William & Mary Tribe",
+    [
+     "W&M",
+     "William & Mary",
+     "William & Mary Tribe",
+     "William and Mary"
+    ]
+   ]
+  ],
+  "street": "751 Ukrop Way",
+  "city": "Williamsburg",
+  "state": "VA",
+  "zip": "23185",
+  "country": "US",
+  "lat": 37.2735,
+  "lon": -76.7197
+ },
+ {
+  "id": "kathleen-and-tom-elam-center",
+  "name": "Kathleen and Tom Elam Center",
+  "teams": [
+   [
+    "ncaab",
+    "UT Martin Skyhawks",
+    [
+     "Tennessee Martin",
+     "UT Martin",
+     "UT Martin Skyhawks",
+     "UTM"
+    ]
+   ]
+  ],
+  "street": "",
+  "city": "Martin",
+  "state": "TN",
+  "zip": "",
+  "country": "US",
+  "lat": 36.3433,
+  "lon": -88.8504
+ },
+ {
+  "id": "kennedy-family-athletic-complex",
+  "name": "Kennedy Family Athletic Complex",
+  "teams": [
+   [
+    "ncaab",
+    "UMass Lowell River Hawks",
+    [
+     "Massachusetts Lowell",
+     "UML",
+     "UMass Lowell",
+     "UMass Lowell River Hawks"
+    ]
+   ]
+  ],
+  "street": "",
+  "city": "Lowell",
+  "state": "MA",
+  "zip": "",
+  "country": "US",
+  "lat": 42.6414,
+  "lon": -71.3085
+ },
+ {
+  "id": "kfc-yum-center",
+  "name": "KFC Yum! Center",
+  "teams": [
+   [
+    "ncaab",
+    "Louisville Cardinals",
+    [
+     "LOU",
+     "Louisville",
+     "Louisville Cardinals"
+    ]
+   ]
+  ],
+  "street": "1 North 2nd Street",
+  "city": "Louisville",
+  "state": "KY",
+  "zip": "40202",
+  "country": "US",
+  "lat": 38.2577,
+  "lon": -85.7539
+ },
+ {
+  "id": "kimmel-arena",
+  "name": "Kimmel Arena",
+  "teams": [
+   [
+    "ncaab",
+    "UNC Asheville Bulldogs",
+    [
+     "NC Asheville",
+     "UNC Asheville",
+     "UNC Asheville Bulldogs",
+     "UNCA"
+    ]
+   ]
+  ],
+  "street": "227 Campus Drive",
+  "city": "Asheville",
+  "state": "NC",
+  "zip": "28804",
+  "country": "US",
+  "lat": 35.618,
+  "lon": -82.5688
+ },
+ {
+  "id": "kirby-sports-center",
+  "name": "Kirby Sports Center",
+  "teams": [
+   [
+    "ncaab",
+    "Lafayette Leopards",
+    [
+     "LAF",
+     "Lafayette",
+     "Lafayette Leopards"
+    ]
+   ]
+  ],
+  "street": "",
+  "city": "Easton",
+  "state": "PA",
+  "zip": "18042",
+  "country": "US",
+  "lat": 40.7017,
+  "lon": -75.2098
+ },
+ {
+  "id": "knapp-center",
+  "name": "Knapp Center",
+  "teams": [
+   [
+    "ncaab",
+    "Drake Bulldogs",
+    [
+     "DRKE",
+     "Drake",
+     "Drake Bulldogs"
+    ]
+   ]
+  ],
+  "street": "2525 Forest Avenue",
+  "city": "Des Moines",
+  "state": "IA",
+  "zip": "50311",
+  "country": "US",
+  "lat": 41.6048,
+  "lon": -93.6523
+ },
+ {
+  "id": "knights-hall",
+  "name": "Knights Hall",
+  "teams": [
+   [
+    "ncaab",
+    "Bellarmine Knights",
+    [
+     "BELL",
+     "Bellarmine",
+     "Bellarmine Knights"
+    ]
+   ]
+  ],
+  "street": "",
+  "city": "Louisville",
+  "state": "KY",
+  "zip": "40205",
+  "country": "US",
+  "lat": 38.2216,
+  "lon": -85.7052
+ },
+ {
+  "id": "knott-arena",
+  "name": "Knott Arena",
+  "teams": [
+   [
+    "ncaab",
+    "Mount St. Mary's Mountaineers",
+    [
+     "MSM",
+     "Mount Saint Marys",
+     "Mount St. Mary's",
+     "Mount St. Mary's Mountaineers",
+     "Mt St Marys"
+    ]
+   ]
+  ],
+  "street": "",
+  "city": "Emmitsburg",
+  "state": "MD",
+  "zip": "",
+  "country": "US",
+  "lat": 39.7045,
+  "lon": -77.3269
+ },
+ {
+  "id": "koessler-athletic-center",
+  "name": "Koessler Athletic Center",
+  "teams": [
+   [
+    "ncaab",
+    "Canisius Golden Griffins",
+    [
+     "CAN",
+     "Canisius",
+     "Canisius Golden Griffins"
+    ]
+   ]
+  ],
+  "street": "",
+  "city": "Buffalo",
+  "state": "NY",
+  "zip": "14208",
+  "country": "US",
+  "lat": 42.9209,
+  "lon": -78.8576
+ },
+ {
+  "id": "kohl-center",
+  "name": "Kohl Center",
+  "teams": [
+   [
+    "ncaab",
+    "Wisconsin Badgers",
+    [
+     "WIS",
+     "Wisconsin",
+     "Wisconsin Badgers"
+    ]
+   ]
+  ],
+  "street": "601 West Dayton Street",
+  "city": "Madison",
+  "state": "WI",
+  "zip": "53715",
+  "country": "US",
+  "lat": 43.0694,
+  "lon": -89.3969
+ },
+ {
+  "id": "lakefront-arena",
+  "name": "Lakefront Arena",
+  "teams": [
+   [
+    "ncaab",
+    "LSU New Orleans Privateers",
+    [
+     "LSU New Orleans",
+     "LSU New Orleans Privateers",
+     "NOLA",
+     "New Orleans",
+     "UNO"
+    ]
+   ]
+  ],
+  "street": "6801 Franklin Avenue",
+  "city": "New Orleans",
+  "state": "LA",
+  "zip": "70148",
+  "country": "US",
+  "lat": 30.0301,
+  "lon": -90.0505
+ },
+ {
+  "id": "lavietes-pavilion",
+  "name": "Lavietes Pavilion",
+  "teams": [
+   [
+    "ncaab",
+    "Harvard Crimson",
+    [
+     "HARV",
+     "Harvard",
+     "Harvard Crimson"
+    ]
+   ]
+  ],
+  "street": "",
+  "city": "Cambridge",
+  "state": "MA",
+  "zip": "",
+  "country": "US",
+  "lat": 42.3656,
+  "lon": -71.104
+ },
+ {
+  "id": "lawler-arena",
+  "name": "Lawler Arena",
+  "teams": [
+   [
+    "ncaab",
+    "Merrimack Warriors",
+    [
+     "MRMK",
+     "Merrimack",
+     "Merrimack Warriors"
+    ]
+   ]
+  ],
+  "street": "",
+  "city": "North Andover",
+  "state": "MA",
+  "zip": "01845",
+  "country": "US",
+  "lat": 42.6679,
+  "lon": -71.1201
+ },
+ {
+  "id": "lawlor-events-center",
+  "name": "Lawlor Events Center",
+  "teams": [
+   [
+    "ncaab",
+    "Nevada Wolf Pack",
+    [
+     "NEV",
+     "Nevada",
+     "Nevada Wolf Pack"
+    ]
+   ]
+  ],
+  "street": "",
+  "city": "Reno",
+  "state": "NV",
+  "zip": "89557",
+  "country": "US",
+  "lat": 39.5451,
+  "lon": -119.8183
+ },
+ {
+  "id": "lbs-financial-credit-union-pyramid",
+  "name": "LBS Financial Credit Union Pyramid",
+  "teams": [
+   [
+    "ncaab",
+    "Long Beach State Beach",
+    [
+     "LBSU",
+     "Long Beach State",
+     "Long Beach State Beach"
+    ]
+   ]
+  ],
+  "street": "1250 North Bellflower Boulevard",
+  "city": "Long Beach",
+  "state": "CA",
+  "zip": "90840",
+  "country": "US",
+  "lat": 33.7873,
+  "lon": -118.1144
+ },
+ {
+  "id": "leavey-center",
+  "name": "Leavey Center",
+  "teams": [
+   [
+    "ncaab",
+    "Santa Clara Broncos",
+    [
+     "SCU",
+     "Santa Clara",
+     "Santa Clara Broncos"
+    ]
+   ]
+  ],
+  "street": "500 El Camino Real",
+  "city": "Santa Clara",
+  "state": "CA",
+  "zip": "95053",
+  "country": "US",
+  "lat": 37.3492,
+  "lon": -121.9352
+ },
+ {
+  "id": "lee-e-williams-athletics-and-assembly-center",
+  "name": "Lee E. Williams Athletics and Assembly Center",
+  "teams": [
+   [
+    "ncaab",
+    "Jackson State Tigers",
+    [
+     "JKST",
+     "Jackson State",
+     "Jackson State Tigers"
+    ]
+   ]
+  ],
+  "street": "",
+  "city": "Jackson",
+  "state": "MS",
+  "zip": "39209",
+  "country": "US",
+  "lat": 32.2997,
+  "lon": -90.2119
+ },
+ {
+  "id": "lee-penny-anderson-arena",
+  "name": "Lee & Penny Anderson Arena",
+  "teams": [
+   [
+    "ncaab",
+    "St. Thomas Tommies",
+    [
+     "STMN",
+     "St Thomas MN",
+     "St Thomas Minnesota",
+     "St. Thomas",
+     "St. Thomas Tommies"
+    ]
+   ]
+  ],
+  "street": "",
+  "city": "Saint Paul",
+  "state": "MN",
+  "zip": "55105",
+  "country": "US",
+  "lat": 44.9397,
+  "lon": -93.1944
+ },
+ {
+  "id": "leede-arena",
+  "name": "Leede Arena",
+  "teams": [
+   [
+    "ncaab",
+    "Dartmouth Big Green",
+    [
+     "DART",
+     "Dartmouth",
+     "Dartmouth Big Green"
+    ]
+   ]
+  ],
+  "street": "",
+  "city": "Hanover",
+  "state": "NH",
+  "zip": "",
+  "country": "US",
+  "lat": 43.7024,
+  "lon": -72.2892
+ },
+ {
+  "id": "leo-d-mahoney-arena",
+  "name": "Leo D. Mahoney Arena",
+  "teams": [
+   [
+    "ncaab",
+    "Fairfield Stags",
+    [
+     "FAIR",
+     "Fairfield",
+     "Fairfield Stags"
+    ]
+   ]
+  ],
+  "street": "",
+  "city": "Fairfield",
+  "state": "CT",
+  "zip": "",
+  "country": "US",
+  "lat": 41.1412,
+  "lon": -73.2637
+ },
+ {
+  "id": "levien-gymnasium",
+  "name": "Levien Gymnasium",
+  "teams": [
+   [
+    "ncaab",
+    "Columbia Lions",
+    [
+     "COLU",
+     "Columbia",
+     "Columbia Lions"
+    ]
+   ]
+  ],
+  "street": "",
+  "city": "New York",
+  "state": "NY",
+  "zip": "",
+  "country": "US",
+  "lat": 40.7127,
+  "lon": -74.006
+ },
+ {
+  "id": "liacouras-center",
+  "name": "Liacouras Center",
+  "teams": [
+   [
+    "ncaab",
+    "Temple Owls",
+    [
+     "TEM",
+     "Temple",
+     "Temple Owls"
+    ]
+   ]
+  ],
+  "street": "1776 North Broad Street",
+  "city": "Philadelphia",
+  "state": "PA",
+  "zip": "19121",
+  "country": "US",
+  "lat": 39.9798,
+  "lon": -75.1586
+ },
+ {
+  "id": "liberty-arena",
+  "name": "Liberty Arena",
+  "teams": [
+   [
+    "ncaab",
+    "Liberty Flames",
+    [
+     "LIB",
+     "Liberty",
+     "Liberty Flames"
+    ]
+   ]
+  ],
+  "street": "",
+  "city": "Lynchburg",
+  "state": "VA",
+  "zip": "24515",
+  "country": "US",
+  "lat": 37.3493,
+  "lon": -79.1802
+ },
+ {
+  "id": "liberty-arena-southern-indiana",
+  "name": "Liberty Arena",
+  "teams": [
+   [
+    "ncaab",
+    "Southern Indiana Screaming Eagles",
+    [
+     "Southern Indiana",
+     "Southern Indiana Screaming Eagles",
+     "USI"
+    ]
+   ]
+  ],
+  "street": "8600 University Boulevard",
+  "city": "Evansville",
+  "state": "IN",
+  "zip": "47712",
+  "country": "US",
+  "lat": 37.962,
+  "lon": -87.6748
+ },
+ {
+  "id": "liontree-arena",
+  "name": "LionTree Arena",
+  "teams": [
+   [
+    "ncaab",
+    "UC San Diego Tritons",
+    [
+     "UC San Diego",
+     "UC San Diego Tritons",
+     "UCSD"
+    ]
+   ]
+  ],
+  "street": "",
+  "city": "San Diego",
+  "state": "CA",
+  "zip": "",
+  "country": "US",
+  "lat": 32.7157,
+  "lon": -117.1638
+ },
+ {
+  "id": "littlejohn-coliseum",
+  "name": "Littlejohn Coliseum",
+  "teams": [
+   [
+    "ncaab",
+    "Clemson Tigers",
+    [
+     "CLEM",
+     "Clemson",
+     "Clemson Tigers"
+    ]
+   ]
+  ],
+  "street": "",
+  "city": "Clemson",
+  "state": "SC",
+  "zip": "29634",
+  "country": "US",
+  "lat": 34.6802,
+  "lon": -82.8465
+ },
+ {
+  "id": "ljvm-coliseum",
+  "name": "LJVM Coliseum",
+  "teams": [
+   [
+    "ncaab",
+    "Wake Forest Demon Deacons",
+    [
+     "WAKE",
+     "Wake Forest",
+     "Wake Forest Demon Deacons"
+    ]
+   ]
+  ],
+  "street": "",
+  "city": "Winston-Salem",
+  "state": "NC",
+  "zip": "",
+  "country": "US",
+  "lat": 36.0998,
+  "lon": -80.2441
+ },
+ {
+  "id": "lloyd-noble-center",
+  "name": "Lloyd Noble Center",
+  "teams": [
+   [
+    "ncaab",
+    "Oklahoma Sooners",
+    [
+     "OU",
+     "Oklahoma",
+     "Oklahoma Sooners"
+    ]
+   ]
+  ],
+  "street": "2900 Jenkins Avenue",
+  "city": "Norman",
+  "state": "OK",
+  "zip": "73069",
+  "country": "US",
+  "lat": 35.187,
+  "lon": -97.4443
+ },
+ {
+  "id": "lundholm-gymnasium",
+  "name": "Lundholm Gymnasium",
+  "teams": [
+   [
+    "ncaab",
+    "New Hampshire Wildcats",
+    [
+     "New Hampshire",
+     "New Hampshire Wildcats",
+     "UNH"
+    ]
+   ]
+  ],
+  "street": "",
+  "city": "Durham",
+  "state": "NH",
+  "zip": "",
+  "country": "US",
+  "lat": 43.1214,
+  "lon": -70.9177
+ },
+ {
+  "id": "m-a-c-center",
+  "name": "M.A.C. Center",
+  "teams": [
+   [
+    "ncaab",
+    "Kent State Golden Flashes",
+    [
+     "KENT",
+     "Kent State",
+     "Kent State Golden Flashes"
+    ]
+   ]
+  ],
+  "street": "",
+  "city": "Kent",
+  "state": "OH",
+  "zip": "",
+  "country": "US",
+  "lat": 41.1513,
+  "lon": -81.3578
+ },
+ {
+  "id": "m-t-bank-arena",
+  "name": "M&T Bank Arena",
+  "teams": [
+   [
+    "ncaab",
+    "Quinnipiac Bobcats",
+    [
+     "QUIN",
+     "Quinnipiac",
+     "Quinnipiac Bobcats"
+    ]
+   ]
+  ],
+  "street": "",
+  "city": "Hamden",
+  "state": "CT",
+  "zip": "06514",
+  "country": "US",
+  "lat": 41.414,
+  "lon": -72.9112
+ },
+ {
+  "id": "m-t-bank-center-at-gampel-pavilion",
+  "name": "M&T Bank Center at Gampel Pavilion",
+  "teams": [
+   [
+    "ncaab",
+    "UConn Huskies",
+    [
+     "CONN",
+     "Connecticut",
+     "UConn",
+     "UConn Huskies"
+    ]
+   ]
+  ],
+  "street": "",
+  "city": "Storrs",
+  "state": "CT",
+  "zip": "",
+  "country": "US",
+  "lat": 41.8086,
+  "lon": -72.2513
+ },
+ {
+  "id": "mabee-center",
+  "name": "Mabee Center",
+  "teams": [
+   [
+    "ncaab",
+    "Oral Roberts Golden Eagles",
+    [
+     "ORU",
+     "Oral Roberts",
+     "Oral Roberts Golden Eagles"
+    ]
+   ]
+  ],
+  "street": "7777 South Lewis Avenue East",
+  "city": "Tulsa",
+  "state": "OK",
+  "zip": "74136",
+  "country": "US",
+  "lat": 36.0481,
+  "lon": -95.9557
+ },
+ {
+  "id": "mackey-arena",
+  "name": "Mackey Arena",
+  "teams": [
+   [
+    "ncaab",
+    "Purdue Boilermakers",
+    [
+     "PUR",
+     "Purdue",
+     "Purdue Boilermakers"
+    ]
+   ]
+  ],
+  "street": "900 John R. Wooden Drive",
+  "city": "West Lafayette",
+  "state": "IN",
+  "zip": "47907",
+  "country": "US",
+  "lat": 40.4333,
+  "lon": -86.9162
+ },
+ {
+  "id": "maples-pavilion",
+  "name": "Maples Pavilion",
+  "teams": [
+   [
+    "ncaab",
+    "Stanford Cardinal",
+    [
+     "STAN",
+     "Stanford",
+     "Stanford Cardinal"
+    ]
+   ]
+  ],
+  "street": "655 Campus Drive",
+  "city": "Stanford",
+  "state": "CA",
+  "zip": "94304",
+  "country": "US",
+  "lat": 37.4295,
+  "lon": -122.1606
+ },
+ {
+  "id": "marriott-center",
+  "name": "Marriott Center",
+  "teams": [
+   [
+    "ncaab",
+    "BYU Cougars",
+    [
+     "BYU",
+     "BYU Cougars",
+     "Brigham Young"
+    ]
+   ]
+  ],
+  "street": "500 University Parkway",
+  "city": "Provo",
+  "state": "UT",
+  "zip": "84602",
+  "country": "US",
+  "lat": 40.2541,
+  "lon": -111.6494
+ },
+ {
+  "id": "matthew-knight-arena",
+  "name": "Matthew Knight Arena",
+  "teams": [
+   [
+    "ncaab",
+    "Oregon Ducks",
+    [
+     "ORE",
+     "Oregon",
+     "Oregon Ducks"
+    ]
+   ]
+  ],
+  "street": "",
+  "city": "Eugene",
+  "state": "OR",
+  "zip": "97403",
+  "country": "US",
+  "lat": 44.0448,
+  "lon": -123.0664
+ },
+ {
+  "id": "mcalister-field-house",
+  "name": "McAlister Field House",
+  "teams": [
+   [
+    "ncaab",
+    "The Citadel Bulldogs",
+    [
+     "CIT",
+     "Citadel",
+     "The Citadel",
+     "The Citadel Bulldogs"
+    ]
+   ]
+  ],
+  "street": "",
+  "city": "Charleston",
+  "state": "SC",
+  "zip": "29409",
+  "country": "US",
+  "lat": 32.7986,
+  "lon": -79.9625
+ },
+ {
+  "id": "mccamish-pavilion",
+  "name": "McCamish Pavilion",
+  "teams": [
+   [
+    "ncaab",
+    "Georgia Tech Yellow Jackets",
+    [
+     "GT",
+     "Georgia Tech",
+     "Georgia Tech Yellow Jackets"
+    ]
+   ]
+  ],
+  "street": "965 Fowler Street Northwest",
+  "city": "Atlanta",
+  "state": "GA",
+  "zip": "30318",
+  "country": "US",
+  "lat": 33.7806,
+  "lon": -84.3928
+ },
+ {
+  "id": "mccann-arena",
+  "name": "McCann Arena",
+  "teams": [
+   [
+    "ncaab",
+    "Marist Red Foxes",
+    [
+     "MRST",
+     "Marist",
+     "Marist Red Foxes"
+    ]
+   ]
+  ],
+  "street": "",
+  "city": "Poughkeepsie",
+  "state": "NY",
+  "zip": "",
+  "country": "US",
+  "lat": 41.7066,
+  "lon": -73.9284
+ },
+ {
+  "id": "mccarthey-athletic-center",
+  "name": "McCarthey Athletic Center",
+  "teams": [
+   [
+    "ncaab",
+    "Gonzaga Bulldogs",
+    [
+     "GONZ",
+     "Gonzaga",
+     "Gonzaga Bulldogs"
+    ]
+   ]
+  ],
+  "street": "502 East Boone Avenue",
+  "city": "Spokane",
+  "state": "WA",
+  "zip": "99258",
+  "country": "US",
+  "lat": 47.6654,
+  "lon": -117.3991
+ },
+ {
+  "id": "mcdermott-center",
+  "name": "McDermott Center",
+  "teams": [
+   [
+    "ncaab",
+    "Incarnate Word Cardinals",
+    [
+     "Incarnate Word",
+     "Incarnate Word Cardinals",
+     "UIW"
+    ]
+   ]
+  ],
+  "street": "",
+  "city": "San Antonio",
+  "state": "TX",
+  "zip": "78221",
+  "country": "US",
+  "lat": 29.4681,
+  "lon": -98.4693
+ },
+ {
+  "id": "mcdougald-mclendon-arena",
+  "name": "McDougald-McLendon Arena",
+  "teams": [
+   [
+    "ncaab",
+    "North Carolina Central Eagles",
+    [
+     "NC Central",
+     "NCCU",
+     "North Carolina Central",
+     "North Carolina Central Eagles"
+    ]
+   ]
+  ],
+  "street": "",
+  "city": "Durham",
+  "state": "NC",
+  "zip": "",
+  "country": "US",
+  "lat": 35.9967,
+  "lon": -78.9018
+ },
+ {
+  "id": "mcguirk-arena",
+  "name": "McGuirk Arena",
+  "teams": [
+   [
+    "ncaab",
+    "Central Michigan Chippewas",
+    [
+     "CMU",
+     "Central Michigan",
+     "Central Michigan Chippewas"
+    ]
+   ]
+  ],
+  "street": "1200 South Franklin Street",
+  "city": "Mount Pleasant",
+  "state": "MI",
+  "zip": "48858",
+  "country": "US",
+  "lat": 43.5816,
+  "lon": -84.7742
+ },
+ {
+  "id": "mckale-center-at-alkeme-arena",
+  "name": "McKale Center at ALKEME Arena",
+  "teams": [
+   [
+    "ncaab",
+    "Arizona Wildcats",
+    [
+     "ARIZ",
+     "Arizona",
+     "Arizona Wildcats"
+    ]
+   ]
+  ],
+  "street": "",
+  "city": "Tucson",
+  "state": "AZ",
+  "zip": "",
+  "country": "US",
+  "lat": 32.2229,
+  "lon": -110.9748
+ },
+ {
+  "id": "mckenzie-arena",
+  "name": "McKenzie Arena",
+  "teams": [
+   [
+    "ncaab",
+    "Chattanooga Mocs",
+    [
+     "Chattanooga",
+     "Chattanooga Mocs",
+     "UTC"
+    ]
+   ]
+  ],
+  "street": "720 East 4th Street",
+  "city": "Chattanooga",
+  "state": "TN",
+  "zip": "37403",
+  "country": "US",
+  "lat": 35.0504,
+  "lon": -85.3009
+ },
+ {
+  "id": "mcleod-center",
+  "name": "McLeod Center",
+  "teams": [
+   [
+    "ncaab",
+    "Northern Iowa Panthers",
+    [
+     "Northern Iowa",
+     "Northern Iowa Panthers",
+     "UNI"
+    ]
+   ]
+  ],
+  "street": "",
+  "city": "Cedar Falls",
+  "state": "IA",
+  "zip": "50613",
+  "country": "US",
+  "lat": 42.5142,
+  "lon": -92.4673
+ },
+ {
+  "id": "memorial-coliseum",
+  "name": "Memorial Coliseum",
+  "teams": [
+   [
+    "ncaab",
+    "Purdue Fort Wayne Mastodons",
+    [
+     "Fort Wayne",
+     "IPFW",
+     "PFW",
+     "Purdue Fort Wayne",
+     "Purdue Fort Wayne Mastodons"
+    ]
+   ]
+  ],
+  "street": "4000 Parnell Avenue",
+  "city": "Fort Wayne",
+  "state": "IN",
+  "zip": "46805",
+  "country": "US",
+  "lat": 41.1154,
+  "lon": -85.1242
+ },
+ {
+  "id": "memorial-gymnasium",
+  "name": "Memorial Gymnasium",
+  "teams": [
+   [
+    "ncaab",
+    "Vanderbilt Commodores",
+    [
+     "VAN",
+     "Vanderbilt",
+     "Vanderbilt Commodores"
+    ]
+   ]
+  ],
+  "street": "25th Avenue South",
+  "city": "Nashville",
+  "state": "TN",
+  "zip": "37212",
+  "country": "US",
+  "lat": 36.1445,
+  "lon": -86.8073
+ },
+ {
+  "id": "memorial-hall",
+  "name": "Memorial Hall",
+  "teams": [
+   [
+    "ncaab",
+    "Delaware State Hornets",
+    [
+     "DSU",
+     "Delaware State",
+     "Delaware State Hornets"
+    ]
+   ]
+  ],
+  "street": "",
+  "city": "Dover",
+  "state": "DE",
+  "zip": "19904",
+  "country": "US",
+  "lat": 39.1873,
+  "lon": -75.5428
+ },
+ {
+  "id": "mercyhurst-athletic-center",
+  "name": "Mercyhurst Athletic Center",
+  "teams": [
+   [
+    "ncaab",
+    "Mercyhurst Lakers",
+    [
+     "MERC",
+     "Mercyhurst",
+     "Mercyhurst Lakers"
+    ]
+   ]
+  ],
+  "street": "501 East 38th Street",
+  "city": "Erie",
+  "state": "PA",
+  "zip": "16546",
+  "country": "US",
+  "lat": 42.1039,
+  "lon": -80.0559
+ },
+ {
+  "id": "merkert-gymnasium",
+  "name": "Merkert Gymnasium",
+  "teams": [
+   [
+    "ncaab",
+    "Stonehill Skyhawks",
+    [
+     "STO",
+     "Stonehill",
+     "Stonehill Skyhawks"
+    ]
+   ]
+  ],
+  "street": "",
+  "city": "South Easton",
+  "state": "MA",
+  "zip": "02357",
+  "country": "US",
+  "lat": 42.0575,
+  "lon": -71.0789
+ },
+ {
+  "id": "michael-j-hagan-85-arena",
+  "name": "Michael J. Hagan '85 Arena",
+  "teams": [
+   [
+    "ncaab",
+    "Saint Joseph's Hawks",
+    [
+     "JOES",
+     "Saint Joseph's",
+     "Saint Joseph's Hawks",
+     "St Josephs"
+    ]
+   ]
+  ],
+  "street": "",
+  "city": "Philadelphia",
+  "state": "PA",
+  "zip": "",
+  "country": "US",
+  "lat": 39.9527,
+  "lon": -75.1635
+ },
+ {
+  "id": "millett-hall",
+  "name": "Millett Hall",
+  "teams": [
+   [
+    "ncaab",
+    "Miami (OH) RedHawks",
+    [
+     "M-OH",
+     "Miami (OH)",
+     "Miami (OH) RedHawks",
+     "Miami OH",
+     "Miami Ohio"
+    ]
+   ]
+  ],
+  "street": "",
+  "city": "Oxford",
+  "state": "OH",
+  "zip": "45056",
+  "country": "US",
+  "lat": 39.5172,
+  "lon": -84.7346
+ },
+ {
+  "id": "mitchell-center",
+  "name": "Mitchell Center",
+  "teams": [
+   [
+    "ncaab",
+    "South Alabama Jaguars",
+    [
+     "South Alabama",
+     "South Alabama Jaguars",
+     "USA"
+    ]
+   ]
+  ],
+  "street": "",
+  "city": "Mobile",
+  "state": "AL",
+  "zip": "36688",
+  "country": "US",
+  "lat": 30.6923,
+  "lon": -88.1797
+ },
+ {
+  "id": "mizzou-arena",
+  "name": "Mizzou Arena",
+  "teams": [
+   [
+    "ncaab",
+    "Missouri Tigers",
+    [
+     "MIZ",
+     "Missouri",
+     "Missouri Tigers"
+    ]
+   ]
+  ],
+  "street": "",
+  "city": "Columbia",
+  "state": "MO",
+  "zip": "65212",
+  "country": "US",
+  "lat": 38.9325,
+  "lon": -92.3337
+ },
+ {
+  "id": "moby-arena",
+  "name": "Moby Arena",
+  "teams": [
+   [
+    "ncaab",
+    "Colorado State Rams",
+    [
+     "CSU",
+     "Colorado State",
+     "Colorado State Rams"
+    ]
+   ]
+  ],
+  "street": "951 West Plum Street",
+  "city": "Fort Collins",
+  "state": "CO",
+  "zip": "80521",
+  "country": "US",
+  "lat": 40.5757,
+  "lon": -105.0932
+ },
+ {
+  "id": "montagne-center",
+  "name": "Montagne Center",
+  "teams": [
+   [
+    "ncaab",
+    "Lamar Cardinals",
+    [
+     "LAM",
+     "Lamar",
+     "Lamar Cardinals"
+    ]
+   ]
+  ],
+  "street": "4400 South Martin Luther King Junior Parkway",
+  "city": "Beaumont",
+  "state": "TX",
+  "zip": "77710",
+  "country": "US",
+  "lat": 30.0441,
+  "lon": -94.0707
+ },
+ {
+  "id": "moody-center",
+  "name": "Moody Center",
+  "teams": [
+   [
+    "ncaab",
+    "Texas Longhorns",
+    [
+     "TEX",
+     "Texas",
+     "Texas Longhorns"
+    ]
+   ]
+  ],
+  "street": "2001 Robert Dedman Drive",
+  "city": "Austin",
+  "state": "TX",
+  "zip": "78712",
+  "country": "US",
+  "lat": 30.2809,
+  "lon": -97.7307
+ },
+ {
+  "id": "moody-coliseum",
+  "name": "Moody Coliseum",
+  "teams": [
+   [
+    "ncaab",
+    "Abilene Christian Wildcats",
+    [
+     "ACU",
+     "Abilene Christian",
+     "Abilene Christian Wildcats"
+    ]
+   ]
+  ],
+  "street": "",
+  "city": "Abilene",
+  "state": "TX",
+  "zip": "79699",
+  "country": "US",
+  "lat": 32.4704,
+  "lon": -99.7092
+ },
+ {
+  "id": "moody-coliseum-smu",
+  "name": "Moody Coliseum",
+  "teams": [
+   [
+    "ncaab",
+    "SMU Mustangs",
+    [
+     "SMU",
+     "SMU Mustangs",
+     "Southern Methodist"
+    ]
+   ]
+  ],
+  "street": "6005 Bush Avenue",
+  "city": "Dallas",
+  "state": "TX",
+  "zip": "75205",
+  "country": "US",
+  "lat": 32.8404,
+  "lon": -96.7807
+ },
+ {
+  "id": "moore-gymnasium",
+  "name": "Moore Gymnasium",
+  "teams": [
+   [
+    "ncaab",
+    "Bethune-Cookman Wildcats",
+    [
+     "BCU",
+     "Bethune Cookman",
+     "Bethune-Cookman",
+     "Bethune-Cookman Wildcats"
+    ]
+   ]
+  ],
+  "street": "",
+  "city": "Daytona Beach",
+  "state": "FL",
+  "zip": "",
+  "country": "US",
+  "lat": 29.2108,
+  "lon": -81.0228
+ },
+ {
+  "id": "mott-athletics-center",
+  "name": "Mott Athletics Center",
+  "teams": [
+   [
+    "ncaab",
+    "Cal Poly Mustangs",
+    [
+     "CP",
+     "Cal Poly",
+     "Cal Poly Mustangs"
+    ]
+   ]
+  ],
+  "street": "",
+  "city": "San Luis Obispo",
+  "state": "CA",
+  "zip": "",
+  "country": "US",
+  "lat": 35.354,
+  "lon": -120.3757
+ },
+ {
+  "id": "mullins-center",
+  "name": "Mullins Center",
+  "teams": [
+   [
+    "ncaab",
+    "Massachusetts Minutemen",
+    [
+     "MASS",
+     "Massachusetts",
+     "Massachusetts Minutemen",
+     "UMass"
+    ]
+   ]
+  ],
+  "street": "200 Commonwealth Avenue",
+  "city": "Amherst",
+  "state": "MA",
+  "zip": "01003",
+  "country": "US",
+  "lat": 42.3895,
+  "lon": -72.5334
+ },
+ {
+  "id": "murphy-center",
+  "name": "Murphy Center",
+  "teams": [
+   [
+    "ncaab",
+    "Middle Tennessee Blue Raiders",
+    [
+     "MTSU",
+     "Middle Tennessee",
+     "Middle Tennessee Blue Raiders"
+    ]
+   ]
+  ],
+  "street": "",
+  "city": "Murfreesboro",
+  "state": "TN",
+  "zip": "37130",
+  "country": "US",
+  "lat": 35.8524,
+  "lon": -86.3695
+ },
+ {
+  "id": "mvp-arena",
+  "name": "MVP Arena",
+  "teams": [
+   [
+    "ncaab",
+    "Siena Saints",
+    [
+     "SIE",
+     "Siena",
+     "Siena Saints"
+    ]
+   ]
+  ],
+  "street": "51 South Pearl Street",
+  "city": "Albany",
+  "state": "NY",
+  "zip": "12202",
+  "country": "US",
+  "lat": 42.6486,
+  "lon": -73.7547
+ },
+ {
+  "id": "neville-arena",
+  "name": "Neville Arena",
+  "teams": [
+   [
+    "ncaab",
+    "Auburn Tigers",
+    [
+     "AUB",
+     "Auburn",
+     "Auburn Tigers"
+    ]
+   ]
+  ],
+  "street": "250 Beard-Eaves Court",
+  "city": "Auburn",
+  "state": "AL",
+  "zip": "36849",
+  "country": "US",
+  "lat": 32.6026,
+  "lon": -85.4925
+ },
+ {
+  "id": "newman-arena",
+  "name": "Newman Arena",
+  "teams": [
+   [
+    "ncaab",
+    "Cornell Big Red",
+    [
+     "COR",
+     "Cornell",
+     "Cornell Big Red"
+    ]
+   ]
+  ],
+  "street": "",
+  "city": "Ithaca",
+  "state": "NY",
+  "zip": "",
+  "country": "US",
+  "lat": 42.4374,
+  "lon": -76.5484
+ },
+ {
+  "id": "niu-convocation-center",
+  "name": "NIU Convocation Center",
+  "teams": [
+   [
+    "ncaab",
+    "Northern Illinois Huskies",
+    [
+     "NIU",
+     "Northern Illinois",
+     "Northern Illinois Huskies"
+    ]
+   ]
+  ],
+  "street": "",
+  "city": "Dekalb",
+  "state": "IL",
+  "zip": "",
+  "country": "US",
+  "lat": 41.8903,
+  "lon": -88.7714
+ },
+ {
+  "id": "nutter-center",
+  "name": "Nutter Center",
+  "teams": [
+   [
+    "ncaab",
+    "Wright State Raiders",
+    [
+     "WRST",
+     "Wright State",
+     "Wright State Raiders"
+    ]
+   ]
+  ],
+  "street": "",
+  "city": "Dayton",
+  "state": "OH",
+  "zip": "45435",
+  "country": "US",
+  "lat": 39.7821,
+  "lon": -84.0523
+ },
+ {
+  "id": "ocean-bank-convocation-center",
+  "name": "Ocean Bank Convocation Center",
+  "teams": [
+   [
+    "ncaab",
+    "Florida International Panthers",
+    [
+     "FIU",
+     "Florida International",
+     "Florida International Panthers"
+    ]
+   ]
+  ],
+  "street": "",
+  "city": "Miami",
+  "state": "FL",
+  "zip": "33199",
+  "country": "US",
+  "lat": 25.7569,
+  "lon": -80.3798
+ },
+ {
+  "id": "ou-credit-union-o-rena",
+  "name": "OU Credit Union O'rena",
+  "teams": [
+   [
+    "ncaab",
+    "Oakland Golden Grizzlies",
+    [
+     "OAK",
+     "Oakland",
+     "Oakland Golden Grizzlies"
+    ]
+   ]
+  ],
+  "street": "",
+  "city": "Rochester",
+  "state": "MI",
+  "zip": "",
+  "country": "US",
+  "lat": 42.6806,
+  "lon": -83.1338
+ },
+ {
+  "id": "pan-american-center",
+  "name": "Pan American Center",
+  "teams": [
+   [
+    "ncaab",
+    "New Mexico State Aggies",
+    [
+     "NMSU",
+     "New Mexico State",
+     "New Mexico State Aggies"
+    ]
+   ]
+  ],
+  "street": "1810 East University Avenue",
+  "city": "Las Cruces",
+  "state": "NM",
+  "zip": "88004",
+  "country": "US",
+  "lat": 32.284,
+  "lon": -106.7422
+ },
+ {
+  "id": "patrick-gymnasium",
+  "name": "Patrick Gymnasium",
+  "teams": [
+   [
+    "ncaab",
+    "Vermont Catamounts",
+    [
+     "UVM",
+     "Vermont",
+     "Vermont Catamounts"
+    ]
+   ]
+  ],
+  "street": "131 Catamount Way",
+  "city": "Burlington",
+  "state": "VT",
+  "zip": "05401",
+  "country": "US",
+  "lat": 44.4701,
+  "lon": -73.1948
+ },
+ {
+  "id": "paul-porter-arena",
+  "name": "Paul Porter Arena",
+  "teams": [
+   [
+    "ncaab",
+    "Gardner-Webb Runnin' Bulldogs",
+    [
+     "GWEB",
+     "Gardner Webb",
+     "Gardner-Webb",
+     "Gardner-Webb Runnin' Bulldogs"
+    ]
+   ]
+  ],
+  "street": "",
+  "city": "Boiling Springs",
+  "state": "NC",
+  "zip": "",
+  "country": "US",
+  "lat": 35.2543,
+  "lon": -81.667
+ },
+ {
+  "id": "pauley-pavilion",
+  "name": "Pauley Pavilion",
+  "teams": [
+   [
+    "ncaab",
+    "UCLA Bruins",
+    [
+     "UCLA",
+     "UCLA Bruins"
+    ]
+   ]
+  ],
+  "street": "",
+  "city": "Los Angeles",
+  "state": "CA",
+  "zip": "90095",
+  "country": "US",
+  "lat": 34.0705,
+  "lon": -118.4468
+ },
+ {
+  "id": "pete-hanna-center",
+  "name": "Pete Hanna Center",
+  "teams": [
+   [
+    "ncaab",
+    "Samford Bulldogs",
+    [
+     "SAM",
+     "Samford",
+     "Samford Bulldogs"
+    ]
+   ]
+  ],
+  "street": "",
+  "city": "Homewood",
+  "state": "AL",
+  "zip": "35229",
+  "country": "US",
+  "lat": 33.4638,
+  "lon": -86.7972
+ },
+ {
+  "id": "pete-maravich-assembly-center",
+  "name": "Pete Maravich Assembly Center",
+  "teams": [
+   [
+    "ncaab",
+    "LSU Tigers",
+    [
+     "LSU",
+     "LSU Tigers",
+     "Louisiana State"
+    ]
+   ]
+  ],
+  "street": "",
+  "city": "Baton Rouge",
+  "state": "LA",
+  "zip": "70803",
+  "country": "US",
+  "lat": 30.4145,
+  "lon": -91.1845
+ },
+ {
+  "id": "pete-mathews-coliseum",
+  "name": "Pete Mathews Coliseum",
+  "teams": [
+   [
+    "ncaab",
+    "Jacksonville State Gamecocks",
+    [
+     "JXST",
+     "Jacksonville State",
+     "Jacksonville State Gamecocks"
+    ]
+   ]
+  ],
+  "street": "",
+  "city": "Jacksonville",
+  "state": "AL",
+  "zip": "36265",
+  "country": "US",
+  "lat": 33.8241,
+  "lon": -85.7735
+ },
+ {
+  "id": "petersen-events-center",
+  "name": "Petersen Events Center",
+  "teams": [
+   [
+    "ncaab",
+    "Pittsburgh Panthers",
+    [
+     "PITT",
+     "Pitt",
+     "Pittsburgh",
+     "Pittsburgh Panthers"
+    ]
+   ]
+  ],
+  "street": "",
+  "city": "Pittsburgh",
+  "state": "PA",
+  "zip": "15261",
+  "country": "US",
+  "lat": 40.444,
+  "lon": -79.9621
+ },
+ {
+  "id": "physical-education-complex",
+  "name": "Physical Education Complex",
+  "teams": [
+   [
+    "ncaab",
+    "Coppin State Eagles",
+    [
+     "COPP",
+     "Coppin State",
+     "Coppin State Eagles"
+    ]
+   ]
+  ],
+  "street": "",
+  "city": "Baltimore",
+  "state": "MD",
+  "zip": "21216",
+  "country": "US",
+  "lat": 39.3144,
+  "lon": -76.6567
+ },
+ {
+  "id": "pinnacle-bank-arena",
+  "name": "Pinnacle Bank Arena",
+  "teams": [
+   [
+    "ncaab",
+    "Nebraska Cornhuskers",
+    [
+     "NEB",
+     "Nebraska",
+     "Nebraska Cornhuskers"
+    ]
+   ]
+  ],
+  "street": "400 Pinnacle Arena Drive",
+  "city": "Lincoln",
+  "state": "NE",
+  "zip": "68508",
+  "country": "US",
+  "lat": 40.8179,
+  "lon": -96.7125
+ },
+ {
+  "id": "pizzitola-sports-center",
+  "name": "Pizzitola Sports Center",
+  "teams": [
+   [
+    "ncaab",
+    "Brown Bears",
+    [
+     "BRWN",
+     "Brown",
+     "Brown Bears"
+    ]
+   ]
+  ],
+  "street": "",
+  "city": "Providence",
+  "state": "RI",
+  "zip": "",
+  "country": "US",
+  "lat": 41.824,
+  "lon": -71.4128
+ },
+ {
+  "id": "prather-coliseum",
+  "name": "Prather Coliseum",
+  "teams": [
+   [
+    "ncaab",
+    "Northwestern State Demons",
+    [
+     "NWST",
+     "Northwestern State",
+     "Northwestern State Demons"
+    ]
+   ]
+  ],
+  "street": "220 South Jefferson Street",
+  "city": "Natchitoches",
+  "state": "LA",
+  "zip": "71497",
+  "country": "US",
+  "lat": 31.744,
+  "lon": -93.0951
+ },
+ {
+  "id": "premier-america-credit-union-arena",
+  "name": "Premier America Credit Union Arena",
+  "teams": [
+   [
+    "ncaab",
+    "Cal State Northridge Matadors",
+    [
+     "CS Northridge",
+     "CSU Northridge",
+     "CSUN",
+     "Cal State Northridge",
+     "Cal State Northridge Matadors"
+    ]
+   ]
+  ],
+  "street": "",
+  "city": "Northridge",
+  "state": "CA",
+  "zip": "",
+  "country": "US",
+  "lat": 34.2346,
+  "lon": -118.5369
+ },
+ {
+  "id": "provident-credit-union-event-center",
+  "name": "Provident Credit Union Event Center",
+  "teams": [
+   [
+    "ncaab",
+    "San JosÃ© State Spartans",
+    [
+     "SJSU",
+     "San JosÃ© State",
+     "San JosÃ© State Spartans"
+    ]
+   ]
+  ],
+  "street": "",
+  "city": "San Jose",
+  "state": "CA",
+  "zip": "",
+  "country": "US",
+  "lat": 37.3362,
+  "lon": -121.8906
+ },
+ {
+  "id": "purcell-pavilion",
+  "name": "Purcell Pavilion",
+  "teams": [
+   [
+    "ncaab",
+    "Notre Dame Fighting Irish",
+    [
+     "ND",
+     "Notre Dame",
+     "Notre Dame Fighting Irish"
+    ]
+   ]
+  ],
+  "street": "",
+  "city": "South Bend",
+  "state": "IN",
+  "zip": "",
+  "country": "US",
+  "lat": 41.6834,
+  "lon": -86.25
+ },
+ {
+  "id": "qubein-center",
+  "name": "Qubein Center",
+  "teams": [
+   [
+    "ncaab",
+    "High Point Panthers",
+    [
+     "HPU",
+     "High Point",
+     "High Point Panthers"
+    ]
+   ]
+  ],
+  "street": "",
+  "city": "High Point",
+  "state": "NC",
+  "zip": "27262",
+  "country": "US",
+  "lat": 35.9783,
+  "lon": -79.9969
+ },
+ {
+  "id": "r-w-harrison-hper-complex",
+  "name": "R.W. Harrison HPER Complex",
+  "teams": [
+   [
+    "ncaab",
+    "Mississippi Valley State Delta Devils",
+    [
+     "MS Valley State",
+     "MVSU",
+     "Mississippi Valley St",
+     "Mississippi Valley State",
+     "Mississippi Valley State Delta Devils"
+    ]
+   ]
+  ],
+  "street": "",
+  "city": "Itta Bena",
+  "state": "MS",
+  "zip": "",
+  "country": "US",
+  "lat": 33.4951,
+  "lon": -90.3229
+ },
+ {
+  "id": "ramsey-center",
+  "name": "Ramsey Center",
+  "teams": [
+   [
+    "ncaab",
+    "Western Carolina Catamounts",
+    [
+     "WCU",
+     "Western Carolina",
+     "Western Carolina Catamounts"
+    ]
+   ]
+  ],
+  "street": "",
+  "city": "Cullowhee",
+  "state": "NC",
+  "zip": "28723",
+  "country": "US",
+  "lat": 35.3037,
+  "lon": -83.1823
+ },
+ {
+  "id": "redhawk-center",
+  "name": "Redhawk Center",
+  "teams": [
+   [
+    "ncaab",
+    "Seattle U Redhawks",
+    [
+     "SEA",
+     "Seattle",
+     "Seattle U",
+     "Seattle U Redhawks"
+    ]
+   ]
+  ],
+  "street": "550 14th Avenue",
+  "city": "Seattle",
+  "state": "WA",
+  "zip": "98112",
+  "country": "US",
+  "lat": 47.6073,
+  "lon": -122.3135
+ },
+ {
+  "id": "reed-arena",
+  "name": "Reed Arena",
+  "teams": [
+   [
+    "ncaab",
+    "Texas A&M Aggies",
+    [
+     "TA&M",
+     "Texas A and M",
+     "Texas A&M",
+     "Texas A&M Aggies"
+    ]
+   ]
+  ],
+  "street": "730 Olsen Boulevard",
+  "city": "College Station",
+  "state": "TX",
+  "zip": "77843",
+  "country": "US",
+  "lat": 30.6057,
+  "lon": -96.3463
+ },
+ {
+  "id": "reed-green-coliseum",
+  "name": "Reed Green Coliseum",
+  "teams": [
+   [
+    "ncaab",
+    "Southern Miss Golden Eagles",
+    [
+     "Southern Miss",
+     "Southern Miss Golden Eagles",
+     "Southern Mississippi",
+     "USM"
+    ]
+   ]
+  ],
+  "street": "",
+  "city": "Hattiesburg",
+  "state": "MS",
+  "zip": "39406",
+  "country": "US",
+  "lat": 31.331,
+  "lon": -89.3379
+ },
+ {
+  "id": "reed-gym",
+  "name": "Reed Gym",
+  "teams": [
+   [
+    "ncaab",
+    "Idaho State Bengals",
+    [
+     "IDST",
+     "Idaho State",
+     "Idaho State Bengals"
+    ]
+   ]
+  ],
+  "street": "1291 East Terry Street",
+  "city": "Pocatello",
+  "state": "ID",
+  "zip": "83209",
+  "country": "US",
+  "lat": 42.8645,
+  "lon": -112.429
+ },
+ {
+  "id": "reese-court",
+  "name": "Reese Court",
+  "teams": [
+   [
+    "ncaab",
+    "Eastern Washington Eagles",
+    [
+     "EWU",
+     "Eastern Washington",
+     "Eastern Washington Eagles"
+    ]
+   ]
+  ],
+  "street": "1375 Swoop Lane",
+  "city": "Cheney",
+  "state": "WA",
+  "zip": "99004",
+  "country": "US",
+  "lat": 47.4914,
+  "lon": -117.5894
+ },
+ {
+  "id": "reilly-center",
+  "name": "Reilly Center",
+  "teams": [
+   [
+    "ncaab",
+    "St. Bonaventure Bonnies",
+    [
+     "SBU",
+     "Saint Bonaventure",
+     "St. Bonaventure",
+     "St. Bonaventure Bonnies"
+    ]
+   ]
+  ],
+  "street": "",
+  "city": "Saint Bonaventure",
+  "state": "NY",
+  "zip": "14778",
+  "country": "US",
+  "lat": 42.0795,
+  "lon": -78.485
+ },
+ {
+  "id": "reitz-arena",
+  "name": "Reitz Arena",
+  "teams": [
+   [
+    "ncaab",
+    "Loyola Maryland Greyhounds",
+    [
+     "L-MD",
+     "Loyola MD",
+     "Loyola Maryland",
+     "Loyola Maryland Greyhounds"
+    ]
+   ]
+  ],
+  "street": "",
+  "city": "Baltimore",
+  "state": "MD",
+  "zip": "",
+  "country": "US",
+  "lat": 39.2909,
+  "lon": -76.6108
+ },
+ {
+  "id": "resch-center",
+  "name": "Resch Center",
+  "teams": [
+   [
+    "ncaab",
+    "Green Bay Phoenix",
+    [
+     "GB",
+     "Green Bay",
+     "Green Bay Phoenix",
+     "UW Green Bay",
+     "WI Green Bay",
+     "Wisconsin Green Bay"
+    ]
+   ]
+  ],
+  "street": "",
+  "city": "Ashwaubenon",
+  "state": "WI",
+  "zip": "54304",
+  "country": "US",
+  "lat": 44.4995,
+  "lon": -88.055
+ },
+ {
+  "id": "reynolds-center",
+  "name": "Reynolds Center",
+  "teams": [
+   [
+    "ncaab",
+    "Tulsa Golden Hurricane",
+    [
+     "TLSA",
+     "Tulsa",
+     "Tulsa Golden Hurricane"
+    ]
+   ]
+  ],
+  "street": "3208 East 8th Street South",
+  "city": "Tulsa",
+  "state": "OK",
+  "zip": "74104",
+  "country": "US",
+  "lat": 36.149,
+  "lon": -95.9422
+ },
+ {
+  "id": "robins-center",
+  "name": "Robins Center",
+  "teams": [
+   [
+    "ncaab",
+    "Richmond Spiders",
+    [
+     "RICH",
+     "Richmond",
+     "Richmond Spiders"
+    ]
+   ]
+  ],
+  "street": "365 College Road",
+  "city": "Richmond",
+  "state": "VA",
+  "zip": "23173",
+  "country": "US",
+  "lat": 37.5807,
+  "lon": -77.5389
+ },
+ {
+  "id": "rolle-activity-center",
+  "name": "Rolle Activity Center",
+  "teams": [
+   [
+    "ncaab",
+    "Northern Arizona Lumberjacks",
+    [
+     "NAU",
+     "Northern Arizona",
+     "Northern Arizona Lumberjacks"
+    ]
+   ]
+  ],
+  "street": "",
+  "city": "Flagstaff",
+  "state": "AZ",
+  "zip": "86011",
+  "country": "US",
+  "lat": 35.1768,
+  "lon": -111.6553
+ },
+ {
+  "id": "rose-hill-gym",
+  "name": "Rose Hill Gym",
+  "teams": [
+   [
+    "ncaab",
+    "Fordham Rams",
+    [
+     "FOR",
+     "Fordham",
+     "Fordham Rams"
+    ]
+   ]
+  ],
+  "street": "",
+  "city": "Bronx",
+  "state": "NY",
+  "zip": "",
+  "country": "US",
+  "lat": 40.8467,
+  "lon": -73.8786
+ },
+ {
+  "id": "rupp-arena",
+  "name": "Rupp Arena",
+  "teams": [
+   [
+    "ncaab",
+    "Kentucky Wildcats",
+    [
+     "Kentucky",
+     "Kentucky Wildcats",
+     "UK"
+    ]
+   ]
+  ],
+  "street": "432 West Vine Street",
+  "city": "Lexington",
+  "state": "KY",
+  "zip": "40507",
+  "country": "US",
+  "lat": 38.0494,
+  "lon": -84.5024
+ },
+ {
+  "id": "sanford-coyote-sports-center",
+  "name": "Sanford Coyote Sports Center",
+  "teams": [
+   [
+    "ncaab",
+    "South Dakota Coyotes",
+    [
+     "SDAK",
+     "South Dakota",
+     "South Dakota Coyotes"
+    ]
+   ]
+  ],
+  "street": "414 East Clark Street",
+  "city": "Vermillion",
+  "state": "SD",
+  "zip": "57069",
+  "country": "US",
+  "lat": 42.7901,
+  "lon": -96.9279
+ },
+ {
+  "id": "savage-arena",
+  "name": "Savage Arena",
+  "teams": [
+   [
+    "ncaab",
+    "Toledo Rockets",
+    [
+     "TOL",
+     "Toledo",
+     "Toledo Rockets"
+    ]
+   ]
+  ],
+  "street": "2025 North Towerview Boulevard",
+  "city": "Toledo",
+  "state": "OH",
+  "zip": "43606",
+  "country": "US",
+  "lat": 41.6601,
+  "lon": -83.61
+ },
+ {
+  "id": "save-mart-center",
+  "name": "Save Mart Center",
+  "teams": [
+   [
+    "ncaab",
+    "Fresno State Bulldogs",
+    [
+     "FRES",
+     "Fresno State",
+     "Fresno State Bulldogs"
+    ]
+   ]
+  ],
+  "street": "2650 East Shaw Avenue",
+  "city": "Fresno",
+  "state": "CA",
+  "zip": "93710",
+  "country": "US",
+  "lat": 36.8097,
+  "lon": -119.7385
+ },
+ {
+  "id": "schar-center",
+  "name": "Schar Center",
+  "teams": [
+   [
+    "ncaab",
+    "Elon Phoenix",
+    [
+     "ELON",
+     "Elon",
+     "Elon Phoenix"
+    ]
+   ]
+  ],
+  "street": "",
+  "city": "Elon",
+  "state": "NC",
+  "zip": "27244",
+  "country": "US",
+  "lat": 36.1081,
+  "lon": -79.5107
+ },
+ {
+  "id": "scheels-center",
+  "name": "Scheels Center",
+  "teams": [
+   [
+    "ncaab",
+    "North Dakota State Bison",
+    [
+     "NDSU",
+     "North Dakota State",
+     "North Dakota State Bison"
+    ]
+   ]
+  ],
+  "street": "",
+  "city": "Fargo",
+  "state": "ND",
+  "zip": "58108",
+  "country": "US",
+  "lat": 46.8831,
+  "lon": -96.7724
+ },
+ {
+  "id": "schollmaier-arena",
+  "name": "Schollmaier Arena",
+  "teams": [
+   [
+    "ncaab",
+    "TCU Horned Frogs",
+    [
+     "TCU",
+     "TCU Horned Frogs",
+     "Texas Christian"
+    ]
+   ]
+  ],
+  "street": "3000 Stadium Drive",
+  "city": "Fort Worth",
+  "state": "TX",
+  "zip": "76129",
+  "country": "US",
+  "lat": 32.7088,
+  "lon": -97.3667
+ },
+ {
+  "id": "schottenstein-center",
+  "name": "Schottenstein Center",
+  "teams": [
+   [
+    "ncaab",
+    "Ohio State Buckeyes",
+    [
+     "OSU",
+     "Ohio State",
+     "Ohio State Buckeyes"
+    ]
+   ]
+  ],
+  "street": "555 Borror Drive",
+  "city": "Columbus",
+  "state": "OH",
+  "zip": "43210",
+  "country": "US",
+  "lat": 40.0076,
+  "lon": -83.025
+ },
+ {
+  "id": "secu-arena",
+  "name": "SECU Arena",
+  "teams": [
+   [
+    "ncaab",
+    "Towson Tigers",
+    [
+     "TOW",
+     "Towson",
+     "Towson Tigers"
+    ]
+   ]
+  ],
+  "street": "7539 Auburn Drive",
+  "city": "Towson",
+  "state": "MD",
+  "zip": "21204",
+  "country": "US",
+  "lat": 39.3874,
+  "lon": -76.6171
+ },
+ {
+  "id": "sharp-gymnasium",
+  "name": "Sharp Gymnasium",
+  "teams": [
+   [
+    "ncaab",
+    "Houston Christian Huskies",
+    [
+     "HCU",
+     "Houston Baptist",
+     "Houston Christian",
+     "Houston Christian Huskies"
+    ]
+   ]
+  ],
+  "street": "",
+  "city": "Houston",
+  "state": "TX",
+  "zip": "",
+  "country": "US",
+  "lat": 29.7589,
+  "lon": -95.3677
+ },
+ {
+  "id": "show-me-center",
+  "name": "Show Me Center",
+  "teams": [
+   [
+    "ncaab",
+    "Southeast Missouri State Redhawks",
+    [
+     "SE Missouri State",
+     "SEMO",
+     "Southeast Missouri",
+     "Southeast Missouri State",
+     "Southeast Missouri State Redhawks"
+    ]
+   ]
+  ],
+  "street": "",
+  "city": "Cape Girardeau",
+  "state": "MO",
+  "zip": "63701",
+  "country": "US",
+  "lat": 37.3201,
+  "lon": -89.5274
+ },
+ {
+  "id": "siegel-center",
+  "name": "Siegel Center",
+  "teams": [
+   [
+    "ncaab",
+    "VCU Rams",
+    [
+     "VCU",
+     "VCU Rams",
+     "Virginia Commonwealth"
+    ]
+   ]
+  ],
+  "street": "1200 West Broad Street",
+  "city": "Richmond",
+  "state": "VA",
+  "zip": "23220",
+  "country": "US",
+  "lat": 37.5529,
+  "lon": -77.4528
+ },
+ {
+  "id": "simon-skjodt-assembly-hall",
+  "name": "Simon Skjodt Assembly Hall",
+  "teams": [
+   [
+    "ncaab",
+    "Indiana Hoosiers",
+    [
+     "IU",
+     "Indiana",
+     "Indiana Hoosiers"
+    ]
+   ]
+  ],
+  "street": "1001 East 17th Street",
+  "city": "Bloomington",
+  "state": "IN",
+  "zip": "47408",
+  "country": "US",
+  "lat": 39.1809,
+  "lon": -86.5223
+ },
+ {
+  "id": "skip-chappelle-court-in-memorial-gymnasium",
+  "name": "Skip Chappelle Court in Memorial Gymnasium",
+  "teams": [
+   [
+    "ncaab",
+    "Maine Black Bears",
+    [
+     "ME",
+     "Maine",
+     "Maine Black Bears"
+    ]
+   ]
+  ],
+  "street": "",
+  "city": "Orono",
+  "state": "ME",
+  "zip": "",
+  "country": "US",
+  "lat": 44.8836,
+  "lon": -68.6728
+ },
+ {
+  "id": "smith-hammond-middleton-memorial-center",
+  "name": "Smith-Hammond-Middleton Memorial Center",
+  "teams": [
+   [
+    "ncaab",
+    "South Carolina State Bulldogs",
+    [
+     "SCST",
+     "South Carolina State",
+     "South Carolina State Bulldogs"
+    ]
+   ]
+  ],
+  "street": "",
+  "city": "Orangeburg",
+  "state": "SC",
+  "zip": "",
+  "country": "US",
+  "lat": 33.4918,
+  "lon": -80.8556
+ },
+ {
+  "id": "sojka-pavilion",
+  "name": "Sojka Pavilion",
+  "teams": [
+   [
+    "ncaab",
+    "Bucknell Bison",
+    [
+     "BUCK",
+     "Bucknell",
+     "Bucknell Bison"
+    ]
+   ]
+  ],
+  "street": "",
+  "city": "Lewisburg",
+  "state": "PA",
+  "zip": "17837",
+  "country": "US",
+  "lat": 40.9569,
+  "lon": -76.8869
+ },
+ {
+  "id": "spiro-sports-center",
+  "name": "Spiro Sports Center",
+  "teams": [
+   [
+    "ncaab",
+    "Wagner Seahawks",
+    [
+     "WAG",
+     "Wagner",
+     "Wagner Seahawks"
+    ]
+   ]
+  ],
+  "street": "",
+  "city": "Staten Island",
+  "state": "NY",
+  "zip": "10304",
+  "country": "US",
+  "lat": 40.615,
+  "lon": -74.0958
+ },
+ {
+  "id": "src-arena",
+  "name": "SRC Arena",
+  "teams": [
+   [
+    "ncaab",
+    "UC Riverside Highlanders",
+    [
+     "UC Riverside",
+     "UC Riverside Highlanders",
+     "UCR"
+    ]
+   ]
+  ],
+  "street": "",
+  "city": "Riverside",
+  "state": "CA",
+  "zip": "",
+  "country": "US",
+  "lat": 33.9732,
+  "lon": -117.3731
+ },
+ {
+  "id": "stabler-arena",
+  "name": "Stabler Arena",
+  "teams": [
+   [
+    "ncaab",
+    "Lehigh Mountain Hawks",
+    [
+     "LEH",
+     "Lehigh",
+     "Lehigh Mountain Hawks"
+    ]
+   ]
+  ],
+  "street": "124 Goodman Drive",
+  "city": "Bethlehem",
+  "state": "PA",
+  "zip": "18015",
+  "country": "US",
+  "lat": 40.5853,
+  "lon": -75.3574
+ },
+ {
+  "id": "stan-sheriff-center",
+  "name": "Stan Sheriff Center",
+  "teams": [
+   [
+    "ncaab",
+    "Hawai'i Rainbow Warriors",
+    [
+     "HAW",
+     "Hawai'i",
+     "Hawai'i Rainbow Warriors",
+     "Hawaii"
+    ]
+   ]
+  ],
+  "street": "1337 Lower Campus Road",
+  "city": "Honolulu",
+  "state": "HI",
+  "zip": "96822",
+  "country": "US",
+  "lat": 21.2943,
+  "lon": -157.8189
+ },
+ {
+  "id": "state-farm-center",
+  "name": "State Farm Center",
+  "teams": [
+   [
+    "ncaab",
+    "Illinois Fighting Illini",
+    [
+     "ILL",
+     "Illinois",
+     "Illinois Fighting Illini"
+    ]
+   ]
+  ],
+  "street": "1800 South First Street",
+  "city": "Champaign",
+  "state": "IL",
+  "zip": "61820",
+  "country": "US",
+  "lat": 40.0963,
+  "lon": -88.2359
+ },
+ {
+  "id": "stegeman-coliseum",
+  "name": "Stegeman Coliseum",
+  "teams": [
+   [
+    "ncaab",
+    "Georgia Bulldogs",
+    [
+     "Georgia",
+     "Georgia Bulldogs",
+     "UGA"
+    ]
+   ]
+  ],
+  "street": "100 Smith Street",
+  "city": "Athens",
+  "state": "GA",
+  "zip": "30602",
+  "country": "US",
+  "lat": 33.9428,
+  "lon": -83.3781
+ },
+ {
+  "id": "stony-brook-arena",
+  "name": "Stony Brook Arena",
+  "teams": [
+   [
+    "ncaab",
+    "Stony Brook Seawolves",
+    [
+     "STBK",
+     "Stony Brook",
+     "Stony Brook Seawolves"
+    ]
+   ]
+  ],
+  "street": "",
+  "city": "Stony Brook",
+  "state": "NY",
+  "zip": "11794",
+  "country": "US",
+  "lat": 40.9174,
+  "lon": -73.126
+ },
+ {
+  "id": "strahan-arena-at-the-university-events-center",
+  "name": "Strahan Arena at the University Events Center",
+  "teams": [
+   [
+    "ncaab",
+    "Texas State Bobcats",
+    [
+     "TXST",
+     "Texas State",
+     "Texas State Bobcats"
+    ]
+   ]
+  ],
+  "street": "",
+  "city": "San Marcos",
+  "state": "TX",
+  "zip": "",
+  "country": "US",
+  "lat": 29.8826,
+  "lon": -97.9406
+ },
+ {
+  "id": "stroh-center",
+  "name": "Stroh Center",
+  "teams": [
+   [
+    "ncaab",
+    "Bowling Green Falcons",
+    [
+     "BGSU",
+     "Bowling Green",
+     "Bowling Green Falcons"
+    ]
+   ]
+  ],
+  "street": "1535 East Wooster Street",
+  "city": "Bowling Green",
+  "state": "OH",
+  "zip": "43403",
+  "country": "US",
+  "lat": 41.3753,
+  "lon": -83.6263
+ },
+ {
+  "id": "swinney-center",
+  "name": "Swinney Center",
+  "teams": [
+   [
+    "ncaab",
+    "Kansas City Roos",
+    [
+     "KC",
+     "Kansas City",
+     "Kansas City Roos",
+     "Missouri Kansas City",
+     "UMKC"
+    ]
+   ]
+  ],
+  "street": "",
+  "city": "Kansas City",
+  "state": "MO",
+  "zip": "64110",
+  "country": "US",
+  "lat": 39.0355,
+  "lon": -94.5788
+ },
+ {
+  "id": "swisher-gymnasium",
+  "name": "Swisher Gymnasium",
+  "teams": [
+   [
+    "ncaab",
+    "Jacksonville Dolphins",
+    [
+     "JAX",
+     "Jacksonville",
+     "Jacksonville Dolphins"
+    ]
+   ]
+  ],
+  "street": "",
+  "city": "Jacksonville",
+  "state": "FL",
+  "zip": "32277",
+  "country": "US",
+  "lat": 30.3503,
+  "lon": -81.605
+ },
+ {
+  "id": "td-arena",
+  "name": "TD Arena",
+  "teams": [
+   [
+    "ncaab",
+    "Charleston Cougars",
+    [
+     "COFC",
+     "Charleston",
+     "Charleston College",
+     "Charleston Cougars",
+     "College of Charleston"
+    ]
+   ]
+  ],
+  "street": "301 Meeting Street",
+  "city": "Charleston",
+  "state": "SC",
+  "zip": "29401",
+  "country": "US",
+  "lat": 32.7855,
+  "lon": -79.9344
+ },
+ {
+  "id": "ted-grant-court",
+  "name": "Ted Grant Court",
+  "teams": [
+   [
+    "ncaab",
+    "Le Moyne Dolphins",
+    [
+     "LEM",
+     "Le Moyne",
+     "Le Moyne College",
+     "Le Moyne Dolphins"
+    ]
+   ]
+  ],
+  "street": "",
+  "city": "Syracuse",
+  "state": "NY",
+  "zip": "",
+  "country": "US",
+  "lat": 43.0481,
+  "lon": -76.1474
+ },
+ {
+  "id": "templeton-center",
+  "name": "Templeton Center",
+  "teams": [
+   [
+    "ncaab",
+    "Presbyterian Blue Hose",
+    [
+     "PRES",
+     "Presbyterian",
+     "Presbyterian Blue Hose"
+    ]
+   ]
+  ],
+  "street": "105 Ashland Street",
+  "city": "Clinton",
+  "state": "SC",
+  "zip": "29325",
+  "country": "US",
+  "lat": 34.4651,
+  "lon": -81.869
+ },
+ {
+  "id": "the-barn-by-blue-cross-and-blue-shield-of-minnesota",
+  "name": "The Barn by Blue Cross and Blue Shield of Minnesota",
+  "teams": [
+   [
+    "ncaab",
+    "Minnesota Golden Gophers",
+    [
+     "MINN",
+     "Minnesota",
+     "Minnesota Golden Gophers"
+    ]
+   ]
+  ],
+  "street": "",
+  "city": "Minneapolis",
+  "state": "MN",
+  "zip": "",
+  "country": "US",
+  "lat": 44.9773,
+  "lon": -93.2655
+ },
+ {
+  "id": "the-coliseum",
+  "name": "The Coliseum",
+  "teams": [
+   [
+    "ncaab",
+    "West Georgia Wolves",
+    [
+     "WGA",
+     "West Georgia",
+     "West Georgia Wolves"
+    ]
+   ]
+  ],
+  "street": "325 West Georgia Drive",
+  "city": "Carrollton",
+  "state": "GA",
+  "zip": "30118",
+  "country": "US",
+  "lat": 33.5759,
+  "lon": -85.1039
+ },
+ {
+  "id": "the-dedmon-center",
+  "name": "The Dedmon Center",
+  "teams": [
+   [
+    "ncaab",
+    "Radford Highlanders",
+    [
+     "RAD",
+     "Radford",
+     "Radford Highlanders"
+    ]
+   ]
+  ],
+  "street": "",
+  "city": "Radford",
+  "state": "VA",
+  "zip": "",
+  "country": "US",
+  "lat": 37.1343,
+  "lon": -80.5749
+ },
+ {
+  "id": "the-field-house",
+  "name": "The Field House",
+  "teams": [
+   [
+    "ncaab",
+    "East Texas A&M Lions",
+    [
+     "ETAM",
+     "East Texas A&M",
+     "East Texas A&M Lions",
+     "Texas A&M Commerce"
+    ]
+   ]
+  ],
+  "street": "",
+  "city": "Commerce",
+  "state": "TX",
+  "zip": "",
+  "country": "US",
+  "lat": 33.2436,
+  "lon": -95.9027
+ },
+ {
+  "id": "the-htc-center",
+  "name": "The HTC Center",
+  "teams": [
+   [
+    "ncaab",
+    "Coastal Carolina Chanticleers",
+    [
+     "CCU",
+     "Coastal Carolina",
+     "Coastal Carolina Chanticleers"
+    ]
+   ]
+  ],
+  "street": "",
+  "city": "Conway",
+  "state": "SC",
+  "zip": "",
+  "country": "US",
+  "lat": 33.836,
+  "lon": -79.0478
+ },
+ {
+  "id": "the-palestra",
+  "name": "The Palestra",
+  "teams": [
+   [
+    "ncaab",
+    "Pennsylvania Quakers",
+    [
+     "PENN",
+     "Penn",
+     "Pennsylvania",
+     "Pennsylvania Quakers"
+    ]
+   ]
+  ],
+  "street": "",
+  "city": "Philadelphia",
+  "state": "PA",
+  "zip": "19104",
+  "country": "US",
+  "lat": 39.9514,
+  "lon": -75.1886
+ },
+ {
+  "id": "the-pit",
+  "name": "The Pit",
+  "teams": [
+   [
+    "ncaab",
+    "New Mexico Lobos",
+    [
+     "New Mexico",
+     "New Mexico Lobos",
+     "UNM"
+    ]
+   ]
+  ],
+  "street": "1111 University Boulevard Southeast",
+  "city": "Albuquerque",
+  "state": "NM",
+  "zip": "87106",
+  "country": "US",
+  "lat": 35.0667,
+  "lon": -106.6322
+ },
+ {
+  "id": "the-sandy-and-john-black-pavilion-at-ole-miss",
+  "name": "The Sandy and John Black Pavilion at Ole Miss",
+  "teams": [
+   [
+    "ncaab",
+    "Ole Miss Rebels",
+    [
+     "MISS",
+     "Mississippi",
+     "Ole Miss",
+     "Ole Miss Rebels"
+    ]
+   ]
+  ],
+  "street": "",
+  "city": "Oxford",
+  "state": "MS",
+  "zip": "",
+  "country": "US",
+  "lat": 34.3664,
+  "lon": -89.5188
+ },
+ {
+  "id": "the-sobrato-center",
+  "name": "The Sobrato Center",
+  "teams": [
+   [
+    "ncaab",
+    "San Francisco Dons",
+    [
+     "SF",
+     "San Francisco",
+     "San Francisco Dons"
+    ]
+   ]
+  ],
+  "street": "",
+  "city": "San Francisco",
+  "state": "CA",
+  "zip": "94117",
+  "country": "US",
+  "lat": 37.7769,
+  "lon": -122.4495
+ },
+ {
+  "id": "the-super-pit",
+  "name": "The Super Pit",
+  "teams": [
+   [
+    "ncaab",
+    "North Texas Mean Green",
+    [
+     "North Texas",
+     "North Texas Mean Green",
+     "UNT"
+    ]
+   ]
+  ],
+  "street": "601 North Texas Boulevard",
+  "city": "Denton",
+  "state": "TX",
+  "zip": "76201",
+  "country": "US",
+  "lat": 33.2087,
+  "lon": -97.1541
+ },
+ {
+  "id": "the-thunderdome",
+  "name": "The Thunderdome",
+  "teams": [
+   [
+    "ncaab",
+    "UC Santa Barbara Gauchos",
+    [
+     "UC Santa Barbara",
+     "UC Santa Barbara Gauchos",
+     "UCSB"
+    ]
+   ]
+  ],
+  "street": "",
+  "city": "Santa Barbara",
+  "state": "CA",
+  "zip": "",
+  "country": "US",
+  "lat": 34.4221,
+  "lon": -119.7027
+ },
+ {
+  "id": "thomas-assembly-center",
+  "name": "Thomas Assembly Center",
+  "teams": [
+   [
+    "ncaab",
+    "Louisiana Tech Bulldogs",
+    [
+     "LT",
+     "Louisiana Tech",
+     "Louisiana Tech Bulldogs"
+    ]
+   ]
+  ],
+  "street": "",
+  "city": "Ruston",
+  "state": "LA",
+  "zip": "71270",
+  "country": "US",
+  "lat": 32.5321,
+  "lon": -92.6585
+ },
+ {
+  "id": "thomas-m-ryan-center",
+  "name": "Thomas M. Ryan Center",
+  "teams": [
+   [
+    "ncaab",
+    "Rhode Island Rams",
+    [
+     "Rhode Island",
+     "Rhode Island Rams",
+     "URI"
+    ]
+   ]
+  ],
+  "street": "",
+  "city": "Kingston",
+  "state": "RI",
+  "zip": "",
+  "country": "US",
+  "lat": 41.4732,
+  "lon": -71.5225
+ },
+ {
+  "id": "thomas-mack-center",
+  "name": "Thomas & Mack Center",
+  "teams": [
+   [
+    "ncaab",
+    "UNLV Rebels",
+    [
+     "Nevada Las Vegas",
+     "UNLV",
+     "UNLV Rebels"
+    ]
+   ]
+  ],
+  "street": "4505 South Maryland Parkway",
+  "city": "Las Vegas",
+  "state": "NV",
+  "zip": "89154",
+  "country": "US",
+  "lat": 36.1049,
+  "lon": -115.1443
+ },
+ {
+  "id": "timmons-arena",
+  "name": "Timmons Arena",
+  "teams": [
+   [
+    "ncaab",
+    "Furman Paladins",
+    [
+     "FUR",
+     "Furman",
+     "Furman Paladins"
+    ]
+   ]
+  ],
+  "street": "1030 Bill Timmons Drive",
+  "city": "Greenville",
+  "state": "SC",
+  "zip": "29613",
+  "country": "US",
+  "lat": 34.9181,
+  "lon": -82.4373
+ },
+ {
+  "id": "titan-gym",
+  "name": "Titan Gym",
+  "teams": [
+   [
+    "ncaab",
+    "Cal State Fullerton Titans",
+    [
+     "CS Fullerton",
+     "CSU Fullerton",
+     "CSUF",
+     "Cal State Fullerton",
+     "Cal State Fullerton Titans"
+    ]
+   ]
+  ],
+  "street": "",
+  "city": "Fullerton",
+  "state": "CA",
+  "zip": "",
+  "country": "US",
+  "lat": 33.8708,
+  "lon": -117.9294
+ },
+ {
+  "id": "tower-hill-arena",
+  "name": "Tower Hill Arena",
+  "teams": [
+   [
+    "ncaab",
+    "Florida Gators",
+    [
+     "FLA",
+     "Florida",
+     "Florida Gators"
+    ]
+   ]
+  ],
+  "street": "",
+  "city": "Gainesville",
+  "state": "FL",
+  "zip": "",
+  "country": "US",
+  "lat": 29.652,
+  "lon": -82.325
+ },
+ {
+  "id": "townsley-law-arena",
+  "name": "Townsley Law Arena",
+  "teams": [
+   [
+    "ncaab",
+    "McNeese Cowboys",
+    [
+     "MCN",
+     "McNeese",
+     "McNeese Cowboys",
+     "McNeese State"
+    ]
+   ]
+  ],
+  "street": "",
+  "city": "Lake Charles",
+  "state": "LA",
+  "zip": "",
+  "country": "US",
+  "lat": 30.2305,
+  "lon": -93.217
+ },
+ {
+  "id": "trask-coliseum",
+  "name": "Trask Coliseum",
+  "teams": [
+   [
+    "ncaab",
+    "UNC Wilmington Seahawks",
+    [
+     "NC Wilmington",
+     "UNC Wilmington",
+     "UNC Wilmington Seahawks",
+     "UNCW"
+    ]
+   ]
+  ],
+  "street": "",
+  "city": "Wilmington",
+  "state": "NC",
+  "zip": "28403",
+  "country": "US",
+  "lat": 34.225,
+  "lon": -77.8783
+ },
+ {
+  "id": "trojan-arena",
+  "name": "Trojan Arena",
+  "teams": [
+   [
+    "ncaab",
+    "Troy Trojans",
+    [
+     "TROY",
+     "Troy",
+     "Troy Trojans"
+    ]
+   ]
+  ],
+  "street": "",
+  "city": "Troy",
+  "state": "AL",
+  "zip": "36082",
+  "country": "US",
+  "lat": 31.8023,
+  "lon": -85.9524
+ },
+ {
+  "id": "truist-arena",
+  "name": "Truist Arena",
+  "teams": [
+   [
+    "ncaab",
+    "Northern Kentucky Norse",
+    [
+     "NKU",
+     "Northern Kentucky",
+     "Northern Kentucky Norse"
+    ]
+   ]
+  ],
+  "street": "",
+  "city": "Highland Heights",
+  "state": "KY",
+  "zip": "41099",
+  "country": "US",
+  "lat": 39.032,
+  "lon": -84.4591
+ },
+ {
+  "id": "tudor-fieldhouse",
+  "name": "Tudor Fieldhouse",
+  "teams": [
+   [
+    "ncaab",
+    "Rice Owls",
+    [
+     "RICE",
+     "Rice",
+     "Rice Owls"
+    ]
+   ]
+  ],
+  "street": "",
+  "city": "Houston",
+  "state": "TX",
+  "zip": "77030",
+  "country": "US",
+  "lat": 29.715,
+  "lon": -95.404
+ },
+ {
+  "id": "uccu-center",
+  "name": "UCCU Center",
+  "teams": [
+   [
+    "ncaab",
+    "Utah Valley Wolverines",
+    [
+     "UVU",
+     "Utah Valley",
+     "Utah Valley Wolverines"
+    ]
+   ]
+  ],
+  "street": "",
+  "city": "Orem",
+  "state": "UT",
+  "zip": "84058",
+  "country": "US",
+  "lat": 40.2789,
+  "lon": -111.7185
+ },
+ {
+  "id": "ud-arena",
+  "name": "UD Arena",
+  "teams": [
+   [
+    "ncaab",
+    "Dayton Flyers",
+    [
+     "DAY",
+     "Dayton",
+     "Dayton Flyers"
+    ]
+   ]
+  ],
+  "street": "",
+  "city": "Dayton",
+  "state": "OH",
+  "zip": "45409",
+  "country": "US",
+  "lat": 39.7348,
+  "lon": -84.2019
+ },
+ {
+  "id": "unf-arena",
+  "name": "UNF Arena",
+  "teams": [
+   [
+    "ncaab",
+    "North Florida Ospreys",
+    [
+     "North Florida",
+     "North Florida Ospreys",
+     "UNF"
+    ]
+   ]
+  ],
+  "street": "",
+  "city": "Jacksonville",
+  "state": "FL",
+  "zip": "",
+  "country": "US",
+  "lat": 30.3262,
+  "lon": -81.6579
+ },
+ {
+  "id": "united-supermarkets-arena",
+  "name": "United Supermarkets Arena",
+  "teams": [
+   [
+    "ncaab",
+    "Texas Tech Red Raiders",
+    [
+     "TTU",
+     "Texas Tech",
+     "Texas Tech Red Raiders"
+    ]
+   ]
+  ],
+  "street": "1701 Indiana Avenue",
+  "city": "Lubbock",
+  "state": "TX",
+  "zip": "79409",
+  "country": "US",
+  "lat": 33.5813,
+  "lon": -101.8866
+ },
+ {
+  "id": "university-arena",
+  "name": "University Arena",
+  "teams": [
+   [
+    "ncaab",
+    "Western Michigan Broncos",
+    [
+     "WMU",
+     "Western Michigan",
+     "Western Michigan Broncos"
+    ]
+   ]
+  ],
+  "street": "",
+  "city": "Kalamazoo",
+  "state": "MI",
+  "zip": "49008",
+  "country": "US",
+  "lat": 42.2833,
+  "lon": -85.6086
+ },
+ {
+  "id": "university-center",
+  "name": "University Center",
+  "teams": [
+   [
+    "ncaab",
+    "SE Louisiana Lions",
+    [
+     "SE Louisiana",
+     "SE Louisiana Lions",
+     "SELA",
+     "Southeastern Louisiana"
+    ]
+   ]
+  ],
+  "street": "",
+  "city": "Hammond",
+  "state": "LA",
+  "zip": "70451",
+  "country": "US",
+  "lat": 30.5202,
+  "lon": -90.4731
+ },
+ {
+  "id": "university-credit-union-center",
+  "name": "University Credit Union Center",
+  "teams": [
+   [
+    "ncaab",
+    "UC Davis Aggies",
+    [
+     "UC Davis",
+     "UC Davis Aggies",
+     "UCD"
+    ]
+   ]
+  ],
+  "street": "750 North Dairy Road Bikeway",
+  "city": "Davis",
+  "state": "CA",
+  "zip": "95616",
+  "country": "US",
+  "lat": 38.5417,
+  "lon": -121.7596
+ },
+ {
+  "id": "university-credit-union-pavilion",
+  "name": "University Credit Union Pavilion",
+  "teams": [
+   [
+    "ncaab",
+    "Saint Mary's Gaels",
+    [
+     "SMC",
+     "Saint Mary's",
+     "Saint Mary's Gaels",
+     "Saint Marys California",
+     "St Marys",
+     "St Marys CA"
+    ]
+   ]
+  ],
+  "street": "",
+  "city": "Moraga",
+  "state": "CA",
+  "zip": "",
+  "country": "US",
+  "lat": 37.8349,
+  "lon": -122.1288
+ },
+ {
+  "id": "upmc-cooper-fieldhouse",
+  "name": "UPMC Cooper Fieldhouse",
+  "teams": [
+   [
+    "ncaab",
+    "Duquesne Dukes",
+    [
+     "DUQ",
+     "Duquesne",
+     "Duquesne Dukes"
+    ]
+   ]
+  ],
+  "street": "",
+  "city": "Pittsburgh",
+  "state": "PA",
+  "zip": "",
+  "country": "US",
+  "lat": 40.4407,
+  "lon": -80.0026
+ },
+ {
+  "id": "upmc-events-center",
+  "name": "UPMC Events Center",
+  "teams": [
+   [
+    "ncaab",
+    "Robert Morris Colonials",
+    [
+     "RMU",
+     "Robert Morris",
+     "Robert Morris Colonials"
+    ]
+   ]
+  ],
+  "street": "",
+  "city": "Moon Township",
+  "state": "PA",
+  "zip": "15046",
+  "country": "US",
+  "lat": 40.5203,
+  "lon": -80.2147
+ },
+ {
+  "id": "utrgv-fieldhouse",
+  "name": "UTRGV Fieldhouse",
+  "teams": [
+   [
+    "ncaab",
+    "UT Rio Grande Valley Vaqueros",
+    [
+     "RGV",
+     "Texas Rio Grande Valley",
+     "UT Rio Grande Valley",
+     "UT Rio Grande Valley Vaqueros",
+     "UTRGV"
+    ]
+   ]
+  ],
+  "street": "",
+  "city": "Edinburg",
+  "state": "TX",
+  "zip": "",
+  "country": "US",
+  "lat": 26.3014,
+  "lon": -98.1625
+ },
+ {
+  "id": "utsa-convocation-center",
+  "name": "UTSA Convocation Center",
+  "teams": [
+   [
+    "ncaab",
+    "UTSA Roadrunners",
+    [
+     "Texas San Antonio",
+     "UTSA",
+     "UTSA Roadrunners"
+    ]
+   ]
+  ],
+  "street": "",
+  "city": "San Antonio",
+  "state": "TX",
+  "zip": "",
+  "country": "US",
+  "lat": 29.4246,
+  "lon": -98.4951
+ },
+ {
+  "id": "uw-milwaukee-panther-arena",
+  "name": "UW-Milwaukee Panther Arena",
+  "teams": [
+   [
+    "ncaab",
+    "Milwaukee Panthers",
+    [
+     "MILW",
+     "Milwaukee",
+     "Milwaukee Panthers",
+     "UW Milwaukee",
+     "WI Milwaukee",
+     "Wisconsin Milwaukee"
+    ]
+   ]
+  ],
+  "street": "400 West Kilbourn Avenue",
+  "city": "Milwaukee",
+  "state": "WI",
+  "zip": "53203",
+  "country": "US",
+  "lat": 43.0423,
+  "lon": -87.917
+ },
+ {
+  "id": "uwf-field-house",
+  "name": "UWF Field House",
+  "teams": [
+   [
+    "ncaab",
+    "West Florida Argonauts",
+    [
+     "UWF",
+     "West Florida",
+     "West Florida Argonauts"
+    ]
+   ]
+  ],
+  "street": "",
+  "city": "Pensacola",
+  "state": "FL",
+  "zip": "",
+  "country": "US",
+  "lat": 30.4213,
+  "lon": -87.2169
+ },
+ {
+  "id": "viejas-arena",
+  "name": "Viejas Arena",
+  "teams": [
+   [
+    "ncaab",
+    "San Diego State Aztecs",
+    [
+     "SDSU",
+     "San Diego State",
+     "San Diego State Aztecs"
+    ]
+   ]
+  ],
+  "street": "5500 Canyon Crest Drive",
+  "city": "San Diego",
+  "state": "CA",
+  "zip": "92182",
+  "country": "US",
+  "lat": 32.7738,
+  "lon": -117.0745
+ },
+ {
+  "id": "viking-pavilion",
+  "name": "Viking Pavilion",
+  "teams": [
+   [
+    "ncaab",
+    "Portland State Vikings",
+    [
+     "PRST",
+     "Portland State",
+     "Portland State Vikings"
+    ]
+   ]
+  ],
+  "street": "930 Southwest Hall Street",
+  "city": "Portland",
+  "state": "OR",
+  "zip": "97201",
+  "country": "US",
+  "lat": 45.511,
+  "lon": -122.6868
+ },
+ {
+  "id": "vystar-arena",
+  "name": "VyStar Arena",
+  "teams": [
+   [
+    "ncaab",
+    "Kennesaw State Owls",
+    [
+     "KENN",
+     "Kennesaw State",
+     "Kennesaw State Owls"
+    ]
+   ]
+  ],
+  "street": "",
+  "city": "Kennesaw",
+  "state": "GA",
+  "zip": "",
+  "country": "US",
+  "lat": 34.0234,
+  "lon": -84.6155
+ },
+ {
+  "id": "watsco-center",
+  "name": "Watsco Center",
+  "teams": [
+   [
+    "ncaab",
+    "Miami Hurricanes",
+    [
+     "MIA",
+     "Miami",
+     "Miami (FL)",
+     "Miami FL",
+     "Miami Florida",
+     "Miami Hurricanes"
+    ]
+   ]
+  ],
+  "street": "1245 Dauer Drive",
+  "city": "Coral Gables",
+  "state": "FL",
+  "zip": "33146",
+  "country": "US",
+  "lat": 25.7153,
+  "lon": -80.2794
+ },
+ {
+  "id": "welsh-ryan-arena",
+  "name": "Welsh-Ryan Arena",
+  "teams": [
+   [
+    "ncaab",
+    "Northwestern Wildcats",
+    [
+     "NU",
+     "Northwestern",
+     "Northwestern Wildcats"
+    ]
+   ]
+  ],
+  "street": "2705 Ashland Avenue",
+  "city": "Evanston",
+  "state": "IL",
+  "zip": "60201",
+  "country": "US",
+  "lat": 42.0669,
+  "lon": -87.6924
+ },
+ {
+  "id": "western-hall",
+  "name": "Western Hall",
+  "teams": [
+   [
+    "ncaab",
+    "Western Illinois Leathernecks",
+    [
+     "WIU",
+     "Western Illinois",
+     "Western Illinois Leathernecks"
+    ]
+   ]
+  ],
+  "street": "1001 West University Drive",
+  "city": "Macomb",
+  "state": "IL",
+  "zip": "61455",
+  "country": "US",
+  "lat": 40.4715,
+  "lon": -90.6849
+ },
+ {
+  "id": "william-h-pitt-center",
+  "name": "William H. Pitt Center",
+  "teams": [
+   [
+    "ncaab",
+    "Sacred Heart Pioneers",
+    [
+     "SHU",
+     "Sacred Heart",
+     "Sacred Heart Pioneers"
+    ]
+   ]
+  ],
+  "street": "",
+  "city": "Fairfield",
+  "state": "CT",
+  "zip": "",
+  "country": "US",
+  "lat": 41.1412,
+  "lon": -73.2637
+ },
+ {
+  "id": "william-j-nicks-building",
+  "name": "William J. Nicks Building",
+  "teams": [
+   [
+    "ncaab",
+    "Prairie View A&M Panthers",
+    [
+     "PV",
+     "Prairie View",
+     "Prairie View A&M",
+     "Prairie View A&M Panthers"
+    ]
+   ]
+  ],
+  "street": "",
+  "city": "Prairie View",
+  "state": "TX",
+  "zip": "",
+  "country": "US",
+  "lat": 30.0858,
+  "lon": -95.9907
+ },
+ {
+  "id": "william-r-johnson-coliseum",
+  "name": "William R. Johnson Coliseum",
+  "teams": [
+   [
+    "ncaab",
+    "Stephen F. Austin Lumberjacks",
+    [
+     "SF Austin",
+     "SFA",
+     "Stephen F Austin",
+     "Stephen F. Austin",
+     "Stephen F. Austin Lumberjacks"
+    ]
+   ]
+  ],
+  "street": "",
+  "city": "Nacogdoches",
+  "state": "TX",
+  "zip": "75965",
+  "country": "US",
+  "lat": 31.6223,
+  "lon": -94.6409
+ },
+ {
+  "id": "williams-arena-at-minges-coliseum",
+  "name": "Williams Arena at Minges Coliseum",
+  "teams": [
+   [
+    "ncaab",
+    "East Carolina Pirates",
+    [
+     "ECU",
+     "East Carolina",
+     "East Carolina Pirates"
+    ]
+   ]
+  ],
+  "street": "",
+  "city": "Greenville",
+  "state": "NC",
+  "zip": "",
+  "country": "US",
+  "lat": 35.6132,
+  "lon": -77.3725
+ },
+ {
+  "id": "winthrop-coliseum",
+  "name": "Winthrop Coliseum",
+  "teams": [
+   [
+    "ncaab",
+    "Winthrop Eagles",
+    [
+     "WIN",
+     "Winthrop",
+     "Winthrop Eagles"
+    ]
+   ]
+  ],
+  "street": "",
+  "city": "Rock Hill",
+  "state": "SC",
+  "zip": "29733",
+  "country": "US",
+  "lat": 34.9481,
+  "lon": -81.0149
+ },
+ {
+  "id": "wintrust-arena",
+  "name": "Wintrust Arena",
+  "teams": [
+   [
+    "ncaab",
+    "DePaul Blue Demons",
+    [
+     "DEP",
+     "DePaul",
+     "DePaul Blue Demons"
+    ]
+   ]
+  ],
+  "street": "200 East Cermak Road",
+  "city": "Chicago",
+  "state": "IL",
+  "zip": "60616",
+  "country": "US",
+  "lat": 41.8537,
+  "lon": -87.6214
+ },
+ {
+  "id": "wolstein-center",
+  "name": "Wolstein Center",
+  "teams": [
+   [
+    "ncaab",
+    "Cleveland State Vikings",
+    [
+     "CLE",
+     "Cleveland State",
+     "Cleveland State Vikings"
+    ]
+   ]
+  ],
+  "street": "",
+  "city": "Cleveland",
+  "state": "OH",
+  "zip": "44115",
+  "country": "US",
+  "lat": 41.4992,
+  "lon": -81.6766
+ },
+ {
+  "id": "worthen-arena",
+  "name": "Worthen Arena",
+  "teams": [
+   [
+    "ncaab",
+    "Ball State Cardinals",
+    [
+     "BALL",
+     "Ball State",
+     "Ball State Cardinals"
+    ]
+   ]
+  ],
+  "street": "",
+  "city": "Muncie",
+  "state": "IN",
+  "zip": "47303",
+  "country": "US",
+  "lat": 40.2071,
+  "lon": -85.4062
+ },
+ {
+  "id": "worthington-arena",
+  "name": "Worthington Arena",
+  "teams": [
+   [
+    "ncaab",
+    "Montana State Bobcats",
+    [
+     "MTST",
+     "Montana State",
+     "Montana State Bobcats"
+    ]
+   ]
+  ],
+  "street": "",
+  "city": "Bozeman",
+  "state": "MT",
+  "zip": "",
+  "country": "US",
+  "lat": 45.6794,
+  "lon": -111.044
+ },
+ {
+  "id": "xfinity-center",
+  "name": "XFINITY Center",
+  "teams": [
+   [
+    "ncaab",
+    "Maryland Terrapins",
+    [
+     "MD",
+     "Maryland",
+     "Maryland Terrapins"
+    ]
+   ]
+  ],
+  "street": "8500 Paint Branch Drive",
+  "city": "College Park",
+  "state": "MD",
+  "zip": "20742",
+  "country": "US",
+  "lat": 38.9956,
+  "lon": -76.9413
+ },
+ {
+  "id": "yanitelli-center",
+  "name": "Yanitelli Center",
+  "teams": [
+   [
+    "ncaab",
+    "Saint Peter's Peacocks",
+    [
+     "SPU",
+     "Saint Peter's",
+     "Saint Peter's Peacocks",
+     "St Peters"
+    ]
+   ]
+  ],
+  "street": "",
+  "city": "Jersey City",
+  "state": "NJ",
+  "zip": "07306",
+  "country": "US",
+  "lat": 40.7277,
+  "lon": -74.0731
+ },
+ {
+  "id": "yuengling-center",
+  "name": "Yuengling Center",
+  "teams": [
+   [
+    "ncaab",
+    "South Florida Bulls",
+    [
+     "South Florida",
+     "South Florida Bulls",
+     "USF"
+    ]
+   ]
+  ],
+  "street": "4202 East Fowler Avenue",
+  "city": "Tampa",
+  "state": "FL",
+  "zip": "33620",
+  "country": "US",
+  "lat": 28.0592,
+  "lon": -82.4066
+ },
+ {
+  "id": "zidian-family-arena-at-beeghly-center",
+  "name": "Zidian Family Arena at Beeghly Center",
+  "teams": [
+   [
+    "ncaab",
+    "Youngstown State Penguins",
+    [
+     "YSU",
+     "Youngstown State",
+     "Youngstown State Penguins"
+    ]
+   ]
+  ],
+  "street": "",
+  "city": "Youngstown",
+  "state": "OH",
+  "zip": "",
+  "country": "US",
+  "lat": 41.1036,
+  "lon": -80.652
+ }
+]
