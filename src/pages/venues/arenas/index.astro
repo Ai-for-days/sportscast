@@ -1,0 +1,49 @@
+---
+// Every NBA and NHL arena (DBD 2026-12-03). See arena-data.ts.
+import BaseLayout from '../../../components/layout/BaseLayout.astro';
+import Breadcrumbs from '../../../components/layout/Breadcrumbs.astro';
+import { ARENAS, ARENA_LEAGUE_NAMES, arenaAddressLine, arenaHref, arenasByLeague, type ArenaLeague } from '../../../lib/arena-data';
+import { getBreadcrumbSchema } from '../../../lib/schema-markup';
+import { VENUE_PAGE_CACHE_CONTROL } from '../../../lib/cache-headers';
+
+export const prerender = false;
+
+const sections: { league: ArenaLeague; logoUrl: string }[] = [
+  { league: 'nba', logoUrl: 'https://a.espncdn.com/i/teamlogos/leagues/500/nba.png' },
+  { league: 'nhl', logoUrl: 'https://a.espncdn.com/i/teamlogos/leagues/500/nhl.png' },
+];
+
+const title = 'NBA & NHL Arena Weather, Addresses and Lines';
+const description = `Addresses, weather and betting lines for all ${ARENAS.length} NBA and NHL arenas. Every game is indoors, but you can still bet on the weather outside.`;
+const jsonLd = [getBreadcrumbSchema([{ name: 'Home', url: '/' }, { name: 'Venues', url: '/venues' }, { name: 'Arenas', url: '/venues/arenas' }])];
+
+Astro.response.headers.set('Cache-Control', VENUE_PAGE_CACHE_CONTROL);
+---
+
+<BaseLayout title={title} description={description} jsonLd={jsonLd}>
+  <div class="mx-auto max-w-5xl px-4 py-6">
+    <Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: 'Venues', href: '/venues' }, { label: 'Arenas' }]} />
+    <h1 class="mt-3 text-3xl font-bold text-text dark:text-text-dark">NBA &amp; NHL Arenas</h1>
+    <p class="mt-2 text-text-muted dark:text-text-dark-muted">
+      Every arena is indoors, so the weather does not affect the game. You can still bet on the weather in each arena's city.
+    </p>
+
+    {sections.map(({ league, logoUrl }) => (
+      <section id={league} class="mt-8">
+        <h2 class="flex items-center gap-2 text-xl font-bold text-text dark:text-text-dark">
+          <img src={logoUrl} alt="" width="28" height="28" loading="lazy" decoding="async" class="h-7 w-7 object-contain" />
+          {ARENA_LEAGUE_NAMES[league]} Arenas
+        </h2>
+        <div class="mt-3 grid gap-2 sm:grid-cols-2">
+          {arenasByLeague(league).map((a) => (
+            <a href={arenaHref(a)} class="rounded-lg border border-border bg-surface px-3 py-2 text-sm hover:border-field/30 dark:border-border-dark dark:bg-surface-dark-alt">
+              <span class="block font-semibold text-text dark:text-text-dark">{a.teams.find((t) => t.league === league)?.name}</span>
+              <span class="block text-text dark:text-text-dark">{a.name}</span>
+              <span class="block truncate text-xs text-text-muted dark:text-text-dark-muted">{arenaAddressLine(a)}</span>
+            </a>
+          ))}
+        </div>
+      </section>
+    ))}
+  </div>
+</BaseLayout>

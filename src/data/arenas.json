@@ -1,0 +1,913 @@
+[
+ {
+  "id": "state-farm-arena",
+  "name": "State Farm Arena",
+  "teams": [
+   [
+    "nba",
+    "Atlanta Hawks"
+   ]
+  ],
+  "street": "1 State Farm Dr",
+  "city": "Atlanta",
+  "state": "GA",
+  "zip": "30303",
+  "country": "US",
+  "lat": 33.7574,
+  "lon": -84.3964
+ },
+ {
+  "id": "td-garden",
+  "name": "TD Garden",
+  "teams": [
+   [
+    "nba",
+    "Boston Celtics"
+   ],
+   [
+    "nhl",
+    "Boston Bruins"
+   ]
+  ],
+  "street": "100 Legends Way",
+  "city": "Boston",
+  "state": "MA",
+  "zip": "02114",
+  "country": "US",
+  "lat": 42.3663,
+  "lon": -71.0622
+ },
+ {
+  "id": "barclays-center",
+  "name": "Barclays Center",
+  "teams": [
+   [
+    "nba",
+    "Brooklyn Nets"
+   ]
+  ],
+  "street": "620 Atlantic Ave",
+  "city": "Brooklyn",
+  "state": "NY",
+  "zip": "11217",
+  "country": "US",
+  "lat": 40.6825,
+  "lon": -73.9753
+ },
+ {
+  "id": "spectrum-center",
+  "name": "Spectrum Center",
+  "teams": [
+   [
+    "nba",
+    "Charlotte Hornets"
+   ]
+  ],
+  "street": "333 E Trade St",
+  "city": "Charlotte",
+  "state": "NC",
+  "zip": "28202",
+  "country": "US",
+  "lat": 35.2251,
+  "lon": -80.8392
+ },
+ {
+  "id": "united-center",
+  "name": "United Center",
+  "teams": [
+   [
+    "nba",
+    "Chicago Bulls"
+   ],
+   [
+    "nhl",
+    "Chicago Blackhawks"
+   ]
+  ],
+  "street": "1901 W Madison St",
+  "city": "Chicago",
+  "state": "IL",
+  "zip": "60612",
+  "country": "US",
+  "lat": 41.8807,
+  "lon": -87.6742
+ },
+ {
+  "id": "rocket-arena",
+  "name": "Rocket Arena",
+  "teams": [
+   [
+    "nba",
+    "Cleveland Cavaliers"
+   ]
+  ],
+  "street": "1 Center Ct",
+  "city": "Cleveland",
+  "state": "OH",
+  "zip": "44115",
+  "country": "US",
+  "lat": 41.4967,
+  "lon": -81.6886
+ },
+ {
+  "id": "american-airlines-center",
+  "name": "American Airlines Center",
+  "teams": [
+   [
+    "nba",
+    "Dallas Mavericks"
+   ],
+   [
+    "nhl",
+    "Dallas Stars"
+   ]
+  ],
+  "street": "2500 Victory Ave",
+  "city": "Dallas",
+  "state": "TX",
+  "zip": "75219",
+  "country": "US",
+  "lat": 32.7905,
+  "lon": -96.8103
+ },
+ {
+  "id": "ball-arena",
+  "name": "Ball Arena",
+  "teams": [
+   [
+    "nba",
+    "Denver Nuggets"
+   ],
+   [
+    "nhl",
+    "Colorado Avalanche"
+   ]
+  ],
+  "street": "1000 Chopper Cir",
+  "city": "Denver",
+  "state": "CO",
+  "zip": "80204",
+  "country": "US",
+  "lat": 39.7487,
+  "lon": -105.0075
+ },
+ {
+  "id": "little-caesars-arena",
+  "name": "Little Caesars Arena",
+  "teams": [
+   [
+    "nba",
+    "Detroit Pistons"
+   ],
+   [
+    "nhl",
+    "Detroit Red Wings"
+   ]
+  ],
+  "street": "2645 Woodward Ave",
+  "city": "Detroit",
+  "state": "MI",
+  "zip": "48201",
+  "country": "US",
+  "lat": 42.341,
+  "lon": -83.055
+ },
+ {
+  "id": "chase-center",
+  "name": "Chase Center",
+  "teams": [
+   [
+    "nba",
+    "Golden State Warriors"
+   ]
+  ],
+  "street": "1 Warriors Way",
+  "city": "San Francisco",
+  "state": "CA",
+  "zip": "94158",
+  "country": "US",
+  "lat": 37.7679,
+  "lon": -122.3874
+ },
+ {
+  "id": "toyota-center",
+  "name": "Toyota Center",
+  "teams": [
+   [
+    "nba",
+    "Houston Rockets"
+   ]
+  ],
+  "street": "1510 Polk St",
+  "city": "Houston",
+  "state": "TX",
+  "zip": "77002",
+  "country": "US",
+  "lat": 29.7507,
+  "lon": -95.3622
+ },
+ {
+  "id": "gainbridge-fieldhouse",
+  "name": "Gainbridge Fieldhouse",
+  "teams": [
+   [
+    "nba",
+    "Indiana Pacers"
+   ]
+  ],
+  "street": "125 S Pennsylvania St",
+  "city": "Indianapolis",
+  "state": "IN",
+  "zip": "46204",
+  "country": "US",
+  "lat": 39.7639,
+  "lon": -86.1555
+ },
+ {
+  "id": "intuit-dome",
+  "name": "Intuit Dome",
+  "teams": [
+   [
+    "nba",
+    "LA Clippers"
+   ]
+  ],
+  "street": "3930 W Century Blvd",
+  "city": "Inglewood",
+  "state": "CA",
+  "zip": "90303",
+  "country": "US",
+  "lat": 33.9443,
+  "lon": -118.3422
+ },
+ {
+  "id": "crypto-com-arena",
+  "name": "Crypto.com Arena",
+  "teams": [
+   [
+    "nba",
+    "Los Angeles Lakers"
+   ],
+   [
+    "nhl",
+    "Los Angeles Kings"
+   ]
+  ],
+  "street": "1111 S Figueroa St",
+  "city": "Los Angeles",
+  "state": "CA",
+  "zip": "90015",
+  "country": "US",
+  "lat": 34.043,
+  "lon": -118.2671
+ },
+ {
+  "id": "fedexforum",
+  "name": "FedExForum",
+  "teams": [
+   [
+    "nba",
+    "Memphis Grizzlies"
+   ]
+  ],
+  "street": "191 Beale St",
+  "city": "Memphis",
+  "state": "TN",
+  "zip": "38103",
+  "country": "US",
+  "lat": 35.1382,
+  "lon": -90.0508
+ },
+ {
+  "id": "kaseya-center",
+  "name": "Kaseya Center",
+  "teams": [
+   [
+    "nba",
+    "Miami Heat"
+   ]
+  ],
+  "street": "601 Biscayne Blvd",
+  "city": "Miami",
+  "state": "FL",
+  "zip": "33132",
+  "country": "US",
+  "lat": 25.7814,
+  "lon": -80.1879
+ },
+ {
+  "id": "fiserv-forum",
+  "name": "Fiserv Forum",
+  "teams": [
+   [
+    "nba",
+    "Milwaukee Bucks"
+   ]
+  ],
+  "street": "1111 Vel R. Phillips Ave",
+  "city": "Milwaukee",
+  "state": "WI",
+  "zip": "53203",
+  "country": "US",
+  "lat": 43.045,
+  "lon": -87.9175
+ },
+ {
+  "id": "target-center",
+  "name": "Target Center",
+  "teams": [
+   [
+    "nba",
+    "Minnesota Timberwolves"
+   ]
+  ],
+  "street": "600 N 1st Ave",
+  "city": "Minneapolis",
+  "state": "MN",
+  "zip": "55403",
+  "country": "US",
+  "lat": 44.9796,
+  "lon": -93.276
+ },
+ {
+  "id": "smoothie-king-center",
+  "name": "Smoothie King Center",
+  "teams": [
+   [
+    "nba",
+    "New Orleans Pelicans"
+   ]
+  ],
+  "street": "1501 Dave Dixon Dr",
+  "city": "New Orleans",
+  "state": "LA",
+  "zip": "70113",
+  "country": "US",
+  "lat": 29.9491,
+  "lon": -90.082
+ },
+ {
+  "id": "madison-square-garden",
+  "name": "Madison Square Garden",
+  "teams": [
+   [
+    "nba",
+    "New York Knicks"
+   ],
+   [
+    "nhl",
+    "New York Rangers"
+   ]
+  ],
+  "street": "4 Pennsylvania Plaza",
+  "city": "New York",
+  "state": "NY",
+  "zip": "10001",
+  "country": "US",
+  "lat": 40.7505,
+  "lon": -73.9935
+ },
+ {
+  "id": "paycom-center",
+  "name": "Paycom Center",
+  "teams": [
+   [
+    "nba",
+    "Oklahoma City Thunder"
+   ]
+  ],
+  "street": "100 W Reno Ave",
+  "city": "Oklahoma City",
+  "state": "OK",
+  "zip": "73102",
+  "country": "US",
+  "lat": 35.4634,
+  "lon": -97.5151
+ },
+ {
+  "id": "kia-center",
+  "name": "Kia Center",
+  "teams": [
+   [
+    "nba",
+    "Orlando Magic"
+   ]
+  ],
+  "street": "400 W Church St",
+  "city": "Orlando",
+  "state": "FL",
+  "zip": "32801",
+  "country": "US",
+  "lat": 28.5393,
+  "lon": -81.3839
+ },
+ {
+  "id": "xfinity-mobile-arena",
+  "name": "Xfinity Mobile Arena",
+  "teams": [
+   [
+    "nba",
+    "Philadelphia 76ers"
+   ],
+   [
+    "nhl",
+    "Philadelphia Flyers"
+   ]
+  ],
+  "street": "3601 S Broad St",
+  "city": "Philadelphia",
+  "state": "PA",
+  "zip": "19148",
+  "country": "US",
+  "lat": 39.9011,
+  "lon": -75.172
+ },
+ {
+  "id": "mortgage-matchup-center",
+  "name": "Mortgage Matchup Center",
+  "teams": [
+   [
+    "nba",
+    "Phoenix Suns"
+   ]
+  ],
+  "street": "201 E Jefferson St",
+  "city": "Phoenix",
+  "state": "AZ",
+  "zip": "85004",
+  "country": "US",
+  "lat": 33.446,
+  "lon": -112.0712
+ },
+ {
+  "id": "moda-center",
+  "name": "Moda Center",
+  "teams": [
+   [
+    "nba",
+    "Portland Trail Blazers"
+   ]
+  ],
+  "street": "1 Center Ct",
+  "city": "Portland",
+  "state": "OR",
+  "zip": "97227",
+  "country": "US",
+  "lat": 45.5316,
+  "lon": -122.6668
+ },
+ {
+  "id": "golden-1-center",
+  "name": "Golden 1 Center",
+  "teams": [
+   [
+    "nba",
+    "Sacramento Kings"
+   ]
+  ],
+  "street": "500 David J Stern Walk",
+  "city": "Sacramento",
+  "state": "CA",
+  "zip": "95814",
+  "country": "US",
+  "lat": 38.5801,
+  "lon": -121.4995
+ },
+ {
+  "id": "frost-bank-center",
+  "name": "Frost Bank Center",
+  "teams": [
+   [
+    "nba",
+    "San Antonio Spurs"
+   ]
+  ],
+  "street": "1 Frost Bank Center Dr",
+  "city": "San Antonio",
+  "state": "TX",
+  "zip": "78219",
+  "country": "US",
+  "lat": 29.4269,
+  "lon": -98.4375
+ },
+ {
+  "id": "scotiabank-arena",
+  "name": "Scotiabank Arena",
+  "teams": [
+   [
+    "nba",
+    "Toronto Raptors"
+   ],
+   [
+    "nhl",
+    "Toronto Maple Leafs"
+   ]
+  ],
+  "street": "40 Bay St",
+  "city": "Toronto",
+  "state": "ON",
+  "zip": "M5J 2X2",
+  "country": "CA",
+  "lat": 43.6434,
+  "lon": -79.3791
+ },
+ {
+  "id": "delta-center",
+  "name": "Delta Center",
+  "teams": [
+   [
+    "nba",
+    "Utah Jazz"
+   ],
+   [
+    "nhl",
+    "Utah Mammoth"
+   ]
+  ],
+  "street": "301 S Temple",
+  "city": "Salt Lake City",
+  "state": "UT",
+  "zip": "84101",
+  "country": "US",
+  "lat": 40.7683,
+  "lon": -111.9011
+ },
+ {
+  "id": "capital-one-arena",
+  "name": "Capital One Arena",
+  "teams": [
+   [
+    "nba",
+    "Washington Wizards"
+   ],
+   [
+    "nhl",
+    "Washington Capitals"
+   ]
+  ],
+  "street": "601 F St NW",
+  "city": "Washington",
+  "state": "DC",
+  "zip": "20004",
+  "country": "US",
+  "lat": 38.8982,
+  "lon": -77.0209
+ },
+ {
+  "id": "honda-center",
+  "name": "Honda Center",
+  "teams": [
+   [
+    "nhl",
+    "Anaheim Ducks"
+   ]
+  ],
+  "street": "2695 E Katella Ave",
+  "city": "Anaheim",
+  "state": "CA",
+  "zip": "92806",
+  "country": "US",
+  "lat": 33.8078,
+  "lon": -117.8765
+ },
+ {
+  "id": "keybank-center",
+  "name": "KeyBank Center",
+  "teams": [
+   [
+    "nhl",
+    "Buffalo Sabres"
+   ]
+  ],
+  "street": "1 Seymour H Knox III Plaza",
+  "city": "Buffalo",
+  "state": "NY",
+  "zip": "14203",
+  "country": "US",
+  "lat": 42.8751,
+  "lon": -78.8766
+ },
+ {
+  "id": "scotiabank-saddledome",
+  "name": "Scotiabank Saddledome",
+  "teams": [
+   [
+    "nhl",
+    "Calgary Flames"
+   ]
+  ],
+  "street": "555 Saddledome Rise SE",
+  "city": "Calgary",
+  "state": "AB",
+  "zip": "T2G 2W1",
+  "country": "CA",
+  "lat": 51.0374,
+  "lon": -114.052
+ },
+ {
+  "id": "lenovo-center",
+  "name": "Lenovo Center",
+  "teams": [
+   [
+    "nhl",
+    "Carolina Hurricanes"
+   ]
+  ],
+  "street": "1400 Edwards Mill Rd",
+  "city": "Raleigh",
+  "state": "NC",
+  "zip": "27607",
+  "country": "US",
+  "lat": 35.8034,
+  "lon": -78.7219
+ },
+ {
+  "id": "nationwide-arena",
+  "name": "Nationwide Arena",
+  "teams": [
+   [
+    "nhl",
+    "Columbus Blue Jackets"
+   ]
+  ],
+  "street": "200 W Nationwide Blvd",
+  "city": "Columbus",
+  "state": "OH",
+  "zip": "43215",
+  "country": "US",
+  "lat": 39.9692,
+  "lon": -83.0061
+ },
+ {
+  "id": "rogers-place",
+  "name": "Rogers Place",
+  "teams": [
+   [
+    "nhl",
+    "Edmonton Oilers"
+   ]
+  ],
+  "street": "10220 104 Ave NW",
+  "city": "Edmonton",
+  "state": "AB",
+  "zip": "T5J 0H6",
+  "country": "CA",
+  "lat": 53.5468,
+  "lon": -113.4978
+ },
+ {
+  "id": "amerant-bank-arena",
+  "name": "Amerant Bank Arena",
+  "teams": [
+   [
+    "nhl",
+    "Florida Panthers"
+   ]
+  ],
+  "street": "1 Panther Pkwy",
+  "city": "Sunrise",
+  "state": "FL",
+  "zip": "33323",
+  "country": "US",
+  "lat": 26.1584,
+  "lon": -80.3254
+ },
+ {
+  "id": "grand-casino-arena",
+  "name": "Grand Casino Arena",
+  "teams": [
+   [
+    "nhl",
+    "Minnesota Wild"
+   ]
+  ],
+  "street": "199 W Kellogg Blvd",
+  "city": "St. Paul",
+  "state": "MN",
+  "zip": "55102",
+  "country": "US",
+  "lat": 44.9447,
+  "lon": -93.1011
+ },
+ {
+  "id": "bell-centre",
+  "name": "Bell Centre",
+  "teams": [
+   [
+    "nhl",
+    "Montreal Canadiens"
+   ]
+  ],
+  "street": "1909 Av. des Canadiens-de-Montréal",
+  "city": "Montreal",
+  "state": "QC",
+  "zip": "",
+  "country": "CA",
+  "lat": 45.496,
+  "lon": -73.5692
+ },
+ {
+  "id": "bridgestone-arena",
+  "name": "Bridgestone Arena",
+  "teams": [
+   [
+    "nhl",
+    "Nashville Predators"
+   ]
+  ],
+  "street": "501 Broadway",
+  "city": "Nashville",
+  "state": "TN",
+  "zip": "37203",
+  "country": "US",
+  "lat": 36.159,
+  "lon": -86.7784
+ },
+ {
+  "id": "prudential-center",
+  "name": "Prudential Center",
+  "teams": [
+   [
+    "nhl",
+    "New Jersey Devils"
+   ]
+  ],
+  "street": "25 Lafayette St",
+  "city": "Newark",
+  "state": "NJ",
+  "zip": "07102",
+  "country": "US",
+  "lat": 40.7334,
+  "lon": -74.1711
+ },
+ {
+  "id": "ubs-arena",
+  "name": "UBS Arena",
+  "teams": [
+   [
+    "nhl",
+    "New York Islanders"
+   ]
+  ],
+  "street": "2400 Hempstead Tpke",
+  "city": "Elmont",
+  "state": "NY",
+  "zip": "11003",
+  "country": "US",
+  "lat": 40.7117,
+  "lon": -73.7259
+ },
+ {
+  "id": "canadian-tire-centre",
+  "name": "Canadian Tire Centre",
+  "teams": [
+   [
+    "nhl",
+    "Ottawa Senators"
+   ]
+  ],
+  "street": "1000 Palladium Dr",
+  "city": "Ottawa",
+  "state": "ON",
+  "zip": "K2V 1A5",
+  "country": "CA",
+  "lat": 45.2969,
+  "lon": -75.9269
+ },
+ {
+  "id": "ppg-paints-arena",
+  "name": "PPG Paints Arena",
+  "teams": [
+   [
+    "nhl",
+    "Pittsburgh Penguins"
+   ]
+  ],
+  "street": "1001 Fifth Ave",
+  "city": "Pittsburgh",
+  "state": "PA",
+  "zip": "15219",
+  "country": "US",
+  "lat": 40.4396,
+  "lon": -79.9895
+ },
+ {
+  "id": "sap-center",
+  "name": "SAP Center",
+  "teams": [
+   [
+    "nhl",
+    "San Jose Sharks"
+   ]
+  ],
+  "street": "525 W Santa Clara St",
+  "city": "San Jose",
+  "state": "CA",
+  "zip": "95113",
+  "country": "US",
+  "lat": 37.3329,
+  "lon": -121.9012
+ },
+ {
+  "id": "climate-pledge-arena",
+  "name": "Climate Pledge Arena",
+  "teams": [
+   [
+    "nhl",
+    "Seattle Kraken"
+   ]
+  ],
+  "street": "334 1st Ave N",
+  "city": "Seattle",
+  "state": "WA",
+  "zip": "98109",
+  "country": "US",
+  "lat": 47.6219,
+  "lon": -122.354
+ },
+ {
+  "id": "enterprise-center",
+  "name": "Enterprise Center",
+  "teams": [
+   [
+    "nhl",
+    "St. Louis Blues"
+   ]
+  ],
+  "street": "1401 Clark Ave",
+  "city": "St. Louis",
+  "state": "MO",
+  "zip": "63103",
+  "country": "US",
+  "lat": 38.6268,
+  "lon": -90.2026
+ },
+ {
+  "id": "benchmark-international-arena",
+  "name": "Benchmark International Arena",
+  "teams": [
+   [
+    "nhl",
+    "Tampa Bay Lightning"
+   ]
+  ],
+  "street": "401 Channelside Dr",
+  "city": "Tampa",
+  "state": "FL",
+  "zip": "33602",
+  "country": "US",
+  "lat": 27.9427,
+  "lon": -82.4519
+ },
+ {
+  "id": "rogers-arena",
+  "name": "Rogers Arena",
+  "teams": [
+   [
+    "nhl",
+    "Vancouver Canucks"
+   ]
+  ],
+  "street": "800 Griffiths Way",
+  "city": "Vancouver",
+  "state": "BC",
+  "zip": "V6B 6G1",
+  "country": "CA",
+  "lat": 49.2779,
+  "lon": -123.1089
+ },
+ {
+  "id": "t-mobile-arena",
+  "name": "T-Mobile Arena",
+  "teams": [
+   [
+    "nhl",
+    "Vegas Golden Knights"
+   ]
+  ],
+  "street": "3780 S Las Vegas Blvd",
+  "city": "Las Vegas",
+  "state": "NV",
+  "zip": "89158",
+  "country": "US",
+  "lat": 36.1027,
+  "lon": -115.1782
+ },
+ {
+  "id": "canada-life-centre",
+  "name": "Canada Life Centre",
+  "teams": [
+   [
+    "nhl",
+    "Winnipeg Jets"
+   ]
+  ],
+  "street": "300 Portage Ave",
+  "city": "Winnipeg",
+  "state": "MB",
+  "zip": "R3C 5S4",
+  "country": "CA",
+  "lat": 49.8926,
+  "lon": -97.1437
+ }
+]

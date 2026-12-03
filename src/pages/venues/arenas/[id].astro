@@ -1,0 +1,203 @@
+---
+// One NBA / NHL arena (DBD 2026-12-03). Indoor: the game is not affected by
+// the weather, but the city's weather is still something to bet on, so the
+// page carries the forecast, the city's open weather wagers and the arena's
+// next home games with their betting lines. Read-only; see arena-data.ts for
+// why arenas are kept out of venue-data.ts.
+import BaseLayout from '../../../components/layout/BaseLayout.astro';
+import Breadcrumbs from '../../../components/layout/Breadcrumbs.astro';
+import ForecastWagers from '../../../components/wagers/ForecastWagers';
+import {
+  ARENA_FEED_LEAGUE, ARENA_LEAGUE_NAMES, arenaAddressLine, arenaHref, arenaMapUrl, arenaZipUrl,
+  arenasByLeague, feedTeamMatches, getArenaById, type ArenaTeam,
+} from '../../../lib/arena-data';
+import { getForecast } from '../../../lib/weather-queries';
+import { getGameWindowForecast } from '../../../lib/mlb-game-forecast';
+import { getFeedSummaries, type FeedSummary } from '../../../lib/odds-feed-store';
+import { chooseFeedLines } from '../../../lib/odds-source';
+import { getBreadcrumbSchema } from '../../../lib/schema-markup';
+import { formatDMY, formatDMYTime } from '../../../lib/date-format';
+import { VENUE_PAGE_CACHE_CONTROL } from '../../../lib/cache-headers';
+
+export const prerender = false;
+
+const arena = getArenaById(Astro.params.id || '');
+if (!arena) return Astro.redirect('/venues/arenas', 301);
+
+const ET = 'America/New_York';
+const now = Date.now();
+const zipUrl = arenaZipUrl(arena);
+const address = arenaAddressLine(arena);
+const teamNames = arena.teams.map((t) => t.name).join(' and ');
+const leagueLabel = [...new Set(arena.teams.map((t) => ARENA_LEAGUE_NAMES[t.league]))].join(' & ');
+
+let forecast = null;
+try {
+  forecast = await getForecast(arena.lat, arena.lon, 7);
+} catch {
+  forecast = null;
+}
+const days = (forecast?.daily ?? []).slice(0, 7);
+
+// Next home games, from the sportsbook lines the site already stores.
+const fmt = (n: number | null | undefined) => (n === null || n === undefined ? '—' : n > 0 ? `+${n}` : `${n}`);
+interface HomeGame { team: ArenaTeam; s: FeedSummary; outside: { tempF: number; description: string } | null }
+const homeGames: HomeGame[] = [];
+for (const team of arena.teams) {
+  const feed = await getFeedSummaries(ARENA_FEED_LEAGUE[team.league]).catch(() => []);
+  for (const s of feed) {
+    if (s.startTime < now - 3 * 3600_000 || !feedTeamMatches(s.home, team)) continue;
+    const slot = forecast?.hourly
+      ? getGameWindowForecast(forecast.hourly, new Date(s.startTime).toISOString(), forecast.utcOffsetSeconds, 0)[0] ?? null
+      : null;
+    homeGames.push({ team, s, outside: slot ? { tempF: slot.tempF, description: slot.description } : null });
+  }
+}
+homeGames.sort((a, b) => a.s.startTime - b.s.startTime);
+const nextGames = homeGames.slice(0, 6);
+
+const related = arena.teams
+  .flatMap((t) => arenasByLeague(t.league))
+  .filter((a, i, all) => a.id !== arena.id && all.findIndex((b) => b.id === a.id) === i)
+  .slice(0, 8);
+
+const title = `${arena.name} Weather & Address — ${teamNames}`;
+const description = `${arena.name}, ${address}. Home of the ${teamNames}. Indoor arena: the game is played inside, but you can still bet on the weather in ${arena.city}.`;
+const jsonLd = [
+  getBreadcrumbSchema([
+    { name: 'Home', url: '/' },
+    { name: 'Venues', url: '/venues' },
+    { name: 'Arenas', url: '/venues/arenas' },
+    { name: arena.name, url: arenaHref(arena) },
+  ]),
+  {
+    '@context': 'https://schema.org',
+    '@type': 'StadiumOrArena',
+    name: arena.name,
+    address: {
+      '@type': 'PostalAddress',
+      streetAddress: arena.street,
+      addressLocality: arena.city,
+      addressRegion: arena.state,
+      ...(arena.zip ? { postalCode: arena.zip } : {}),
+      addressCountry: arena.country,
+    },
+    geo: { '@type': 'GeoCoordinates', latitude: arena.lat, longitude: arena.lon },
+  },
+];
+
+Astro.response.headers.set('Cache-Control', VENUE_PAGE_CACHE_CONTROL);
+---
+
+<BaseLayout title={title} description={description} jsonLd={jsonLd}>
+  <div class="mx-auto max-w-5xl px-4 py-6">
+    <Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: 'Venues', href: '/venues' }, { label: 'Arenas', href: '/venues/arenas' }, { label: arena.name }]} />
+
+    <header class="mt-3">
+      <h1 class="text-3xl font-bold text-text dark:text-text-dark">{arena.name}</h1>
+      <p class="mt-1 text-lg text-text-muted dark:text-text-dark-muted">
+        {arena.teams.map((t, i) => (
+          <>{i > 0 && ' · '}<span class="font-semibold text-text dark:text-text-dark">{t.name}</span> <span class="text-sm">({ARENA_LEAGUE_NAMES[t.league]})</span></>
+        ))}
+      </p>
+      <address class="mt-2 not-italic text-text dark:text-text-dark">
+        {address}
+        <a href={arenaMapUrl(arena)} target="_blank" rel="noopener" class="ml-2 text-sm font-semibold text-field hover:underline dark:text-field-light">Map ↗</a>
+      </address>
+    </header>
+
+    <section class="mt-5 rounded-xl border border-field/30 bg-field/5 p-4 dark:border-field-light/30">
+      <p class="font-semibold text-text dark:text-text-dark">🏟️ Indoor arena</p>
+      <p class="mt-1 text-sm text-text dark:text-text-dark">
+        {leagueLabel} games here are played inside, so the weather does not affect play.
+        You can still bet on the weather in {arena.city}: highs, lows and game-time temperatures outside the arena.
+      </p>
+    </section>
+
+    {nextGames.length > 0 && (
+      <section class="mt-6">
+        <h2 class="text-xl font-bold text-text dark:text-text-dark">Next Home Games</h2>
+        <div class="mt-3 overflow-x-auto">
+          <table class="w-full min-w-[620px] text-sm">
+            <thead>
+              <tr class="border-b border-border text-left text-text-muted dark:border-border-dark dark:text-text-dark-muted">
+                <th class="py-2 pr-4 font-medium">Game</th><th class="py-2 pr-4 font-medium">Time (ET)</th>
+                <th class="py-2 pr-4 font-medium">Moneyline</th><th class="py-2 pr-4 font-medium">Spread</th><th class="py-2 pr-4 font-medium">Total</th>
+                <th class="py-2 font-medium">Outside at game time</th>
+              </tr>
+            </thead>
+            <tbody>
+              {nextGames.map(({ s, outside }) => {
+                const l = chooseFeedLines(s, now);
+                return (
+                  <tr class="border-b border-border/50 dark:border-border-dark/50">
+                    <td class="py-2 pr-4 font-medium text-text dark:text-text-dark">{s.away} @ {s.home}</td>
+                    <td class="py-2 pr-4 text-text dark:text-text-dark">{formatDMYTime(new Date(s.startTime).toISOString(), { timeZone: ET, zoneLabel: 'ET' })}</td>
+                    <td class="py-2 pr-4 text-text dark:text-text-dark">{l ? `${fmt(l.moneylineAway)} / ${fmt(l.moneylineHome)}` : '—'}</td>
+                    <td class="py-2 pr-4 text-text dark:text-text-dark">{l?.spreadHome ? `${s.homeShort ?? s.home} ${fmt(l.spreadHome.point)} (${fmt(l.spreadHome.price)})` : '—'}</td>
+                    <td class="py-2 pr-4 text-text dark:text-text-dark">{l?.total ? `${l.total.point}` : '—'}</td>
+                    <td class="py-2 text-text-muted dark:text-text-dark-muted">{outside ? `${Math.round(outside.tempF)}°F, ${outside.description}` : 'Closer to game day'}</td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
+        </div>
+        <p class="mt-2 text-xs text-text-muted dark:text-text-dark-muted">Lines shown as away / home. Practice play only.</p>
+      </section>
+    )}
+
+    {days.length > 0 && (
+      <section class="mt-6">
+        <h2 class="text-xl font-bold text-text dark:text-text-dark">7-Day Weather Outside {arena.name}</h2>
+        <div class="mt-3 overflow-x-auto">
+          <table class="w-full min-w-[560px] text-sm">
+            <thead>
+              <tr class="border-b border-border text-left text-text-muted dark:border-border-dark dark:text-text-dark-muted">
+                <th class="py-2 pr-4 font-medium">Day</th><th class="py-2 pr-4 font-medium">Conditions</th>
+                <th class="py-2 pr-4 font-medium">High / Low</th><th class="py-2 pr-4 font-medium">Precip</th><th class="py-2 font-medium">Wind</th>
+              </tr>
+            </thead>
+            <tbody>
+              {days.map((d) => (
+                <tr class="border-b border-border/50 dark:border-border-dark/50">
+                  <td class="py-2 pr-4 font-medium text-text dark:text-text-dark">{formatDMY(d.date + 'T12:00:00')}</td>
+                  <td class="py-2 pr-4 text-text dark:text-text-dark">{d.description}</td>
+                  <td class="py-2 pr-4 text-text dark:text-text-dark">{Math.round(d.highF)}° / {Math.round(d.lowF)}°</td>
+                  <td class="py-2 pr-4 text-text-muted dark:text-text-dark-muted">{d.precipProbability}%</td>
+                  <td class="py-2 text-text-muted dark:text-text-dark-muted">{Math.round(d.windSpeedMph)} mph</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        {zipUrl && (
+          <a href={zipUrl} class="mt-4 inline-block text-sm font-semibold text-field hover:underline dark:text-field-light">
+            Full hourly &amp; 15-day forecast for {arena.city} →
+          </a>
+        )}
+      </section>
+    )}
+
+    <section class="mt-8">
+      <h2 class="text-xl font-bold text-text dark:text-text-dark">Weather Wagers in {arena.city}</h2>
+      <ForecastWagers client:only="react" cityName={`${arena.city}, ${arena.state}`} />
+      <a href="/wagers" class="mt-3 inline-block text-sm font-semibold text-field hover:underline dark:text-field-light">All open weather wagers →</a>
+    </section>
+
+    {related.length > 0 && (
+      <section class="mt-8">
+        <h2 class="text-lg font-bold text-text dark:text-text-dark">More {leagueLabel} Arenas</h2>
+        <div class="mt-3 grid gap-2 sm:grid-cols-2 lg:grid-cols-4">
+          {related.map((a) => (
+            <a href={arenaHref(a)} class="rounded-lg border border-border bg-surface px-3 py-2 text-sm text-text hover:border-field/30 dark:border-border-dark dark:bg-surface-dark-alt dark:text-text-dark">
+              <span class="block truncate font-medium">{a.name}</span>
+              <span class="block truncate text-xs text-text-muted dark:text-text-dark-muted">{a.teams.map((t) => t.name).join(' · ')}</span>
+            </a>
+          ))}
+        </div>
+        <a href="/venues/arenas" class="mt-4 inline-block text-sm font-semibold text-field hover:underline dark:text-field-light">← All NBA &amp; NHL arenas</a>
+      </section>
+    )}
+  </div>
+</BaseLayout>

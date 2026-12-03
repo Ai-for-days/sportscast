@@ -12,6 +12,7 @@
 // Pure: builds URL lists from imported data. **Never throws.** All
 // emitted URLs are non-www absolute against `https://wageronweather.com`.
 
+import { ARENAS, arenaHref } from '../arena-data';
 import zipData from '../../data/us-zip-codes.json';
 import { STATE_ABBR_TO_FULL, stateAbbrToSlug } from '../state-names';
 import {
@@ -87,6 +88,9 @@ export function buildPagesShard(): SitemapUrlEntry[] {
     { loc: `${CANONICAL_HOST}/venues/ncaa-football`, priority: 0.8, changefreq: 'weekly' },
     { loc: `${CANONICAL_HOST}/venues/mls`, priority: 0.8, changefreq: 'weekly' },
     { loc: `${CANONICAL_HOST}/venues/community`, priority: 0.8, changefreq: 'weekly' },
+    // 2026-12-03: NBA and NHL arenas (arena-data.ts).
+    { loc: `${CANONICAL_HOST}/venues/arenas`, priority: 0.7, changefreq: 'weekly' },
+    ...ARENAS.map((a): SitemapUrlEntry => ({ loc: `${CANONICAL_HOST}${arenaHref(a)}`, priority: 0.6, changefreq: 'daily' })),
     { loc: `${CANONICAL_HOST}/map`, priority: 0.7, changefreq: 'daily' },
     { loc: `${CANONICAL_HOST}/historical`, priority: 0.6, changefreq: 'monthly' },
     // WOW-025 R0: the score explainer (the old WES explainer URL 301s here).
