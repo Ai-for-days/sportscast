@@ -19,7 +19,7 @@ import ForecastMaps from '../components/forecast/ForecastMaps';
 // that tool's run-to-run volatility history keeps accumulating from real
 // public traffic.
 import { buildForecastIntelligence } from '../lib/forecast-intelligence';
-import { captureRevision, listSnapshots, locationKey } from '../lib/forecast-revision-store';
+import { captureRevisionWithRecent, locationKey } from '../lib/forecast-revision-store';
 import { buildRevisionSummary, type ForecastRevisionSummary as ForecastRevisionSummaryShape } from '../lib/forecast-revision-analysis';
 import { buildForecastTimeline, type ForecastTimelineResult } from '../lib/forecast-timeline';
 import { buildWeatherMarketContext } from '../lib/weather-market-context';
@@ -319,14 +319,14 @@ let revisionSummary: ForecastRevisionSummaryShape = {
 };
 let forecastTimeline: ForecastTimelineResult = { entries: [], narrativeSummary: null };
 try {
-  const { prior, current } = await captureRevision(forecast, locKey, forecastIntelligence);
+  // One index read for both (2026-12-03): the newest listed snapshot is the
+  // prior, and a snapshot written now leads the chain.
+  const { prior, current, recent } = await captureRevisionWithRecent(forecast, locKey, forecastIntelligence, 12);
   revisionSummary = buildRevisionSummary(prior, current);
 
-  // Step 131: pull a bounded chain of recent snapshots (newest first) and
-  // render older revisions as a chronological timeline. The most-recent
-  // pair is skipped because the Step 130 ForecastRevisionSummary card
-  // already covers that delta.
-  const recent = await listSnapshots(locKey, 12);
+  // Step 131: render older revisions as a chronological timeline. The
+  // most-recent pair is skipped because the Step 130 ForecastRevisionSummary
+  // card already covers that delta.
   forecastTimeline = buildForecastTimeline(recent, { skipMostRecentPair: true });
 } catch (err) {
   console.warn('[step-130/131] forecast revision capture failed:', err);

@@ -82,6 +82,20 @@ export interface FeedSummary {
   closeAt?: number | null;
 }
 
+/**
+ * oddsfeed:last-ingest is only read for "has the feed gone quiet for 45
+ * minutes" and the admin page, so one write a minute per server instance is
+ * enough; the live pusher posts every ~20 seconds (2026-12-03). A push with a
+ * refused game, or from the other source, still writes at once.
+ */
+const LAST_INGEST_WRITE_MS = 60_000;
+let lastIngestWritten: { at: number; source: LastIngest['source'] } | null = null;
+
+/** Test hook: forget the per-instance write throttle. */
+export function resetIngestThrottle(): void {
+  lastIngestWritten = null;
+}
+
 export interface LastIngest {
   at: number;
   source: 'scraper' | 'live';
@@ -155,6 +169,16 @@ export function closeOpenWrites(
 /** The Redis calls ingestFeed makes: the real client in production, a fake in tests. */
 type FeedRedis = Pick<ReturnType<typeof getRedis>, 'hgetall' | 'hmget' | 'set' | 'pipeline'>;
 
+/**
+ * The sig hash also carries this field: when its TTL (and the history's) was
+ * last refreshed. Upstash bills every command, pipelined or not, and refreshing
+ * both TTLs on every push was 2 of the ~7 commands each moving game cost. Once
+ * a day is plenty for a 10-day TTL (2026-12-03, after the rate-limit outage).
+ * Market ids are Bovada's numeric ids, so the name cannot collide.
+ */
+export const SIG_TTL_FIELD = '_ttlAt';
+const TTL_REFRESH_MS = 86400_000;
+
 /** Diff a game's markets against their stored signatures and extend the history of those that moved. */
 async function recordMovement(game: FeedGame, at: number, redis: FeedRedis): Promise<number> {
   const markets = game.groups.flatMap((g) => g.markets);
@@ -170,11 +194,16 @@ async function recordMovement(game: FeedGame, at: number, redis: FeedRedis): Pro
     hist[m.id] = JSON.stringify(appendHistory(parse<HistoryPoint[]>(existing?.[m.id]), historyPointFor(m, at)));
     sigs[m.id] = marketSignature(m);
   }
+  const ttlAt = Number(stored[SIG_TTL_FIELD]);
+  const refreshTtl = !Number.isFinite(ttlAt) || at - ttlAt >= TTL_REFRESH_MS || ttlAt > at;
+  if (refreshTtl) sigs[SIG_TTL_FIELD] = String(at);
   const p = redis.pipeline();
   p.hset(k.hist(game.id), hist);
   p.hset(k.sig(game.id), sigs);
-  p.expire(k.hist(game.id), GAME_TTL);
-  p.expire(k.sig(game.id), GAME_TTL);
+  if (refreshTtl) {
+    p.expire(k.hist(game.id), GAME_TTL);
+    p.expire(k.sig(game.id), GAME_TTL);
+  }
   await p.exec();
   return changed.length;
 }
@@ -273,10 +302,13 @@ export async function ingestFeed(payload: FeedPayload, now = Date.now(), redis: 
     }
   }
   const last: LastIngest = { at: now, source: payload.source, games: payload.games.length, stored: result.stored, rejected: result.rejected.length };
-  p.set(k.lastIngest, JSON.stringify(last));
+  const lastDue = !lastIngestWritten || lastIngestWritten.source !== payload.source || result.rejected.length > 0
+    || now - lastIngestWritten.at >= LAST_INGEST_WRITE_MS || now < lastIngestWritten.at;
+  if (lastDue) p.set(k.lastIngest, JSON.stringify(last));
   for (const r of result.rejected) p.lpush(k.rejected, JSON.stringify({ ...r, at: now }));
   if (result.rejected.length) p.ltrim(k.rejected, 0, REJECTED_KEEP - 1);
   await p.exec();
+  if (lastDue) lastIngestWritten = { at: now, source: payload.source };
   return result;
 }
 

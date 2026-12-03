@@ -21,8 +21,8 @@ import { NOW, forecastAt, forecastKey, seedWagers } from './helpers/usage-fixtur
 import { bootAstro, type AstroHarness } from './helpers/astro-render';
 
 export const EXPECTED = {
-  zipPageWarm: 6, // before the cuts: 19
-  zipPageNewRun: 9, // before the cuts: 22
+  zipPageWarm: 4, // before the cuts: 19; 6 until 2026-12-03 (one index read for the revision pair)
+  zipPageNewRun: 7, // before the cuts: 22; 9 until 2026-12-03
   wagersPage: 6, // before the cuts: 68
 };
 

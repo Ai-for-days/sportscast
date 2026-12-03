@@ -81,8 +81,13 @@ const RECORD_TTL_SECONDS = 7 * 86400;
  */
 export const FAILURE_ALERT_THRESHOLD = 3;
 
-/** Skip a repeat "still healthy" write within this window, per instance. */
-const SUCCESS_WRITE_THROTTLE_MS = 30_000;
+/**
+ * Skip a repeat "still healthy" write within this window, per instance. Five
+ * minutes since 2026-12-03 (was 30 seconds): each write is two database
+ * commands, and the odds feed alone succeeds every ~20 seconds. A failure
+ * clears the throttle, so the first success after one is still written at once.
+ */
+const SUCCESS_WRITE_THROTTLE_MS = 5 * 60_000;
 
 /**
  * Sources that are RECORDED but never alert.

@@ -11,7 +11,7 @@ import { join } from 'node:path';
 import { CountingRedis, strict } from './helpers/counting-redis';
 import { NOW, forecastAt } from './helpers/usage-fixtures';
 import { setRedisForTests } from '../src/lib/redis';
-import { captureRevision, listSnapshots, recordSnapshotIfNew, getLatestSnapshot, buildSnapshot, SNAPSHOT_TTL_SECONDS } from '../src/lib/forecast-revision-store';
+import { captureRevision, captureRevisionWithRecent, listSnapshots, recordSnapshotIfNew, getLatestSnapshot, buildSnapshot, SNAPSHOT_TTL_SECONDS } from '../src/lib/forecast-revision-store';
 
 const GOLDEN = join(process.cwd(), 'tests', 'fixtures', 'usage-golden', 'revision-store.json');
 const LOC = 'us:29209';
@@ -100,5 +100,31 @@ describe('forecast revision store, outputs unchanged by the command cuts', () =>
     const r2 = world(12, f.generatedAt);
     await captureRevision(f, LOC);
     assert.equal(r2.calls.filter((c) => c.cmd === 'set').length, 0);
+  });
+});
+
+describe('captureRevisionWithRecent (2026-12-03): the ZIP page pair in one index read', () => {
+  it('returns exactly what captureRevision + listSnapshots(12) did, for 2 fewer commands per page', async () => {
+    const f = forecastAt(33.9659, -80.9355);
+    for (const [name, n, latestGen] of [
+      ['empty', 0, null],
+      ['same-run', 12, f.generatedAt],
+      ['new-run', 12, null],
+      ['full-30-new-run', 30, null],
+    ] as const) {
+      seeded();
+      const a = world(n, latestGen);
+      const cap = await captureRevision(f, LOC);
+      const list12 = await listSnapshots(LOC, 12);
+      const oldStore = dump(a);
+      const oldCommands = a.calls.length;
+      seeded();
+      const b = world(n, latestGen);
+      const got = await captureRevisionWithRecent(f, LOC, undefined, 12);
+      assert.deepEqual({ prior: got.prior, current: got.current }, cap, `${name}: prior/current`);
+      assert.deepEqual(got.recent, list12, `${name}: recent chain`);
+      assert.deepEqual(dump(b), oldStore, `${name}: what is stored`);
+      assert.equal(oldCommands - b.calls.length, 2, `${name}: commands ${oldCommands} -> ${b.calls.length}`);
+    }
   });
 });

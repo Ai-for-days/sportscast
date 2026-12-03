@@ -89,9 +89,21 @@ export class FakeRedis {
     for (const m of members) z?.delete(m);
     return members.length;
   }
-  async zrange(key: string, min: number | string, max: number | string, opts: { byScore?: boolean; withScores?: boolean } = {}) {
+  async zremrangebyrank(key: string, start: number, stop: number) {
+    this.log('zremrangebyrank', key, [start, stop]);
+    const z = this.zsets.get(key);
+    if (!z) return 0;
+    const sorted = [...z.entries()].sort((a, b) => a[1] - b[1]);
+    const n = sorted.length;
+    const a = start < 0 ? n + start : start;
+    const b = stop < 0 ? n + stop : stop;
+    const drop = sorted.slice(Math.max(0, a), b + 1);
+    for (const [m] of drop) z.delete(m);
+    return drop.length;
+  }
+  async zrange(key: string, min: number | string, max: number | string, opts: { byScore?: boolean; withScores?: boolean; rev?: boolean } = {}) {
     this.log('zrange', key, [min, max, opts]);
-    const z = [...(this.zsets.get(key) ?? new Map<string, number>()).entries()].sort((a, b) => a[1] - b[1]);
+    const z = [...(this.zsets.get(key) ?? new Map<string, number>()).entries()].sort((a, b) => (opts.rev ? b[1] - a[1] : a[1] - b[1]));
     let picked = z;
     if (opts.byScore) {
       const lo = Number(min);

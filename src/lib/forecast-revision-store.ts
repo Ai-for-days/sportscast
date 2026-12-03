@@ -223,3 +223,27 @@ export async function captureRevision(
   const { snapshot: current } = await recordSnapshotIfNew(payload, prior);
   return { prior, current };
 }
+
+/**
+ * captureRevision plus the recent chain, in one read of the location's index
+ * (2026-12-03). The ZIP page used to call captureRevision (ZRANGE + GET for
+ * the latest) and then listSnapshots (ZRANGE + MGET), reading the same newest
+ * snapshot twice; every crawler visit to any of ~40k ZIP pages paid both.
+ * Here the newest of the listed snapshots is the prior, and a snapshot written
+ * now is put at the front of the chain, so the result matches the old pair.
+ * Only difference: if the newest index entry's key has expired, the prior is
+ * the newest one still readable instead of none, which is the better answer.
+ */
+export async function captureRevisionWithRecent(
+  forecast: ForecastResponse,
+  locKey: string,
+  intelligence: ForecastIntelligenceSummary | undefined,
+  limit = 12,
+): Promise<{ prior: ForecastSnapshot | null; current: ForecastSnapshot; recent: ForecastSnapshot[] }> {
+  const recent = await listSnapshots(locKey, limit);
+  const prior = recent[0] ?? null;
+  const payload = buildSnapshot(forecast, locKey, intelligence);
+  const { snapshot: current, wasWritten } = await recordSnapshotIfNew(payload, prior);
+  const safe = Math.min(MAX_SNAPSHOTS_PER_LOCATION, Math.max(1, limit));
+  return { prior, current, recent: wasWritten ? [current, ...recent].slice(0, safe) : recent };
+}
