@@ -106,8 +106,18 @@ export class FakeRedis {
     const z = [...(this.zsets.get(key) ?? new Map<string, number>()).entries()].sort((a, b) => (opts.rev ? b[1] - a[1] : a[1] - b[1]));
     let picked = z;
     if (opts.byScore) {
-      const lo = Number(min);
-      const hi = Number(max);
+      // Redis spells the open ends '+inf' and '-inf', which Number() reads as
+      // NaN -- so a byScore range to '+inf' used to match nothing here while
+      // matching everything in production (found 2026-12-03 by the alert
+      // command-count test, which listAlertsSince then failed).
+      const bound = (v: number | string) => {
+        const t = String(v).trim().toLowerCase();
+        if (t === '+inf' || t === 'inf' || t === 'infinity') return Infinity;
+        if (t === '-inf' || t === '-infinity') return -Infinity;
+        return Number(v);
+      };
+      const lo = bound(min);
+      const hi = bound(max);
       picked = z.filter(([, s]) => s >= lo && s <= hi);
     } else {
       const a = Number(min);

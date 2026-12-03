@@ -30,6 +30,23 @@ export interface Alert {
 
 const ALERT_PREFIX = 'alert:';
 const ALERT_SET = 'alerts:all';
+/** One dedupe slot per type+severity+source; see createAlert. */
+const ALERT_DEDUPE_PREFIX = 'alert-dedupe:';
+const DEDUPE_WINDOW_SECONDS = 600;
+/**
+ * Alerts are operational notices, not records: the digest reads the last day
+ * and the pages read the newest few hundred. Until 2026-12-03 nothing expired
+ * them and nothing trimmed the index -- only an operator pressing "clear
+ * resolved" ever deleted one -- so they just accumulated: 14,060 of them when
+ * measured on 2026-12-03, back to 2026-08-30, about 147 a day. The index now
+ * keeps the newest ALERT_KEEP (roughly a month at that rate, and the digest
+ * only ever reads a day) and every detail key carries the same 30-day TTL the
+ * snapshot store settled on in WOW-034, so neither can grow without bound
+ * again. As there, existing keys are deliberately NOT touched: deleting them
+ * is Derek's call, not this change's.
+ */
+const ALERT_TTL_SECONDS = 30 * 24 * 60 * 60;
+const ALERT_KEEP = 5000;
 
 /* ------------------------------------------------------------------ */
 /*  CRUD                                                                */
@@ -37,8 +54,14 @@ const ALERT_SET = 'alerts:all';
 
 async function saveAlert(alert: Alert): Promise<void> {
   const redis = getRedis();
-  await redis.set(`${ALERT_PREFIX}${alert.id}`, JSON.stringify(alert));
-  await redis.zadd(ALERT_SET, { score: Date.now(), member: alert.id });
+  const p = redis.pipeline();
+  p.set(`${ALERT_PREFIX}${alert.id}`, JSON.stringify(alert), { ex: ALERT_TTL_SECONDS });
+  p.zadd(ALERT_SET, { score: Date.now(), member: alert.id });
+  // Trim by rank in the same round trip: this keeps the newest ALERT_KEEP
+  // whatever else is writing at the same moment, so it needs no count read
+  // first and cannot race one.
+  p.zremrangebyrank(ALERT_SET, 0, -ALERT_KEEP - 1);
+  await p.exec();
 }
 
 export async function getAlert(id: string): Promise<Alert | null> {
@@ -50,12 +73,14 @@ export async function getAlert(id: string): Promise<Alert | null> {
 
 export async function listAlerts(limit = 100): Promise<Alert[]> {
   const redis = getRedis();
-  const ids = await redis.zrange(ALERT_SET, 0, limit - 1, { rev: true });
+  const ids = (await redis.zrange(ALERT_SET, 0, limit - 1, { rev: true })) as string[];
   if (!ids || ids.length === 0) return [];
+  // One MGET, not one GET per alert. Upstash bills per command, so reading 50
+  // alerts cost 51 commands and 51 sequential round trips; it now costs 2.
+  const raw = (await redis.mget(...ids.map((id) => `${ALERT_PREFIX}${id}`))) as unknown[];
   const alerts: Alert[] = [];
-  for (const id of ids) {
-    const raw = await redis.get(`${ALERT_PREFIX}${id}`);
-    if (raw) alerts.push(typeof raw === 'string' ? JSON.parse(raw) : raw as unknown as Alert);
+  for (const v of raw ?? []) {
+    if (v) alerts.push(typeof v === 'string' ? JSON.parse(v) : (v as Alert));
   }
   return alerts;
 }
@@ -101,11 +126,13 @@ export async function listAlertsSince(sinceMs: number): Promise<Alert[]> {
   const redis = getRedis();
   const ids = (await redis.zrange(ALERT_SET, sinceMs, '+inf', { byScore: true })) as string[];
   const alerts: Alert[] = [];
+  // MGET per batch, not a pipeline of 200 single GETs: one round trip either
+  // way, but a pipeline is billed as 200 commands and this as one (2026-12-03).
   for (let i = 0; i < ids.length; i += 200) {
-    const p = redis.pipeline();
-    for (const id of ids.slice(i, i + 200)) p.get(`${ALERT_PREFIX}${id}`);
-    for (const raw of await p.exec()) {
-      if (raw) alerts.push(typeof raw === 'string' ? JSON.parse(raw) : (raw as unknown as Alert));
+    const keys = ids.slice(i, i + 200).map((id) => `${ALERT_PREFIX}${id}`);
+    const raw = (await redis.mget(...keys)) as unknown[];
+    for (const v of raw ?? []) {
+      if (v) alerts.push(typeof v === 'string' ? JSON.parse(v) : (v as Alert));
     }
   }
   return alerts;
@@ -134,20 +161,35 @@ async function createAlert(
   link?: string,
   metadata?: any,
 ): Promise<Alert> {
-  // Deduplicate: skip if same type+severity alert created in last 10 min and still open.
-  // Same SOURCE too (2026-10-11): data-source alarms all share the type
-  // `data_source_dark`, so an ESPN alert used to swallow an Open-Meteo one
-  // raised inside the same window, and that second outage never got recorded.
-  const recent = await listAlerts(50);
-  const dup = recent.find(a =>
-    a.type === type && a.severity === severity && a.status === 'open' &&
-    a.metadata?.source === metadata?.source &&
-    (Date.now() - new Date(a.createdAt).getTime()) < 600000
-  );
-  if (dup) return dup;
+  // Deduplicate: skip it if the same type+severity+source alert is still open
+  // inside a 10-minute window. Same SOURCE too (2026-10-11): data-source
+  // alarms all share the type `data_source_dark`, so an ESPN alert used to
+  // swallow an Open-Meteo one raised in the same window, and that second
+  // outage never got recorded.
+  //
+  // Why this changed (2026-12-03): the check used to read the newest 50
+  // alerts and scan them in memory, costing 1 + 50 commands over 51 sequential
+  // round trips on EVERY attempt, duplicates included. Every failure path in
+  // the system calls raiseAlert, so an outage made the alerting itself hammer
+  // the database, which is how Upstash came to rate-limit us 1,703 times
+  // between 12-01 and 12-03. A dedupe slot costs one SET NX instead: the first
+  // caller takes the slot, and a later one reads only the alert it points at.
+  const id = `alrt-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`;
+  const redis = getRedis();
+  const slot = `${ALERT_DEDUPE_PREFIX}${type}:${severity}:${metadata?.source ?? ''}`;
+  const tookSlot = await redis.set(slot, id, { nx: true, ex: DEDUPE_WINDOW_SECONDS });
+  if (!tookSlot) {
+    const heldId = (await redis.get(slot)) as string | null;
+    const held = heldId ? await getAlert(heldId) : null;
+    // Still open: that alert already says this, so say nothing. Resolved,
+    // acknowledged or already gone: the condition counts as new again, so take
+    // the slot over and raise a fresh one, as the old scan did.
+    if (held && held.status === 'open') return held;
+    await redis.set(slot, id, { ex: DEDUPE_WINDOW_SECONDS });
+  }
 
   const alert: Alert = {
-    id: `alrt-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+    id,
     createdAt: new Date().toISOString(),
     severity,
     type,

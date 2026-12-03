@@ -18,6 +18,7 @@ import { gunzipSync } from 'node:zlib';
 import { parseFeedPayload } from '../../../lib/odds-feed';
 import { ingestFeed } from '../../../lib/odds-feed-store';
 import { recordSourceSuccess } from '../../../lib/data-source-health';
+import { describeRedisError } from '../../../lib/redis-errors';
 
 export const prerender = false;
 
@@ -80,7 +81,9 @@ export const POST: APIRoute = async ({ request }) => {
     void recordSourceSuccess('odds-feed');
     return json({ ok: true, stored: result.stored, moved: result.moved, rejected: [...dropped, ...result.rejected] });
   } catch (e) {
-    console.error('[odds-ingest] store failed', e);
+    // The note first, then the error itself for its stack: a rate limit used
+    // to arrive here as an unexplained TypeError from node_modules.
+    console.error('[odds-ingest] store failed:', describeRedisError(e), e);
     return json({ error: 'store failed' }, 500);
   }
 };
