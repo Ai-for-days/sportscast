@@ -62,10 +62,9 @@ export interface WeatherNextReadiness {
 export const WEATHERNEXT_CONTRACT_CONFIRMED = false as const;
 
 function readEnv(name: string): boolean {
-  // Vite / Astro env at SSR time.
-  const fromVite = (import.meta as any)?.env?.[name];
-  if (typeof fromVite === 'string' && fromVite.length > 0) return true;
-  // Node runtime env.
+  // process.env only: a dynamic or optional-chained `import.meta.env`
+  // lookup is never substituted, and from Astro 6 these values are
+  // inlined at build time, so that branch could only ever be undefined.
   if (typeof process !== 'undefined' && process.env) {
     const v = process.env[name];
     if (typeof v === 'string' && v.length > 0) return true;

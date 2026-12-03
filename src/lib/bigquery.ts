@@ -3,8 +3,8 @@ let bigqueryClient: any = null;
 export async function getBigQueryClient(): Promise<any> {
   if (bigqueryClient) return bigqueryClient;
 
-  const credentialsBase64 = import.meta.env.GCP_CREDENTIALS_BASE64;
-  const projectId = import.meta.env.GCP_PROJECT_ID;
+  const credentialsBase64 = process.env.GCP_CREDENTIALS_BASE64;
+  const projectId = process.env.GCP_PROJECT_ID;
 
   if (!credentialsBase64 || !projectId) {
     console.warn('BigQuery credentials not configured — using mock data');
@@ -30,7 +30,7 @@ export async function getBigQueryClient(): Promise<any> {
 }
 
 export function getWeatherNextTable(): string {
-  return import.meta.env.BIGQUERY_DATASET || 'bigquery-public-data.weathernext.sample';
+  return process.env.BIGQUERY_DATASET || 'bigquery-public-data.weathernext.sample';
 }
 
 export async function isMockMode(): Promise<boolean> {

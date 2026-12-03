@@ -32,7 +32,7 @@ const API_BASE = 'https://searchconsole.googleapis.com';
 
 /** The property to query. A domain property covers every subdomain. */
 export function gscSiteUrl(): string {
-  return import.meta.env.GSC_SITE_URL || 'sc-domain:wageronweather.com';
+  return process.env.GSC_SITE_URL || 'sc-domain:wageronweather.com';
 }
 
 /**
@@ -45,7 +45,7 @@ export function gscSiteUrl(): string {
  * wanted.
  */
 function serviceAccount(): Record<string, unknown> | null {
-  const b64 = import.meta.env.GSC_CREDENTIALS_BASE64 || import.meta.env.GCP_CREDENTIALS_BASE64;
+  const b64 = process.env.GSC_CREDENTIALS_BASE64 || process.env.GCP_CREDENTIALS_BASE64;
   if (!b64) return null;
   try {
     return JSON.parse(Buffer.from(b64, 'base64').toString('utf-8'));

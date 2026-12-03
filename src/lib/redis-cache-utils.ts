@@ -28,7 +28,7 @@ let redisCacheStats = {
  * Configurable via OPENMETEO_CACHE_TTL env var, defaults to 60 seconds.
  */
 function getCacheTTL(): number {
-  const ttl = import.meta.env.OPENMETEO_CACHE_TTL;
+  const ttl = process.env.OPENMETEO_CACHE_TTL;
   return ttl ? parseInt(ttl, 10) : 60;
 }
 

@@ -20,7 +20,8 @@ if (!session) {
 const ET = 'America/New_York';
 const fmt = (ms: number) => new Date(ms).toLocaleString('en-US', { timeZone: ET, month: 'numeric', day: 'numeric', hour: 'numeric', minute: '2-digit' }) + ' ET';
 const source = oddsSource();
-const tokenSet = !!((import.meta as any).env?.BOVADA_INGEST_TOKEN ?? process.env.BOVADA_INGEST_TOKEN);
+// process.env only; see the note in src/lib/forecast-source.ts readEnv().
+const tokenSet = !!process.env.BOVADA_INGEST_TOKEN;
 const [last, rejections, report] = await Promise.all([getLastIngest(), getRecentRejections(30), buildMatchReport(3)]);
 const ageMin = last ? Math.round((Date.now() - last.at) / 60000) : null;
 const stale = !last || Date.now() - last.at > FEED_STALE_MS;

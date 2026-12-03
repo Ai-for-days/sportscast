@@ -39,7 +39,7 @@ export const GET: APIRoute = async ({ request }) => {
 
   // Exchange code for tokens
   // Read the same way as alert-email.ts, so the handler also runs under the test runner.
-  const env = (name: string) => ((import.meta.env as any)?.[name] ?? process.env[name]) as string | undefined;
+  const env = (name: string) => process.env[name] as string | undefined;
   const clientId = env('GOOGLE_CLIENT_ID') ?? '';
   const clientSecret = env('GOOGLE_CLIENT_SECRET') ?? '';
   const redirectUri = env('GOOGLE_REDIRECT_URI') || 'https://www.wageronweather.com/api/auth/google/callback';

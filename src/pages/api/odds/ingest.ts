@@ -32,7 +32,10 @@ function json(body: unknown, status = 200): Response {
 }
 
 function readEnv(name: string): string | undefined {
-  const v = (import.meta as any).env?.[name] ?? (typeof process !== 'undefined' ? process.env?.[name] : undefined);
+  // process.env only: a dynamic or optional-chained `import.meta.env`
+  // lookup is never substituted, and from Astro 6 these values are
+  // inlined at build time, so that branch could only ever be undefined.
+  const v = typeof process !== 'undefined' ? process.env?.[name] : undefined;
   return typeof v === 'string' && v.trim() ? v.trim() : undefined;
 }
 

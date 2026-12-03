@@ -285,7 +285,7 @@ async function runCheck(
       /* ---- Launch ---- */
       case 'config_presence': {
         const vars = ['KV_REST_API_URL', 'KV_REST_API_TOKEN', 'ADMIN_SECRET'];
-        const present = vars.filter(v => !!import.meta.env[v]);
+        const present = vars.filter(v => !!process.env[v]);
         status = present.length === vars.length ? 'pass' : 'fail';
         summary = `${present.length}/${vars.length} critical env vars configured`;
         break;
@@ -294,11 +294,11 @@ async function runCheck(
         // Step 178 — Kalshi uses RSA-signed API keys; the legacy
         // KALSHI_API_KEY (Bearer) is no longer accepted by Kalshi.
         const vars = ['KALSHI_API_KEY_ID', 'KALSHI_PRIVATE_KEY_BASE64'];
-        const present = vars.filter(v => !!import.meta.env[v]);
+        const present = vars.filter(v => !!process.env[v]);
         // Accept the legacy KALSHI_PRIVATE_KEY raw-PEM env as a fallback
         // for either of the two slots so older deployments still report
         // healthy until they migrate.
-        if (present.length < vars.length && import.meta.env.KALSHI_PRIVATE_KEY) {
+        if (present.length < vars.length && process.env.KALSHI_PRIVATE_KEY) {
           present.push('KALSHI_PRIVATE_KEY');
         }
         status = present.length >= vars.length ? 'pass' : 'warn';

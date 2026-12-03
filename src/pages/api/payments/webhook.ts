@@ -6,7 +6,7 @@ import { creditBalance, getBalance, recordTransaction } from '../../../lib/walle
 export const POST: APIRoute = async ({ request }) => {
   const stripe = getStripe();
   const sig = request.headers.get('stripe-signature');
-  const webhookSecret = import.meta.env.STRIPE_WEBHOOK_SECRET;
+  const webhookSecret = process.env.STRIPE_WEBHOOK_SECRET;
 
   if (!sig || !webhookSecret) {
     return new Response(JSON.stringify({ error: 'Missing signature or secret' }), {

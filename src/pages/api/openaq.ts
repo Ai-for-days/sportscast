@@ -2,7 +2,7 @@ import type { APIRoute } from 'astro';
 
 export const prerender = false;
 
-const OPENAQ_KEY = import.meta.env.OPENAQ_API_KEY || '';
+const OPENAQ_KEY = process.env.OPENAQ_API_KEY || '';
 const STALE_DAYS = 7; // Skip stations with no data in the last 7 days
 
 /**

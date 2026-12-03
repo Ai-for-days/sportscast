@@ -44,7 +44,7 @@ const SITE = 'https://wageronweather.com';
 export const IMMEDIATE_EMAIL_WINDOW_SECONDS = 24 * 3600;
 
 function env(name: string): string {
-  return ((import.meta.env as any)?.[name] ?? process.env[name] ?? '').toString().trim();
+  return (process.env[name] ?? '').toString().trim();
 }
 
 export function alertEmailConfigured(): boolean {

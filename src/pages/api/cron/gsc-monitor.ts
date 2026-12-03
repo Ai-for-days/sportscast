@@ -18,7 +18,7 @@ import { runGscMonitor } from '../../../lib/seo/gsc-monitor';
 export const GET: APIRoute = async ({ request }) => {
   // Same cron-secret check as the other cron routes.
   const authHeader = request.headers.get('authorization');
-  const cronSecret = import.meta.env.CRON_SECRET;
+  const cronSecret = process.env.CRON_SECRET;
   if (cronSecret && authHeader !== `Bearer ${cronSecret}`) {
     return new Response(JSON.stringify({ error: 'Unauthorized' }), {
       status: 401,

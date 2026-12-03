@@ -28,7 +28,10 @@ export const FEED_STALE_MS = 45 * 60_000;
 export const LIVE_STALE_MS = 3 * 60_000;
 
 export function oddsSource(): OddsSource {
-  const v = String((import.meta as any).env?.ODDS_SOURCE ?? (typeof process !== 'undefined' ? process.env?.ODDS_SOURCE : '') ?? '')
+  // process.env only: a dynamic or optional-chained `import.meta.env`
+  // lookup is never substituted, and from Astro 6 these values are
+  // inlined at build time, so that branch could only ever be undefined.
+  const v = String((typeof process !== 'undefined' ? process.env?.ODDS_SOURCE : '') ?? '')
     .trim()
     .toLowerCase();
   return v === 'oddsapi' ? 'oddsapi' : 'bovada';

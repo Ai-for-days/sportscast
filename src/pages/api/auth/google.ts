@@ -13,8 +13,8 @@ function generateState(): string {
 }
 
 export const GET: APIRoute = async ({ request }) => {
-  const clientId = import.meta.env.GOOGLE_CLIENT_ID;
-  const redirectUri = import.meta.env.GOOGLE_REDIRECT_URI || 'https://www.wageronweather.com/api/auth/google/callback';
+  const clientId = process.env.GOOGLE_CLIENT_ID;
+  const redirectUri = process.env.GOOGLE_REDIRECT_URI || 'https://www.wageronweather.com/api/auth/google/callback';
 
   if (!clientId || !redirectUri) {
     return new Response(JSON.stringify({ error: 'Google OAuth not configured' }), {

@@ -29,7 +29,7 @@ export const GET: APIRoute = async ({ request }) => {
   // Same cron-secret check as the other cron routes. Vercel sends it as an
   // Authorization header; when CRON_SECRET is unset (local dev) it is skipped.
   const authHeader = request.headers.get('authorization');
-  const cronSecret = import.meta.env.CRON_SECRET;
+  const cronSecret = process.env.CRON_SECRET;
 
   if (cronSecret && authHeader !== `Bearer ${cronSecret}`) {
     return new Response(JSON.stringify({ error: 'Unauthorized' }), {

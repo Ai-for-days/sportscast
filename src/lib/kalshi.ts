@@ -44,7 +44,10 @@ import { listMarkets as kalshiListMarkets, KALSHI_PUBLIC_BASE, type KalshiMarket
 export type KalshiMode = 'disabled' | 'paper' | 'demo' | 'live';
 
 function readKalshiMode(): KalshiMode {
-  const raw = ((import.meta as any).env?.KALSHI_MODE ?? '').toString().toLowerCase();
+  // process.env only: a dynamic or optional-chained `import.meta.env`
+  // lookup is never substituted, and from Astro 6 these values are
+  // inlined at build time, so that branch could only ever be undefined.
+  const raw = ((typeof process !== 'undefined' ? process.env?.KALSHI_MODE : '') ?? '').toString().toLowerCase();
   if (raw === 'disabled' || raw === 'demo' || raw === 'live' || raw === 'paper') return raw;
   return 'paper';
 }

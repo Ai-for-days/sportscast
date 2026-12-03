@@ -178,7 +178,7 @@ async function runCheck(def: CheckDef): Promise<E2ECheck> {
         depth = 'structural';
       }
     } else if (def.envVar) {
-      const present = !!import.meta.env[def.envVar];
+      const present = !!process.env[def.envVar];
       status = present ? 'pass' : 'fail';
       summary = present ? `${def.envVar} is configured` : `${def.envVar} is missing`;
     } else {

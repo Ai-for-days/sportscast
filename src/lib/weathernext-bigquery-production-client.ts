@@ -31,13 +31,11 @@ if (typeof window !== 'undefined') {
 
 // Step 170 — local env read to avoid a cyclic import with `forecast-provider.ts`.
 function readWeatherNextFeatureFlag(): boolean {
-  const fromVite =
-    typeof import.meta !== 'undefined' &&
-    (import.meta as any).env &&
-    (import.meta as any).env['WEATHER_PROVIDER_WEATHERNEXT_ENABLED'];
+  // process.env only: a dynamic or optional-chained `import.meta.env`
+  // lookup is never substituted, and from Astro 6 these values are
+  // inlined at build time, so that branch could only ever be undefined.
   let raw: string | undefined;
-  if (typeof fromVite === 'string' && fromVite.length > 0) raw = fromVite;
-  else if (typeof process !== 'undefined' && process.env) {
+  if (typeof process !== 'undefined' && process.env) {
     const v = process.env['WEATHER_PROVIDER_WEATHERNEXT_ENABLED'];
     if (typeof v === 'string' && v.length > 0) raw = v;
   }

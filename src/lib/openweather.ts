@@ -22,9 +22,10 @@ import { recordSourceSuccess, recordSourceFailure } from './data-source-health';
 const FORECAST_TTL = 60; // 60 seconds, matching Open-Meteo cache
 
 function apiKey(): string | null {
-  const k =
-    (import.meta as any).env?.OPENWEATHER_API_KEY ??
-    (typeof process !== 'undefined' ? process.env?.OPENWEATHER_API_KEY : undefined);
+  // process.env only: a dynamic or optional-chained `import.meta.env`
+  // lookup is never substituted, and from Astro 6 these values are
+  // inlined at build time, so that branch could only ever be undefined.
+  const k = typeof process !== 'undefined' ? process.env?.OPENWEATHER_API_KEY : undefined;
   const v = k ? String(k).trim() : '';
   return v.length > 0 ? v : null;
 }

@@ -4,7 +4,7 @@ import { runDailyGrading } from '../../../lib/nws-grading';
 export const GET: APIRoute = async ({ request }) => {
   // Verify cron secret (Vercel sends this as Authorization header)
   const authHeader = request.headers.get('authorization');
-  const cronSecret = import.meta.env.CRON_SECRET;
+  const cronSecret = process.env.CRON_SECRET;
 
   if (cronSecret && authHeader !== `Bearer ${cronSecret}`) {
     return new Response(JSON.stringify({ error: 'Unauthorized' }), {

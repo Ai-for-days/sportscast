@@ -33,13 +33,13 @@ function constantTimeCompare(a: string, b: string): boolean {
 }
 
 export function verifyPassphrase(input: string): boolean {
-  const secret = import.meta.env.ADMIN_SECRET;
+  const secret = process.env.ADMIN_SECRET;
   if (!secret) return false;
   return constantTimeCompare(input, secret);
 }
 
 export function verifyViewerPassphrase(input: string): boolean {
-  const secret = import.meta.env.ADMIN_VIEWER_SECRET;
+  const secret = process.env.ADMIN_VIEWER_SECRET;
   if (!secret) return false;
   return constantTimeCompare(input, secret);
 }

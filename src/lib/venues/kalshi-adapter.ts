@@ -201,7 +201,7 @@ export class KalshiAdapter implements VenueAdapter {
       const demoOrders = await listDemoOrders();
       const liveOrders = await listLiveOrders();
 
-      const hasCredentials = !!(import.meta.env.KALSHI_API_KEY_ID && import.meta.env.KALSHI_PRIVATE_KEY);
+      const hasCredentials = !!(process.env.KALSHI_API_KEY_ID && process.env.KALSHI_PRIVATE_KEY);
 
       let status: VenueHealth['status'] = 'healthy';
       let message = `Redis OK (${latencyMs}ms), ${demoOrders.length} demo orders, ${liveOrders.length} live orders`;

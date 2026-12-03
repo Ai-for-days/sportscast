@@ -138,8 +138,8 @@ export async function runReadinessChecks(): Promise<ReadinessResult> {
   });
 
   // --- Credentials ---
-  const keyId = import.meta.env.KALSHI_API_KEY_ID;
-  const privateKey = import.meta.env.KALSHI_PRIVATE_KEY;
+  const keyId = process.env.KALSHI_API_KEY_ID;
+  const privateKey = process.env.KALSHI_PRIVATE_KEY;
   checks.push({
     key: 'creds_present',
     label: 'Kalshi API credentials present',

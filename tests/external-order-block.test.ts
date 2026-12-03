@@ -4,12 +4,12 @@
 // refuse as their first statement, and the Kalshi fetch helpers must refuse
 // any method other than GET and DELETE before reading credentials.
 //
-// How "zero Redis writes" and "no config read" are shown: this test runs under
-// tsx with no Vite env, so any Redis access (getRedis, logAuditEvent,
-// saveLiveOrder, getExecutionConfig) throws "Missing KV_REST_API_URL" or a
-// TypeError on import.meta.env. A submit call that RESOLVES with the refusal
-// therefore touched none of them, whatever the live config would have said.
-// Network is shown directly with a spy on every fetch path.
+// How "zero Redis writes" and "no config read" are shown: this test runs with
+// no env set, so any Redis access (getRedis, logAuditEvent, saveLiveOrder,
+// getExecutionConfig) throws "Missing KV_REST_API_URL". A submit call that
+// RESOLVES with the refusal therefore touched none of them, whatever the live
+// config would have said. Credential reads and network are not left to that
+// throw: both are counted directly by the spy below (credReads, calls).
 //
 // Run with `npm test`. No network.
 

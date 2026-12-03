@@ -82,8 +82,8 @@ function refusedOrder(mode: 'demo' | 'live', candidate: ExecutionCandidate): any
 }
 
 function getCredentials(): { keyId: string; privateKey: string } | null {
-  const keyId = import.meta.env.KALSHI_API_KEY_ID;
-  const privateKey = import.meta.env.KALSHI_PRIVATE_KEY;
+  const keyId = process.env.KALSHI_API_KEY_ID;
+  const privateKey = process.env.KALSHI_PRIVATE_KEY;
   if (!keyId || !privateKey) return null;
   return { keyId, privateKey };
 }

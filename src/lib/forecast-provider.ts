@@ -96,11 +96,9 @@ export type ProviderUnavailableReason =
 // ── Env reader (mirrors forecast-source / weathernext-client) ──────────────
 
 function readEnv(name: string): string | undefined {
-  const fromVite =
-    typeof import.meta !== 'undefined' &&
-    (import.meta as any).env &&
-    (import.meta as any).env[name];
-  if (typeof fromVite === 'string' && fromVite.length > 0) return fromVite;
+  // process.env only: a dynamic or optional-chained `import.meta.env`
+  // lookup is never substituted, and from Astro 6 these values are
+  // inlined at build time, so that branch could only ever be undefined.
   if (typeof process !== 'undefined' && process.env) {
     const v = process.env[name];
     if (typeof v === 'string' && v.length > 0) return v;

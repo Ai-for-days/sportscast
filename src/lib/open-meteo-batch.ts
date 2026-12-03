@@ -21,12 +21,12 @@ import type { ForecastResponse } from './types';
 
 /** Configuration from environment */
 function getBatchWindowMs(): number {
-  const ms = process.env.OPENMETEO_BATCH_WINDOW_MS || (import.meta.env?.OPENMETEO_BATCH_WINDOW_MS);
+  const ms = process.env.OPENMETEO_BATCH_WINDOW_MS;
   return ms ? parseInt(ms, 10) : 30;
 }
 
 function getMaxBatchSize(): number {
-  const size = process.env.OPENMETEO_MAX_BATCH_SIZE || (import.meta.env?.OPENMETEO_MAX_BATCH_SIZE);
+  const size = process.env.OPENMETEO_MAX_BATCH_SIZE;
   return size ? parseInt(size, 10) : 5;
 }
 

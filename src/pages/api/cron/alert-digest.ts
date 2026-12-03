@@ -17,7 +17,7 @@ function json(body: unknown, status = 200): Response {
 
 export const GET: APIRoute = async ({ request }) => {
   // Same cron-secret check as the other cron routes.
-  const cronSecret = import.meta.env.CRON_SECRET;
+  const cronSecret = process.env.CRON_SECRET;
   if (cronSecret && request.headers.get('authorization') !== `Bearer ${cronSecret}`) {
     return json({ error: 'Unauthorized' }, 401);
   }

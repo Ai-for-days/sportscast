@@ -102,14 +102,13 @@ const WEATHERNEXT_BIGQUERY_PRODUCTION_SOURCE: ForecastSource = {
 };
 
 function readEnv(name: string): string | undefined {
-  // Astro / Vite expose env via import.meta.env at build/SSR time, and Node
-  // exposes the same names via process.env at runtime. Read both to keep
-  // the resolver portable across server entry points.
-  const fromVite =
-    typeof import.meta !== 'undefined' &&
-    (import.meta as any).env &&
-    (import.meta as any).env[name];
-  if (typeof fromVite === 'string' && fromVite.length > 0) return fromVite;
+  // process.env only. This used to try `import.meta.env[name]` first, but a
+  // DYNAMIC lookup like that is not something Vite can replace: from Astro 6
+  // on, import.meta.env values are inlined at build time (the stabilized
+  // staticImportMetaEnv), and only a static `import.meta.env.NAME` is ever
+  // substituted. The branch could therefore never return a value and was
+  // dropped rather than left to look like a working fallback. Non-public
+  // names reach the server through process.env on every entry point we use.
   if (typeof process !== 'undefined' && process.env) {
     const v = process.env[name];
     if (typeof v === 'string' && v.length > 0) return v;

@@ -27,9 +27,10 @@ const SOURCE_TIMEOUT_MS = 4000;
 
 /** Kill switch: consensus is ON unless CONSENSUS_FORECAST_ENABLED === 'false'. */
 export function consensusEnabled(): boolean {
-  const v =
-    (import.meta as any).env?.CONSENSUS_FORECAST_ENABLED ??
-    (typeof process !== 'undefined' ? process.env?.CONSENSUS_FORECAST_ENABLED : undefined);
+  // process.env only: a dynamic or optional-chained `import.meta.env`
+  // lookup is never substituted, and from Astro 6 these values are
+  // inlined at build time, so that branch could only ever be undefined.
+  const v = typeof process !== 'undefined' ? process.env?.CONSENSUS_FORECAST_ENABLED : undefined;
   return String(v ?? 'true').toLowerCase() !== 'false';
 }
 

@@ -29,7 +29,7 @@ const ENGINES: Record<string, () => Promise<any>> = {
 
 export const GET: APIRoute = async ({ request, url }) => {
   const authHeader = request.headers.get('authorization');
-  const cronSecret = import.meta.env.CRON_SECRET;
+  const cronSecret = process.env.CRON_SECRET;
 
   if (cronSecret && authHeader !== `Bearer ${cronSecret}`) {
     return new Response(JSON.stringify({ error: 'Unauthorized' }), {
