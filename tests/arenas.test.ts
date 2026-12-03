@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
 import { CountingRedis, strict } from './helpers/counting-redis';
 import { NOW, forecastAt, forecastKey } from './helpers/usage-fixtures';
 import { bootAstro, type AstroHarness } from './helpers/astro-render';
-import { ARENAS, arenasByLeague, arenaAddressLine, arenaZipUrl, feedTeamMatches, getArenaById, normalizeSchool, arenaForFeedHome } from '../src/lib/arena-data';
+import { ARENAS, arenasByLeague, arenaAddressLine, arenaZipUrl, feedTeamMatches, getArenaById, normalizeSchool, arenaForFeedHome, indoorTeamName } from '../src/lib/arena-data';
 import { venues } from '../src/lib/venue-data';
 import { buildPagesShard } from '../src/lib/seo/sitemap-shards';
 
@@ -118,6 +118,20 @@ describe('arena data', () => {
       assert.equal(arenaForFeedHome('nba', ''), undefined);
       // The outdoor leagues go through the schedule, never this.
       assert.equal(arenaForFeedHome('nfl', 'Chicago Bears'), undefined);
+    });
+    it('indoorTeamName bridges a board name to the schedule name', () => {
+      // The cases that went unmatched against ESPN on 2026-12-03, where the
+      // board's name is not simply ESPN's name shortened.
+      assert.equal(indoorTeamName('ncaa-basketball', 'Virginia Commonwealth'), 'VCU Rams');
+      assert.equal(indoorTeamName('ncaa-basketball', 'CS Northridge'), 'Cal State Northridge Matadors');
+      assert.equal(indoorTeamName('ncaa-basketball', 'Wisconsin Green Bay'), 'Green Bay Phoenix');
+      assert.equal(indoorTeamName('ncaa-basketball', 'CS Bakersfield'), 'Cal State Bakersfield Roadrunners');
+      assert.equal(indoorTeamName('ncaa-basketball', 'Indiana (#19)'), 'Indiana Hoosiers');
+      // Both spellings reach the one name ESPN also uses ("LA Clippers").
+      assert.equal(indoorTeamName('nba', 'Los Angeles Clippers'), 'LA Clippers');
+      assert.equal(indoorTeamName('nba', 'LA Clippers'), 'LA Clippers');
+      assert.equal(indoorTeamName('ncaa-basketball', 'Nowhere Unknowns'), null);
+      assert.equal(indoorTeamName('nfl', 'Chicago Bears'), null);
     });
     it('every arena resolves from its own team names and aliases', () => {
       for (const a of ARENAS) {

@@ -1180,6 +1180,30 @@ export function gameStartNoun(g: Pick<EnrichedScheduleGame, 'venue'>): 'first pi
   return g.venue.sport === 'baseball' ? 'first pitch' : 'kickoff';
 }
 
+/**
+ * Where a game is being PLAYED, for the boards' location line (DBD 2026-12-03:
+ * "we need to have all of the locations for the outdoor games in the sportsbook
+ * and on /weatherboard"). One rule, shared by the plain and extended boards, so
+ * the two can never disagree.
+ *
+ * `venue` is the ground being played on whenever we track it, including a
+ * neutral site that matched one of our venues. When a neutral-site game is on a
+ * ground we do NOT track, only the feed's name for it is known: the name is
+ * given with NO city, rather than borrowing the home park's city, which would
+ * be a plain untruth about where the game is. The sportsbook sidebar follows
+ * the same rule (venuesByFeedId in sidebar-games.ts).
+ *
+ * An empty name means say nothing at all. Pure.
+ */
+export function gameSite(
+  g: Pick<EnrichedScheduleGame, 'venue' | 'venueIsGameSite' | 'gameSiteName'>,
+): { name: string; city: string } {
+  const name = (g.venueIsGameSite ? g.venue.name : g.gameSiteName || '').trim();
+  if (!name) return { name: '', city: '' };
+  const city = g.venueIsGameSite ? [g.venue.city, g.venue.state].filter(Boolean).join(', ') : '';
+  return { name, city };
+}
+
 /** The single source of truth for "what does the Weather column say" — used
  * by both the Weatherboard and any other page (e.g. a venue page's next-game
  * card) that shows one of these games, so they never disagree. */

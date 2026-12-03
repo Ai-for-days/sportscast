@@ -3,7 +3,7 @@
 // on top, home on bottom), grouped under a date/league header bar.
 import { formatAmericanOdds } from '../../lib/odds';
 import { ordinal, inningStateLabel } from '../../lib/weather-utils';
-import { describeGameWeather, gameStartNoun, type EnrichedScheduleGame } from '../../lib/league-schedule';
+import { describeGameWeather, gameSite, gameStartNoun, type EnrichedScheduleGame } from '../../lib/league-schedule';
 import { getVenueZipUrl } from '../../lib/venue-zip';
 import { getWesBand, wesChipVars } from '../../lib/wes-scale';
 import { getVenueHref } from '../../lib/venue-slug';
@@ -164,6 +164,7 @@ for (const g of games) {
           const awayHvL = hvlEntriesForVenue(gamePointspreads, g.awayVenue);
           const homeHvL = hvlEntriesForVenue(gamePointspreads, g.venue);
           const href = extendedHref(g);
+          const { name: siteName, city: siteCity } = gameSite(g);
           return (
             <Fragment>
               <tr id={`game-${g.id}`} class="scroll-mt-24 border-b border-black bg-surface dark:bg-surface-dark-alt">
@@ -259,12 +260,25 @@ for (const g of games) {
                 <td class="px-2 py-1.5 text-text-muted dark:text-text-dark-muted">{dk?.homeRotation ?? '—'}</td>
                 <td class="px-3 py-1.5 text-text dark:text-text-dark">
                   <a href={getVenueHref(g.venue)} target="_blank" rel="noopener" class="hover:underline">{g.homeTeam}</a>
-                  {/* A neutral-site game is not at either team's park. Say so, and
-                      say it plainly when the weather on this row is the home
-                      park's stand-in rather than the ground being played on. */}
-                  {g.neutralSite && g.gameSiteName && (
+                  {/* Where the game is actually played, named for EVERY game
+                      (DBD 2026-12-03: "we need to have all of the locations for
+                      the outdoor games in the sportsbook and on /weatherboard").
+                      Only neutral sites said this before, so an ordinary game
+                      named no ground at all -- the home team's link was the only
+                      hint, and a reader scanning the board could not see where
+                      the game was being played.
+
+                      A neutral-site game is not at either team's park, so it
+                      keeps saying so. When that ground is one we do not track,
+                      its city is left out rather than borrowed from the home
+                      park (the same rule as the sportsbook sidebar's
+                      venuesByFeedId), and the row still says which park's
+                      weather is standing in. */}
+                  {siteName && (
                     <div class="text-[11px] font-normal text-text-muted dark:text-text-dark-muted">
-                      Neutral site: {g.gameSiteName}
+                      {g.neutralSite && <span>Neutral site: </span>}
+                      {siteName}
+                      {siteCity && <span> &middot; {siteCity}</span>}
                       {!g.venueIsGameSite && <span> &middot; weather shown is {g.venue.name}</span>}
                     </div>
                   )}

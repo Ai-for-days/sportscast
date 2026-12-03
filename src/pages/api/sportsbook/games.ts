@@ -7,7 +7,8 @@ import { getPublicRotationPairs } from '../../../lib/public-rotations';
 import { SPORTSBOOK_GAMES_CACHE_CONTROL } from '../../../lib/cache-headers';
 import { keepOnSidebar, sidebarLines, scoresByFeedId, venuesByFeedId, type SidebarScore, type SidebarVenue } from '../../../lib/sidebar-games';
 import { getScheduleGames, type SiteLeague } from '../../../lib/league-schedule';
-import { arenaForFeedHome } from '../../../lib/arena-data';
+import { arenaForFeedHome, indoorTeamName } from '../../../lib/arena-data';
+import { getIndoorSchedule } from '../../../lib/arena-schedule';
 
 interface Market {
   id: string;
@@ -94,13 +95,39 @@ export const GET: APIRoute = async ({ url }) => {
     let venues = new Map<string, SidebarVenue>();
     const linesOnly = (LINES_ONLY_LEAGUES as readonly string[]).includes(league);
     if (linesOnly) {
-      // The indoor leagues have no ESPN schedule match (odds-feed.ts), so
-      // their location comes from the arena list the arena pages already use,
-      // matched on the feed's own home-team name. No Redis, no network.
-      // DBD 2026-12-03: "where ALL games in ALL sports is being played".
+      // Indoor leagues use two sources. The arena list (arena-data.ts) is the
+      // hand-checked one: its names match the arena pages and it carries the
+      // street address, but it only knows each team's OWN arena. ESPN's
+      // scoreboard is then consulted for the one thing it cannot know --
+      // whether the game is at a NEUTRAL site instead (DBD 2026-12-03: "yes
+      // add schedule matching for basketball and hockey"). Before this, an
+      // early-season college tournament on neutral ground was shown at the
+      // nominal home team's arena, in the wrong city.
+      let espn = new Map<string, SidebarVenue>();
+      if (summaries.length > 0) {
+        const lastStart = Math.max(...summaries.map((s) => s.startTime));
+        // The matcher accepts a feed name only when it is a PREFIX of the
+        // schedule's name, so "Virginia Commonwealth" never reaches ESPN's
+        // "VCU Rams": 7 of the 24 college games on 2026-12-03 went unmatched.
+        // The arena list's curated aliases already place every board name, so
+        // its full name rides along as the extra form nameScore accepts.
+        const cands = summaries.map((s) => ({
+          ...s,
+          homeShort: indoorTeamName(league, s.home) ?? s.homeShort ?? null,
+          awayShort: indoorTeamName(league, s.away) ?? s.awayShort ?? null,
+        }));
+        try {
+          const sched = await getIndoorSchedule(league, Math.ceil((lastStart - now) / 86_400_000) + 1);
+          if (sched) espn = venuesByFeedId(league, sched, cands);
+        } catch { /* fall back to the arena list alone */ }
+      }
       for (const s of summaries) {
-        const a = arenaForFeedHome(league, s.home);
-        if (a) venues.set(s.id, { name: a.name, city: a.city, state: a.state, neutralSite: false });
+        const site = espn.get(s.id);
+        const arena = arenaForFeedHome(league, s.home);
+        // A neutral site is the whole reason ESPN is consulted, so it wins.
+        if (site?.neutralSite) venues.set(s.id, site);
+        else if (arena) venues.set(s.id, { name: arena.name, city: arena.city, state: arena.state, neutralSite: false });
+        else if (site) venues.set(s.id, site);
       }
     } else if (summaries.length > 0) {
       // One schedule read serves both. Its window has to reach the LAST game

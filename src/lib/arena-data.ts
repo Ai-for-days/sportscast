@@ -156,12 +156,33 @@ const FEED_TO_ARENA_LEAGUE: Record<string, ArenaLeague> = {
  * through the schedule, which carries the real game site. Pure.
  */
 export function arenaForFeedHome(feedLeague: string, feedHomeName: string): Arena | undefined {
+  return findFeedTeam(feedLeague, feedHomeName)?.arena;
+}
+
+function findFeedTeam(feedLeague: string, feedName: string): { arena: Arena; team: ArenaTeam } | undefined {
   const league = FEED_TO_ARENA_LEAGUE[feedLeague];
-  if (!league || !feedHomeName) return undefined;
-  for (const a of ARENAS) {
-    for (const t of a.teams) {
-      if (t.league === league && feedTeamMatches(feedHomeName, t)) return a;
+  if (!league || !feedName) return undefined;
+  for (const arena of ARENAS) {
+    for (const team of arena.teams) {
+      if (team.league === league && feedTeamMatches(feedName, team)) return { arena, team };
     }
   }
   return undefined;
+}
+
+/**
+ * This list's full name for a team the sportsbook calls something shorter --
+ * "Virginia Commonwealth" -> "VCU Rams", "CS Northridge" -> "Cal State
+ * Northridge Matadors". Null when the team is not on the list.
+ *
+ * Used to match indoor games against ESPN's schedule. The generic matcher
+ * (odds-feed-match.ts) only accepts a feed name that is a PREFIX of ours, so
+ * on its own it missed 7 of the 24 college games on 2026-12-03, all of them
+ * cases where the board's name is not ESPN's name shortened. These aliases
+ * are hand-curated and already place every board name on an arena, so handing
+ * the canonical name to the matcher as an extra form closes that gap without
+ * loosening the matching rules for anyone else.
+ */
+export function indoorTeamName(feedLeague: string, feedName: string): string | null {
+  return findFeedTeam(feedLeague, feedName)?.team.name ?? null;
 }
