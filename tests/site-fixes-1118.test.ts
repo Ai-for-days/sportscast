@@ -59,6 +59,22 @@ describe('sidebar markets read as real bets (DBD 2026-11-18)', () => {
   it('groups in a fixed order with props split out', () => {
     assert.deepEqual(groups.map((g) => g.name), ['Main Lines', 'Alternate Lines', 'Team Totals', 'Player Props', 'Game Props']);
   });
+  // 2026-12-03: "vs" lists the HOME team first (Bovada writes soccer that
+  // way), so sharing one regex with "@" reversed every soccer game on the card
+  // and in the bet slip. Verified against the ESPN schedule for all four MLS
+  // games that day; all 67 games in the other six leagues used "@".
+  it('"vs" puts the home team first, "@" and "at" the away team', () => {
+    assert.deepEqual(splitTeams('Charlotte FC vs FC Cincinnati'), { home: 'Charlotte FC', away: 'FC Cincinnati' });
+    assert.deepEqual(splitTeams('FC Dallas vs St. Louis City SC'), { home: 'FC Dallas', away: 'St. Louis City SC' });
+    assert.deepEqual(splitTeams('Iowa State @ Central Florida'), { away: 'Iowa State', home: 'Central Florida' });
+    assert.deepEqual(splitTeams('Iowa State at Central Florida'), { away: 'Iowa State', home: 'Central Florida' });
+    assert.equal(splitTeams('no separator here'), null);
+  });
+  it('a soccer bet slip names the side whose price it is', () => {
+    const d = 'Charlotte FC vs FC Cincinnati';
+    assert.equal(legLabel({ gameDescription: d, oddsType: 'moneyline', side: 'home' }), 'Charlotte FC moneyline');
+    assert.equal(legLabel({ gameDescription: d, oddsType: 'moneyline', side: 'away' }), 'FC Cincinnati moneyline');
+  });
   it('bet slip names the team, not AWAY/HOME', () => {
     const d = 'Iowa State @ Central Florida';
     assert.deepEqual(splitTeams(d), { away: 'Iowa State', home: 'Central Florida' });

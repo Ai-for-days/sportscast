@@ -58,10 +58,10 @@
     ]
    ]
   ],
-  "street": "",
+  "street": "1800 Wahnish Way",
   "city": "Tallahassee",
   "state": "FL",
-  "zip": "",
+  "zip": "32310",
   "country": "US",
   "lat": 30.4381,
   "lon": -84.2809
@@ -212,10 +212,10 @@
     ]
    ]
   ],
-  "street": "",
+  "street": "351 University Boulevard",
   "city": "Cedar City",
   "state": "UT",
-  "zip": "",
+  "zip": "84720",
   "country": "US",
   "lat": 37.6774,
   "lon": -113.0618
@@ -256,7 +256,7 @@
     ]
    ]
   ],
-  "street": "",
+  "street": "1000 East University Avenue",
   "city": "Laramie",
   "state": "WY",
   "zip": "82071",
@@ -278,7 +278,7 @@
     ]
    ]
   ],
-  "street": "",
+  "street": "1009 Union Street",
   "city": "Valparaiso",
   "state": "IN",
   "zip": "46383",
@@ -300,7 +300,7 @@
     ]
    ]
   ],
-  "street": "",
+  "street": "645 University Boulevard",
   "city": "Harrisonburg",
   "state": "VA",
   "zip": "22807",
@@ -346,7 +346,7 @@
     ]
    ]
   ],
-  "street": "",
+  "street": "4319 Northeast Drive",
   "city": "Monroe",
   "state": "LA",
   "zip": "",
@@ -368,10 +368,10 @@
     ]
    ]
   ],
-  "street": "",
+  "street": "270 Alles Drive",
   "city": "Greeley",
   "state": "CO",
-  "zip": "",
+  "zip": "80639",
   "country": "US",
   "lat": 40.4233,
   "lon": -104.7091
@@ -502,7 +502,7 @@
     ]
    ]
   ],
-  "street": "",
+  "street": "4400 Massachusetts Ave.",
   "city": "Washington",
   "state": "DC",
   "zip": "20016",
@@ -569,7 +569,7 @@
     ]
    ]
   ],
-  "street": "",
+  "street": "631 South College Avenue",
   "city": "Newark",
   "state": "DE",
   "zip": "19716",
@@ -592,7 +592,7 @@
     ]
    ]
   ],
-  "street": "",
+  "street": "1000 Spring Garden Street",
   "city": "Greensboro",
   "state": "NC",
   "zip": "",
@@ -614,10 +614,10 @@
     ]
    ]
   ],
-  "street": "",
+  "street": "1000 River Road",
   "city": "Hackensack",
   "state": "NJ",
-  "zip": "",
+  "zip": "07601",
   "country": "US",
   "lat": 40.8871,
   "lon": -74.0411
@@ -680,7 +680,7 @@
     ]
    ]
   ],
-  "street": "",
+  "street": "534 Birch Road",
   "city": "East Lansing",
   "state": "MI",
   "zip": "48825",
@@ -726,7 +726,7 @@
     ]
    ]
   ],
-  "street": "",
+  "street": "1400 Washington Avenue",
   "city": "Albany",
   "state": "NY",
   "zip": "12203",
@@ -794,10 +794,10 @@
     ]
    ]
   ],
-  "street": "",
+  "street": "9200 University Boulevard",
   "city": "Charleston",
   "state": "SC",
-  "zip": "",
+  "zip": "29406",
   "country": "US",
   "lat": 32.7884,
   "lon": -79.9399
@@ -839,7 +839,7 @@
     ]
    ]
   ],
-  "street": "",
+  "street": "700 East St.",
   "city": "St. George",
   "state": "UT",
   "zip": "84771",
@@ -907,7 +907,7 @@
     ]
    ]
   ],
-  "street": "",
+  "street": "444 Cajundome Boulevard",
   "city": "Lafayette",
   "state": "LA",
   "zip": "70598",
@@ -1063,7 +1063,7 @@
     ]
    ]
   ],
-  "street": "",
+  "street": "201 SW Jefferson Ave",
   "city": "Peoria",
   "state": "IL",
   "zip": "61634",
@@ -1108,7 +1108,7 @@
     ]
    ]
   ],
-  "street": "",
+  "street": "285 Babcock Street",
   "city": "Boston",
   "state": "MA",
   "zip": "",
@@ -1396,10 +1396,10 @@
     ]
    ]
   ],
-  "street": "",
+  "street": "600 Thayer Road",
   "city": "West Point",
   "state": "NY",
-  "zip": "",
+  "zip": "10996",
   "country": "US",
   "lat": 41.3913,
   "lon": -73.9659
@@ -1440,7 +1440,7 @@
     ]
    ]
   ],
-  "street": "",
+  "street": "2168 Field House Drive",
   "city": "Colorado Springs",
   "state": "CO",
   "zip": "",
@@ -1551,7 +1551,7 @@
     ]
    ]
   ],
-  "street": "",
+  "street": "4320 Hampton Boulevard",
   "city": "Hampton",
   "state": "VA",
   "zip": "23669",
@@ -1683,10 +1683,10 @@
     ]
    ]
   ],
-  "street": "",
+  "street": "2002 Belmont Boulevard",
   "city": "Nashville",
   "state": "TN",
-  "zip": "",
+  "zip": "37212",
   "country": "US",
   "lat": 36.1623,
   "lon": -86.7743
@@ -1707,7 +1707,7 @@
     ]
    ]
   ],
-  "street": "",
+  "street": "2201 Wellesley Ave",
   "city": "Charlotte",
   "state": "NC",
   "zip": "",
@@ -1752,7 +1752,7 @@
     ]
    ]
   ],
-  "street": "",
+  "street": "8431 Diana Ave.",
   "city": "Riverside",
   "state": "CA",
   "zip": "",
@@ -1796,10 +1796,10 @@
     ]
    ]
   ],
-  "street": "",
+  "street": "1000 Asu Drive",
   "city": "Lorman",
   "state": "MS",
-  "zip": "",
+  "zip": "39096",
   "country": "US",
   "lat": 31.8732,
   "lon": -91.1332
@@ -1841,10 +1841,10 @@
     ]
    ]
   ],
-  "street": "",
+  "street": "245 North Hofstra Avenue",
   "city": "Hempstead",
   "state": "NY",
-  "zip": "",
+  "zip": "11549",
   "country": "US",
   "lat": 40.6737,
   "lon": -73.6191
@@ -1863,7 +1863,7 @@
     ]
    ]
   ],
-  "street": "",
+  "street": "300 Skipper Bowles Drive",
   "city": "Chapel Hill",
   "state": "NC",
   "zip": "27599",
@@ -1952,10 +1952,10 @@
     ]
    ]
   ],
-  "street": "",
+  "street": "1615 Stanley Street",
   "city": "New Britain",
   "state": "CT",
-  "zip": "",
+  "zip": "06053",
   "country": "US",
   "lat": 41.6612,
   "lon": -72.7796
@@ -2084,7 +2084,7 @@
     ]
    ]
   ],
-  "street": "",
+  "street": "4500 Patriot Circle",
   "city": "Fairfax",
   "state": "VA",
   "zip": "",
@@ -2130,10 +2130,10 @@
     ]
    ]
   ],
-  "street": "",
+  "street": "1601 East Market Street",
   "city": "Greensboro",
   "state": "NC",
-  "zip": "",
+  "zip": "27411",
   "country": "US",
   "lat": 36.0726,
   "lon": -79.792
@@ -2152,10 +2152,10 @@
     ]
    ]
   ],
-  "street": "",
+  "street": "111 Playforth Pl",
   "city": "Morehead",
   "state": "KY",
-  "zip": "",
+  "zip": "40351",
   "country": "US",
   "lat": 38.184,
   "lon": -83.4327
@@ -2265,7 +2265,7 @@
     ]
    ]
   ],
-  "street": "",
+  "street": "101 Main Street",
   "city": "Clarksville",
   "state": "TN",
   "zip": "37044",
@@ -2397,7 +2397,7 @@
     ]
    ]
   ],
-  "street": "",
+  "street": "1165 Jackrabbit Ave",
   "city": "Brookings",
   "state": "SD",
   "zip": "57007",
@@ -2464,7 +2464,7 @@
     ]
    ]
   ],
-  "street": "",
+  "street": "1600 Phillip Fulmer Way",
   "city": "Knoxville",
   "state": "TN",
   "zip": "37912",
@@ -2531,7 +2531,7 @@
     ]
    ]
   ],
-  "street": "",
+  "street": "1234 Grambling Road",
   "city": "Grambling",
   "state": "LA",
   "zip": "",
@@ -2599,7 +2599,7 @@
     ]
    ]
   ],
-  "street": "",
+  "street": "3400 S. Figueroa Street",
   "city": "Los Angeles",
   "state": "CA",
   "zip": "90089",
@@ -2689,10 +2689,10 @@
     ]
    ]
   ],
-  "street": "",
+  "street": "3400 John A Merritt Blvd",
   "city": "Nashville",
   "state": "TN",
-  "zip": "",
+  "zip": "37209",
   "country": "US",
   "lat": 36.1623,
   "lon": -86.7743
@@ -2777,10 +2777,10 @@
     ]
    ]
   ],
-  "street": "",
+  "street": "3300 West Camelback Road",
   "city": "Phoenix",
   "state": "AZ",
-  "zip": "",
+  "zip": "85017",
   "country": "US",
   "lat": 33.4484,
   "lon": -112.0741
@@ -2821,10 +2821,10 @@
     ]
    ]
   ],
-  "street": "",
+  "street": "250 Grant Ave",
   "city": "Charleston",
   "state": "IL",
-  "zip": "",
+  "zip": "61920",
   "country": "US",
   "lat": 39.4961,
   "lon": -88.1762
@@ -2843,10 +2843,10 @@
     ]
    ]
   ],
-  "street": "",
+  "street": "455 Capitol Ave",
   "city": "Atlanta",
   "state": "GA",
-  "zip": "",
+  "zip": "30312",
   "country": "US",
   "lat": 33.7545,
   "lon": -84.3898
@@ -2867,10 +2867,10 @@
     ]
    ]
   ],
-  "street": "",
+  "street": "1401 University Dr",
   "city": "Pine Bluff",
   "state": "AR",
-  "zip": "",
+  "zip": "71601",
   "country": "US",
   "lat": 34.2229,
   "lon": -92.0043
@@ -2911,7 +2911,7 @@
     ]
    ]
   ],
-  "street": "",
+  "street": "14 Frank Schlessinger Way",
   "city": "Berkeley",
   "state": "CA",
   "zip": "94704",
@@ -2933,10 +2933,10 @@
     ]
    ]
   ],
-  "street": "",
+  "street": "400 Cedar Avenue",
   "city": "West Long Branch",
   "state": "NJ",
-  "zip": "",
+  "zip": "07764",
   "country": "US",
   "lat": 40.2904,
   "lon": -74.0173
@@ -2999,7 +2999,7 @@
     ]
    ]
   ],
-  "street": "",
+  "street": "1 College Street",
   "city": "Worcester",
   "state": "MA",
   "zip": "01607",
@@ -3043,7 +3043,7 @@
     ]
    ]
   ],
-  "street": "",
+  "street": "1700 East Cold Spring Lane",
   "city": "Baltimore",
   "state": "MD",
   "zip": "21251",
@@ -3156,7 +3156,7 @@
     ]
    ]
   ],
-  "street": "",
+  "street": "1100 McGee Boulevard",
   "city": "Cookeville",
   "state": "TN",
   "zip": "38501",
@@ -3200,7 +3200,7 @@
     ]
    ]
   ],
-  "street": "",
+  "street": "6000 J Street",
   "city": "Sacramento",
   "state": "CA",
   "zip": "",
@@ -3356,7 +3356,7 @@
     ]
    ]
   ],
-  "street": "",
+  "street": "900 Stadium Drive",
   "city": "Moscow",
   "state": "ID",
   "zip": "",
@@ -3468,7 +3468,7 @@
     ]
    ]
   ],
-  "street": "",
+  "street": "373 Carroll Street",
   "city": "Akron",
   "state": "OH",
   "zip": "44304",
@@ -3536,7 +3536,7 @@
     ]
    ]
   ],
-  "street": "",
+  "street": "5998 Alcala Park Way",
   "city": "San Diego",
   "state": "CA",
   "zip": "92110",
@@ -3558,7 +3558,7 @@
     ]
    ]
   ],
-  "street": "",
+  "street": "601 Cummings Street",
   "city": "Spartanburg",
   "state": "SC",
   "zip": "29304",
@@ -3624,7 +3624,7 @@
     ]
    ]
   ],
-  "street": "",
+  "street": "405 Spruce Street",
   "city": "Farmville",
   "state": "VA",
   "zip": "",
@@ -3668,10 +3668,10 @@
     ]
    ]
   ],
-  "street": "",
+  "street": "15 Tom Gola Way",
   "city": "Philadelphia",
   "state": "PA",
-  "zip": "",
+  "zip": "19141",
   "country": "US",
   "lat": 39.9527,
   "lon": -75.1635
@@ -3734,7 +3734,7 @@
     ]
    ]
   ],
-  "street": "",
+  "street": "295 Massie Road",
   "city": "Charlottesville",
   "state": "VA",
   "zip": "22905",
@@ -3868,10 +3868,10 @@
     ]
    ]
   ],
-  "street": "",
+  "street": "95 Mt Pelia Rd",
   "city": "Martin",
   "state": "TN",
-  "zip": "",
+  "zip": "38237",
   "country": "US",
   "lat": 36.3433,
   "lon": -88.8504
@@ -3958,7 +3958,7 @@
     ]
    ]
   ],
-  "street": "",
+  "street": "700 Pierce Street",
   "city": "Easton",
   "state": "PA",
   "zip": "18042",
@@ -4026,10 +4026,10 @@
     ]
    ]
   ],
-  "street": "",
+  "street": "16300 Old Emmitsburg Road",
   "city": "Emmitsburg",
   "state": "MD",
-  "zip": "",
+  "zip": "16300",
   "country": "US",
   "lat": 39.7045,
   "lon": -77.3269
@@ -4048,7 +4048,7 @@
     ]
    ]
   ],
-  "street": "",
+  "street": "1829 Main Street",
   "city": "Buffalo",
   "state": "NY",
   "zip": "14208",
@@ -4160,7 +4160,7 @@
     ]
    ]
   ],
-  "street": "",
+  "street": "1500 North Virginia Street",
   "city": "Reno",
   "state": "NV",
   "zip": "89557",
@@ -4404,7 +4404,7 @@
     ]
    ]
   ],
-  "street": "",
+  "street": "9860 Hopkins Drive",
   "city": "San Diego",
   "state": "CA",
   "zip": "",
@@ -4448,10 +4448,10 @@
     ]
    ]
   ],
-  "street": "",
+  "street": "2825 University Parkway",
   "city": "Winston-Salem",
   "state": "NC",
-  "zip": "",
+  "zip": "27105",
   "country": "US",
   "lat": 36.0998,
   "lon": -80.2441
@@ -4492,10 +4492,10 @@
     ]
    ]
   ],
-  "street": "",
+  "street": "145 Main St",
   "city": "Durham",
   "state": "NH",
-  "zip": "",
+  "zip": "03824",
   "country": "US",
   "lat": 43.1214,
   "lon": -70.9177
@@ -4536,7 +4536,7 @@
     ]
    ]
   ],
-  "street": "",
+  "street": "305 Sherman Avenue",
   "city": "Hamden",
   "state": "CT",
   "zip": "06514",
@@ -4669,7 +4669,7 @@
     ]
    ]
   ],
-  "street": "",
+  "street": "1390 Villard St.",
   "city": "Eugene",
   "state": "OR",
   "zip": "97403",
@@ -4692,7 +4692,7 @@
     ]
    ]
   ],
-  "street": "",
+  "street": "171 Moultrie Street",
   "city": "Charleston",
   "state": "SC",
   "zip": "29409",
@@ -4803,10 +4803,10 @@
     ]
    ]
   ],
-  "street": "",
+  "street": "1801 Fayetteville Street",
   "city": "Durham",
   "state": "NC",
-  "zip": "",
+  "zip": "27707",
   "country": "US",
   "lat": 35.9967,
   "lon": -78.9018
@@ -4847,7 +4847,7 @@
     ]
    ]
   ],
-  "street": "",
+  "street": "1 National Championship Dr.",
   "city": "Tucson",
   "state": "AZ",
   "zip": "",
@@ -5050,7 +5050,7 @@
     ]
    ]
   ],
-  "street": "",
+  "street": "500 East Sycamore Street",
   "city": "Oxford",
   "state": "OH",
   "zip": "45056",
@@ -5072,7 +5072,7 @@
     ]
    ]
   ],
-  "street": "",
+  "street": "2195 Mitchell Center Drive",
   "city": "Mobile",
   "state": "AL",
   "zip": "36688",
@@ -5227,10 +5227,10 @@
     ]
    ]
   ],
-  "street": "",
+  "street": "623 Dr Mary McLeod Bethune Blvd",
   "city": "Daytona Beach",
   "state": "FL",
-  "zip": "",
+  "zip": "32114",
   "country": "US",
   "lat": 29.2108,
   "lon": -81.0228
@@ -5294,7 +5294,7 @@
     ]
    ]
   ],
-  "street": "",
+  "street": "2650 Middle Tennessee Blvd",
   "city": "Murfreesboro",
   "state": "TN",
   "zip": "37130",
@@ -5382,10 +5382,10 @@
     ]
    ]
   ],
-  "street": "",
+  "street": "1525 West Lincoln Highway",
   "city": "Dekalb",
   "state": "IL",
-  "zip": "",
+  "zip": "60115",
   "country": "US",
   "lat": 41.8903,
   "lon": -88.7714
@@ -5404,7 +5404,7 @@
     ]
    ]
   ],
-  "street": "",
+  "street": "3640 Colonel Glenn Hwy",
   "city": "Dayton",
   "state": "OH",
   "zip": "45435",
@@ -5536,7 +5536,7 @@
     ]
    ]
   ],
-  "street": "",
+  "street": "301 Westwood Plaza",
   "city": "Los Angeles",
   "state": "CA",
   "zip": "90095",
@@ -5602,7 +5602,7 @@
     ]
    ]
   ],
-  "street": "",
+  "street": "700 Pelham Road",
   "city": "Jacksonville",
   "state": "AL",
   "zip": "36265",
@@ -5625,7 +5625,7 @@
     ]
    ]
   ],
-  "street": "",
+  "street": "3719 Terrace Street",
   "city": "Pittsburgh",
   "state": "PA",
   "zip": "15261",
@@ -5647,7 +5647,7 @@
     ]
    ]
   ],
-  "street": "",
+  "street": "2500 W. North Avenue",
   "city": "Baltimore",
   "state": "MD",
   "zip": "21216",
@@ -5737,10 +5737,10 @@
     ]
    ]
   ],
-  "street": "",
+  "street": "18111 Nordhoff Street",
   "city": "Northridge",
   "state": "CA",
-  "zip": "",
+  "zip": "18111",
   "country": "US",
   "lat": 34.2346,
   "lon": -118.5369
@@ -5849,7 +5849,7 @@
     ]
    ]
   ],
-  "street": "",
+  "street": "92 Catamount Road",
   "city": "Cullowhee",
   "state": "NC",
   "zip": "28723",
@@ -5918,7 +5918,7 @@
     ]
    ]
   ],
-  "street": "",
+  "street": "112 Coliseum Drive",
   "city": "Hattiesburg",
   "state": "MS",
   "zip": "39406",
@@ -6008,7 +6008,7 @@
     ]
    ]
   ],
-  "street": "",
+  "street": "4501 N. Charles Street",
   "city": "Baltimore",
   "state": "MD",
   "zip": "",
@@ -6033,7 +6033,7 @@
     ]
    ]
   ],
-  "street": "",
+  "street": "820 Armed Forces Drive",
   "city": "Ashwaubenon",
   "state": "WI",
   "zip": "54304",
@@ -6253,7 +6253,7 @@
     ]
    ]
   ],
-  "street": "",
+  "street": "1600 University Dr",
   "city": "Fargo",
   "state": "ND",
   "zip": "58108",
@@ -6342,10 +6342,10 @@
     ]
    ]
   ],
-  "street": "",
+  "street": "7502 Fondren Road",
   "city": "Houston",
   "state": "TX",
-  "zip": "",
+  "zip": "77074",
   "country": "US",
   "lat": 29.7589,
   "lon": -95.3677
@@ -6366,7 +6366,7 @@
     ]
    ]
   ],
-  "street": "",
+  "street": "1333 North Sprigg Street",
   "city": "Cape Girardeau",
   "state": "MO",
   "zip": "63701",
@@ -6476,7 +6476,7 @@
     ]
    ]
   ],
-  "street": "",
+  "street": "701 Moore Avenue",
   "city": "Lewisburg",
   "state": "PA",
   "zip": "17837",
@@ -6631,7 +6631,7 @@
     ]
    ]
   ],
-  "street": "",
+  "street": "100 John S. Toll Drive",
   "city": "Stony Brook",
   "state": "NY",
   "zip": "11794",
@@ -6699,7 +6699,7 @@
     ]
    ]
   ],
-  "street": "",
+  "street": "5030 Holmes Street",
   "city": "Kansas City",
   "state": "MO",
   "zip": "64110",
@@ -6721,7 +6721,7 @@
     ]
    ]
   ],
-  "street": "",
+  "street": "2800 University Blvd",
   "city": "Jacksonville",
   "state": "FL",
   "zip": "32277",
@@ -6768,10 +6768,10 @@
     ]
    ]
   ],
-  "street": "",
+  "street": "500 Springfield Road",
   "city": "Syracuse",
   "state": "NY",
-  "zip": "",
+  "zip": "13214",
   "country": "US",
   "lat": 43.0481,
   "lon": -76.1474
@@ -6901,10 +6901,10 @@
     ]
    ]
   ],
-  "street": "",
+  "street": "104 Founders Drive",
   "city": "Conway",
   "state": "SC",
-  "zip": "",
+  "zip": "29579",
   "country": "US",
   "lat": 33.836,
   "lon": -79.0478
@@ -6991,7 +6991,7 @@
     ]
    ]
   ],
-  "street": "",
+  "street": "2335 Golden Gate Avenue",
   "city": "San Francisco",
   "state": "CA",
   "zip": "94117",
@@ -7057,7 +7057,7 @@
     ]
    ]
   ],
-  "street": "",
+  "street": "1650 West Alabama Avenue",
   "city": "Ruston",
   "state": "LA",
   "zip": "71270",
@@ -7079,10 +7079,10 @@
     ]
    ]
   ],
-  "street": "",
+  "street": "1 Lincoln Almond Plaza",
   "city": "Kingston",
   "state": "RI",
-  "zip": "",
+  "zip": "02881",
   "country": "US",
   "lat": 41.4732,
   "lon": -71.5225
@@ -7147,10 +7147,10 @@
     ]
    ]
   ],
-  "street": "",
+  "street": "800 North State College Blvd.",
   "city": "Fullerton",
   "state": "CA",
-  "zip": "",
+  "zip": "92834",
   "country": "US",
   "lat": 33.8708,
   "lon": -117.9294
@@ -7215,7 +7215,7 @@
     ]
    ]
   ],
-  "street": "",
+  "street": "601 S College Rd",
   "city": "Wilmington",
   "state": "NC",
   "zip": "28403",
@@ -7237,7 +7237,7 @@
     ]
    ]
   ],
-  "street": "",
+  "street": "5000 Veterans Stadium Drive",
   "city": "Troy",
   "state": "AL",
   "zip": "36082",
@@ -7259,7 +7259,7 @@
     ]
    ]
   ],
-  "street": "",
+  "street": "500 Nunn Drive",
   "city": "Highland Heights",
   "state": "KY",
   "zip": "41099",
@@ -7281,7 +7281,7 @@
     ]
    ]
   ],
-  "street": "",
+  "street": "6100 Main Street",
   "city": "Houston",
   "state": "TX",
   "zip": "77030",
@@ -7303,7 +7303,7 @@
     ]
    ]
   ],
-  "street": "",
+  "street": "800 West University Parkway",
   "city": "Orem",
   "state": "UT",
   "zip": "84058",
@@ -7325,7 +7325,7 @@
     ]
    ]
   ],
-  "street": "",
+  "street": "1801 Edwin C Moses Blvd.",
   "city": "Dayton",
   "state": "OH",
   "zip": "45409",
@@ -7391,7 +7391,7 @@
     ]
    ]
   ],
-  "street": "",
+  "street": "2009 Howard Street",
   "city": "Kalamazoo",
   "state": "MI",
   "zip": "49008",
@@ -7461,7 +7461,7 @@
     ]
    ]
   ],
-  "street": "",
+  "street": "1928 Saint Marys Road",
   "city": "Moraga",
   "state": "CA",
   "zip": "",
@@ -7483,10 +7483,10 @@
     ]
    ]
   ],
-  "street": "",
+  "street": "600 Forbes Avenue",
   "city": "Pittsburgh",
   "state": "PA",
-  "zip": "",
+  "zip": "15282",
   "country": "US",
   "lat": 40.4407,
   "lon": -80.0026
@@ -7664,10 +7664,10 @@
     ]
    ]
   ],
-  "street": "",
+  "street": "590 Cobb Avenue",
   "city": "Kennesaw",
   "state": "GA",
-  "zip": "",
+  "zip": "30144",
   "country": "US",
   "lat": 34.0234,
   "lon": -84.6155
@@ -7778,10 +7778,10 @@
     ]
    ]
   ],
-  "street": "",
+  "street": "100 University Drive",
   "city": "Prairie View",
   "state": "TX",
-  "zip": "",
+  "zip": "77446",
   "country": "US",
   "lat": 30.0858,
   "lon": -95.9907
@@ -7802,7 +7802,7 @@
     ]
    ]
   ],
-  "street": "",
+  "street": "700 East College Street",
   "city": "Nacogdoches",
   "state": "TX",
   "zip": "75965",
@@ -7824,10 +7824,10 @@
     ]
    ]
   ],
-  "street": "",
+  "street": "1 Ficklen Drive",
   "city": "Greenville",
   "state": "NC",
-  "zip": "",
+  "zip": "27858",
   "country": "US",
   "lat": 35.6132,
   "lon": -77.3725
@@ -7846,7 +7846,7 @@
     ]
    ]
   ],
-  "street": "",
+  "street": "1162 Eden Terrace",
   "city": "Rock Hill",
   "state": "SC",
   "zip": "29733",
@@ -7890,7 +7890,7 @@
     ]
    ]
   ],
-  "street": "",
+  "street": "2000 Prospect Avenue",
   "city": "Cleveland",
   "state": "OH",
   "zip": "44115",
@@ -7912,7 +7912,7 @@
     ]
    ]
   ],
-  "street": "",
+  "street": "1699 W. Bethel Avenue",
   "city": "Muncie",
   "state": "IN",
   "zip": "47303",
@@ -7979,7 +7979,7 @@
     ]
    ]
   ],
-  "street": "",
+  "street": "2641 Kennedy Boulevard",
   "city": "Jersey City",
   "state": "NJ",
   "zip": "07306",

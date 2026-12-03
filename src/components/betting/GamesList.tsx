@@ -114,6 +114,16 @@ function GameCard({ game }: { game: GameWithOdds }) {
           : formatTime(game.startTime)}
         {game.score?.state === 'post' && <span> · closing line</span>}
       </p>
+      {game.venue && (
+        <p
+          className="truncate text-[10px] text-text-muted dark:text-text-dark-muted"
+          title={[game.venue.name, [game.venue.city, game.venue.state].filter(Boolean).join(', ')].filter(Boolean).join(' — ')}
+        >
+          {game.venue.neutralSite && <span>Neutral site: </span>}
+          {game.venue.name}
+          {game.venue.city && <span> · {[game.venue.city, game.venue.state].filter(Boolean).join(', ')}</span>}
+        </p>
+      )}
 
       {(game.moneyline || game.spread || game.total) && (
         <div className="mt-2 grid grid-cols-[minmax(0,1fr)_repeat(3,4rem)] items-center gap-1 text-[11px]">

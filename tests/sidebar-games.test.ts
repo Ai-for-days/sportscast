@@ -2,7 +2,7 @@
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { sidebarKeepUntil, keepOnSidebar, sidebarLines, scoresByFeedId } from '../src/lib/sidebar-games';
+import { sidebarKeepUntil, keepOnSidebar, sidebarLines, scoresByFeedId, venuesByFeedId } from '../src/lib/sidebar-games';
 
 const at = (iso: string) => Date.parse(iso);
 const pre = { moneylineAway: 150, moneylineHome: -170, spreadAway: { point: 3.5, price: -110 }, spreadHome: { point: -3.5, price: -110 }, total: { point: 45.5, overPrice: -110, underPrice: -110 } } as any;
@@ -65,5 +65,63 @@ describe('sidebar scores', () => {
     const src = readFileSync(new URL('../src/pages/api/sportsbook/games.ts', import.meta.url), 'utf8');
     assert.match(src, /filter\(\(s\) => keepOnSidebar\(s\.startTime, now\)\)/);
     assert.match(src, /sidebarLines\(summary\.lines, summary\.liveLines, started, score\?\.state === 'post'\)/);
+  });
+});
+
+// DBD 2026-12-03: "we need to have all of the locations for the outdoor games
+// in the sportsbook and on /weatherboard."
+describe('sidebar locations for outdoor games', () => {
+  const venue = (name: string, city: string, st: string) => ({ name, city, state: st });
+  const sched = [
+    // An ordinary home game, still pre-game: it must carry a location anyway.
+    { homeTeam: 'Chicago Bears', awayTeam: 'Jacksonville Jaguars', kickoffUTC: '2026-12-06T18:00:00Z', state: 'pre' as const, statusDetail: '', homeScore: null, awayScore: null, venue: venue('Soldier Field', 'Chicago', 'IL'), venueIsGameSite: true, gameSiteName: 'Soldier Field', neutralSite: false },
+    // A neutral site we DO track.
+    { homeTeam: 'Utah Utes', awayTeam: 'Texas Tech Red Raiders', kickoffUTC: '2026-12-04T01:00:00Z', state: 'pre' as const, statusDetail: '', homeScore: null, awayScore: null, venue: venue('AT&T Stadium', 'Arlington', 'TX'), venueIsGameSite: true, gameSiteName: 'AT&T Stadium', neutralSite: true },
+    // A neutral site we do NOT track: `venue` is only the home team's park
+    // standing in, so the city must not be shown.
+    { homeTeam: 'Los Angeles Rams', awayTeam: 'San Francisco 49ers', kickoffUTC: '2026-12-05T09:00:00Z', state: 'pre' as const, statusDetail: '', homeScore: null, awayScore: null, venue: venue('SoFi Stadium', 'Inglewood', 'CA'), venueIsGameSite: false, gameSiteName: 'Melbourne Cricket Ground', neutralSite: true },
+  ];
+  const feed = [
+    { id: 'f1', startTime: at('2026-12-06T18:00:00Z'), home: 'Chicago Bears', away: 'Jacksonville Jaguars', homeShort: null, awayShort: null },
+    { id: 'f2', startTime: at('2026-12-04T01:00:00Z'), home: 'Utah', away: 'Texas Tech', homeShort: null, awayShort: null },
+    { id: 'f3', startTime: at('2026-12-05T09:00:00Z'), home: 'Los Angeles Rams', away: 'San Francisco 49ers', homeShort: null, awayShort: null },
+    { id: 'f4', startTime: at('2026-12-06T21:00:00Z'), home: 'Nowhere United', away: 'Parts Unknown', homeShort: null, awayShort: null },
+  ];
+
+  it('a pre-game home fixture gets its venue, city and state', () => {
+    const m = venuesByFeedId('nfl', sched, feed);
+    assert.deepEqual(m.get('f1'), { name: 'Soldier Field', city: 'Chicago', state: 'IL', neutralSite: false });
+  });
+  it('a tracked neutral site is flagged and keeps its city', () => {
+    const m = venuesByFeedId('ncaa-football', sched, feed);
+    assert.deepEqual(m.get('f2'), { name: 'AT&T Stadium', city: 'Arlington', state: 'TX', neutralSite: true });
+  });
+  it('an untracked neutral site shows the real ground and NO city, never the home park', () => {
+    const m = venuesByFeedId('nfl', sched, feed);
+    const v = m.get('f3');
+    assert.equal(v?.name, 'Melbourne Cricket Ground');
+    assert.equal(v?.city, '');
+    assert.equal(v?.state, '');
+    assert.equal(v?.neutralSite, true);
+  });
+  it('a game the schedule does not carry gets no location rather than a wrong one', () => {
+    assert.equal(venuesByFeedId('nfl', sched, feed).has('f4'), false);
+  });
+  it('the games API asks for a window reaching the last game, not just today', () => {
+    const src = readFileSync(new URL('../src/pages/api/sportsbook/games.ts', import.meta.url), 'utf8');
+    // A fixed 1-day window would leave every game after today with no location.
+    assert.match(src, /Math\.max\(\.\.\.summaries\.map\(\(s\) => s\.startTime\)\)/);
+    assert.match(src, /getScheduleGames\(league as SiteLeague, days, undefined, \{ lite: true \}\)/);
+    assert.match(src, /venues = venuesByFeedId\(league, sched\.games, summaries\)/);
+  });
+  it('the indoor leagues get their location from the arena list instead', () => {
+    const src = readFileSync(new URL('../src/pages/api/sportsbook/games.ts', import.meta.url), 'utf8');
+    assert.match(src, /if \(linesOnly\)/);
+    assert.match(src, /arenaForFeedHome\(league, s\.home\)/);
+  });
+  it('the sidebar renders the location', () => {
+    const src = readFileSync(new URL('../src/components/betting/GamesList.tsx', import.meta.url), 'utf8');
+    assert.match(src, /game\.venue/);
+    assert.match(src, /Neutral site:/);
   });
 });

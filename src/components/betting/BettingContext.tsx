@@ -27,6 +27,9 @@ export interface GameWithOdds {
   homeRotation?: number | null;
   /** Score once the game has started (DBD 2026-11-21). */
   score?: { away: number | null; home: number | null; state: 'pre' | 'in' | 'post'; detail: string };
+  /** Where an outdoor game is played (DBD 2026-12-03). `city`/`state` are
+   *  empty at a neutral site we don't track, where only the name is known. */
+  venue?: { name: string; city: string; state: string; neutralSite: boolean };
 }
 
 export interface BetLeg {

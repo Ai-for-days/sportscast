@@ -44,10 +44,30 @@ export interface SideGroup {
 
 export const GROUP_ORDER = ['Main Lines', 'Alternate Lines', 'Team Totals', 'Player Props', 'Game Props'] as const;
 
-/** "Iowa State @ Central Florida" → { away: "Iowa State", home: "Central Florida" }. */
+/**
+ * "Iowa State @ Central Florida" → { away: "Iowa State", home: "Central Florida" }.
+ *
+ * The two separators put the teams in OPPOSITE orders, and treating them alike
+ * reversed every soccer game (found 2026-12-03):
+ *   "@" / "at"  — the AWAY team first, which is every football, basketball,
+ *                 hockey and baseball game in the feed.
+ *   "vs"        — the HOME team first, which is how Bovada writes soccer.
+ * Checked against the ESPN schedule on 2026-12-03: all four MLS games used
+ * "vs" and the first-named team was the host every time (Charlotte FC vs FC
+ * Cincinnati at Bank of America Stadium, FC Dallas vs St. Louis City SC at
+ * Toyota Stadium, New England vs Columbus at Gillette, Vancouver vs San Jose
+ * at BC Place), while all 67 games in the other six leagues used "@". This is
+ * not only a label: the prices come from the feed's own home/away flags, so
+ * reversing the names put the home price under the away team's name on the
+ * card AND in the bet slip (legLabel).
+ */
 export function splitTeams(description: string): { away: string; home: string } | null {
-  const m = /^(.+?)\s+(?:@|at|vs\.?)\s+(.+)$/i.exec((description || '').trim());
-  return m ? { away: m[1].trim(), home: m[2].trim() } : null;
+  const d = (description || '').trim();
+  const at = /^(.+?)\s+(?:@|at)\s+(.+)$/i.exec(d);
+  if (at) return { away: at[1].trim(), home: at[2].trim() };
+  const vs = /^(.+?)\s+vs\.?\s+(.+)$/i.exec(d);
+  if (vs) return { home: vs[1].trim(), away: vs[2].trim() };
+  return null;
 }
 
 export function signed(n: number): string {

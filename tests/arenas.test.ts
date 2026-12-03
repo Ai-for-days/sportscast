@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
 import { CountingRedis, strict } from './helpers/counting-redis';
 import { NOW, forecastAt, forecastKey } from './helpers/usage-fixtures';
 import { bootAstro, type AstroHarness } from './helpers/astro-render';
-import { ARENAS, arenasByLeague, arenaAddressLine, arenaZipUrl, feedTeamMatches, getArenaById, normalizeSchool } from '../src/lib/arena-data';
+import { ARENAS, arenasByLeague, arenaAddressLine, arenaZipUrl, feedTeamMatches, getArenaById, normalizeSchool, arenaForFeedHome } from '../src/lib/arena-data';
 import { venues } from '../src/lib/venue-data';
 import { buildPagesShard } from '../src/lib/seo/sitemap-shards';
 
@@ -96,6 +96,40 @@ describe('arena data', () => {
     const locs = buildPagesShard().map((e) => e.loc);
     assert.ok(locs.some((l) => l.endsWith('/venues/arenas')));
     for (const a of ARENAS) assert.ok(locs.some((l) => l.endsWith(`/venues/arenas/${a.id}`)), a.id);
+  });
+
+  // DBD 2026-12-03: "where ALL games in ALL sports is being played". The
+  // indoor leagues have no ESPN schedule, so the sidebar's location comes from
+  // this lookup on the feed's own home-team name.
+  describe('arenaForFeedHome', () => {
+    it('finds a pro arena from the feed name, whatever the city wording', () => {
+      assert.equal(arenaForFeedHome('nba', 'Los Angeles Clippers')?.id, arenaForFeedHome('nba', 'LA Clippers')?.id);
+      assert.ok(arenaForFeedHome('nba', 'LA Clippers'));
+      assert.ok(arenaForFeedHome('nhl', 'Toronto Maple Leafs'));
+    });
+    it('finds a college arena through its alias list, ranking and all', () => {
+      const ranked = arenaForFeedHome('ncaa-basketball', 'Indiana (#19)');
+      assert.ok(ranked, 'Indiana (#19)');
+      assert.equal(ranked?.id, arenaForFeedHome('ncaa-basketball', 'Indiana')?.id);
+    });
+    it('keeps the leagues apart and refuses what it cannot place', () => {
+      assert.equal(arenaForFeedHome('ncaa-basketball', 'Toronto Maple Leafs'), undefined);
+      assert.equal(arenaForFeedHome('nba', 'Nowhere Unknowns'), undefined);
+      assert.equal(arenaForFeedHome('nba', ''), undefined);
+      // The outdoor leagues go through the schedule, never this.
+      assert.equal(arenaForFeedHome('nfl', 'Chicago Bears'), undefined);
+    });
+    it('every arena resolves from its own team names and aliases', () => {
+      for (const a of ARENAS) {
+        for (const t of a.teams) {
+          const feedLeague = t.league === 'ncaab' ? 'ncaa-basketball' : t.league;
+          const names = t.league === 'ncaab' ? (t.aliases ?? []) : [t.name];
+          for (const n of names) {
+            assert.ok(arenaForFeedHome(feedLeague, n), `${a.id} / ${n}`);
+          }
+        }
+      }
+    });
   });
 });
 

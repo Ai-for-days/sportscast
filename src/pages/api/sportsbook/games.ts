@@ -5,8 +5,9 @@ import { feedLeagueForSport } from '../../../lib/sportsbook-sports';
 import { getGameLines } from '../../../lib/sportsbook-odds';
 import { getPublicRotationPairs } from '../../../lib/public-rotations';
 import { SPORTSBOOK_GAMES_CACHE_CONTROL } from '../../../lib/cache-headers';
-import { keepOnSidebar, sidebarLines, scoresByFeedId, type SidebarScore } from '../../../lib/sidebar-games';
+import { keepOnSidebar, sidebarLines, scoresByFeedId, venuesByFeedId, type SidebarScore, type SidebarVenue } from '../../../lib/sidebar-games';
 import { getScheduleGames, type SiteLeague } from '../../../lib/league-schedule';
+import { arenaForFeedHome } from '../../../lib/arena-data';
 
 interface Market {
   id: string;
@@ -36,6 +37,10 @@ interface GameWithOdds {
   homeRotation: number | null;
   /** ESPN score once the game has started (DBD 2026-11-21); absent before kickoff or when unmatched. */
   score?: SidebarScore;
+  /** Where the game is played (DBD 2026-12-03). Outdoor leagues read the ESPN
+   *  schedule, so neutral sites are right; the indoor leagues read the arena
+   *  list by home team. Absent only for a venue we do not track. */
+  venue?: SidebarVenue;
 }
 
 
@@ -82,15 +87,48 @@ export const GET: APIRoute = async ({ url }) => {
     // DBD 2026-11-21: games stay up until 6 AM ET after their game day.
     const now = Date.now();
     const summaries = (await getFeedSummaries(league)).filter((s) => keepOnSidebar(s.startTime, now));
-    // Scores, from the same ESPN schedule the Weatherboard reads. Any failure
-    // just means no scores; the prices still show.
+    // Scores and locations, from the same ESPN schedule the Weatherboard
+    // reads. Any failure just means no scores and no locations; the prices
+    // still show.
     let scores = new Map<string, SidebarScore>();
+    let venues = new Map<string, SidebarVenue>();
     const linesOnly = (LINES_ONLY_LEAGUES as readonly string[]).includes(league);
-    if (!linesOnly && summaries.some((s) => s.startTime <= now)) {
+    if (linesOnly) {
+      // The indoor leagues have no ESPN schedule match (odds-feed.ts), so
+      // their location comes from the arena list the arena pages already use,
+      // matched on the feed's own home-team name. No Redis, no network.
+      // DBD 2026-12-03: "where ALL games in ALL sports is being played".
+      for (const s of summaries) {
+        const a = arenaForFeedHome(league, s.home);
+        if (a) venues.set(s.id, { name: a.name, city: a.city, state: a.state, neutralSite: false });
+      }
+    } else if (summaries.length > 0) {
+      // One schedule read serves both. Its window has to reach the LAST game
+      // on the sidebar, not just today: the sidebar carries a full NFL week,
+      // so the 1-day window this used for scores would have left every game
+      // after today with no location (DBD 2026-12-03, "all of the locations").
+      // getLeagueEvents caches per league and filters the window in memory, so
+      // a wider window costs no extra upstream call, and `lite` skips every
+      // forecast, odds and roof fetch.
+      //
+      // Cost, stated plainly: this used to run only once a game had started,
+      // so a pre-game call now adds getLeagueEvents' one cached schedule read
+      // (a GET on a hit) to this endpoint's ~18 commands. The budget test
+      // cannot see it -- it mocks scheduleDeps.getRawGames -- so it is written
+      // down here instead. The cheaper alternative, mapping the feed's home
+      // team straight to its venue with no schedule at all, was rejected: it
+      // gets every neutral site wrong, and 5 of the 10 college football games
+      // on 2026-12-03 were at neutral sites.
+      const lastStart = Math.max(...summaries.map((s) => s.startTime));
+      const days = Math.min(16, Math.max(1, Math.ceil((lastStart - now) / 86_400_000) + 1));
       try {
-        const sched = await getScheduleGames(league as SiteLeague, 1, undefined, { lite: true });
-        scores = scoresByFeedId(league, sched.games, summaries);
-      } catch { /* no scores */ }
+        const sched = await getScheduleGames(league as SiteLeague, days, undefined, { lite: true });
+        venues = venuesByFeedId(league, sched.games, summaries);
+        // Scores only once something has started, as before.
+        if (summaries.some((s) => s.startTime <= now)) {
+          scores = scoresByFeedId(league, sched.games, summaries);
+        }
+      } catch { /* no scores, no locations */ }
     }
     const games: GameWithOdds[] = [];
     // Rotation numbers, per Derek (2026-11-06): "we need for all of them to
@@ -144,6 +182,7 @@ export const GET: APIRoute = async ({ url }) => {
         awayRotation: rotations[idx]?.awayRotation ?? publicPairs[idx]?.away ?? null,
         homeRotation: rotations[idx]?.homeRotation ?? publicPairs[idx]?.home ?? null,
         ...(score ? { score } : {}),
+        ...(venues.get(summary.id) ? { venue: venues.get(summary.id)! } : {}),
       });
     }
 

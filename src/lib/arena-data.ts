@@ -136,3 +136,32 @@ export function feedTeamMatches(feedName: string, team: ArenaTeam): boolean {
   const nick = (s: string) => s.trim().toLowerCase().split(/\s+/).pop() ?? '';
   return nick(feedName) === nick(team.name);
 }
+
+/** Odds-feed league key -> arena league. The reverse of ARENA_FEED_LEAGUE. */
+const FEED_TO_ARENA_LEAGUE: Record<string, ArenaLeague> = {
+  nba: 'nba',
+  nhl: 'nhl',
+  'ncaa-basketball': 'ncaab',
+};
+
+/**
+ * The arena a sportsbook game is played in, found from the feed's own name for
+ * the HOME team (DBD 2026-12-03: "we need to check to make sure we put down
+ * where ALL games in ALL sports is being played").
+ *
+ * This is the home team's own arena. These leagues have no ESPN schedule match
+ * (see odds-feed.ts), so nothing here can spot a neutral-site game: an
+ * early-season college tournament on neutral ground would show the nominal
+ * home team's arena. The outdoor leagues do not have that gap, because they go
+ * through the schedule, which carries the real game site. Pure.
+ */
+export function arenaForFeedHome(feedLeague: string, feedHomeName: string): Arena | undefined {
+  const league = FEED_TO_ARENA_LEAGUE[feedLeague];
+  if (!league || !feedHomeName) return undefined;
+  for (const a of ARENAS) {
+    for (const t of a.teams) {
+      if (t.league === league && feedTeamMatches(feedHomeName, t)) return a;
+    }
+  }
+  return undefined;
+}
