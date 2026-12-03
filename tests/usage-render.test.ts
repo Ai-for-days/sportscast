@@ -10,6 +10,15 @@
 //
 // Goldens (sha256 of the HTML) were written from the code BEFORE the cuts.
 // Regenerate only on purpose: WOW034_WRITE_GOLDEN=1.
+//
+// Regenerated once since, for the Astro 5 -> 7 upgrade (2026-12-03). The two
+// renders were dumped and compared tag by tag before accepting the new hashes:
+// the visible text was identical line for line, and so was the element+class
+// shape (210 of 210 tags). What moved was Astro's own output -- the
+// data-astro-cid-* scoped-style hashes, `&#38;` written as `&amp;`, the island
+// bootstrap bundles (a new minifier), and astro-island component-url values
+// now carrying the file extension (HeaderSearch -> HeaderSearch.tsx), which is
+// most of the ~1.5KB. The Redis command counts below did not move at all.
 
 import { describe, it, before, after, mock } from 'node:test';
 import assert from 'node:assert/strict';

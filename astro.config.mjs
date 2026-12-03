@@ -23,6 +23,14 @@ export default defineConfig({
   output: 'server',
   site: SITE,
   trailingSlash: 'never',
+  // Astro 7 changed the default to 'jsx', which strips whitespace between
+  // inline elements the way React does: `<span>hello</span><em>world</em>`
+  // renders as "helloworld". This site has hundreds of such spans across the
+  // boards, the odds cells and the venue pages, so the default would have
+  // closed up spaces all over without anything failing. `true` is the Astro 6
+  // behaviour -- HTML-aware compression, a single space preserved between
+  // inline elements -- which is what every page here was written against.
+  compressHTML: true,
   integrations: [react()],
   // Bumped 30s -> 60s -> 300s. 60s was for the Kalshi climate fetch (~100
   // weather series sequentially, ~35-45s end-to-end). Bumped again
