@@ -5,6 +5,9 @@ Disallow: /forecast/
 
 Sitemap: https://wageronweather.com/sitemap-index.xml
 
+# Plain-language site summary for LLM and AI-search crawlers.
+# https://wageronweather.com/llms.txt
+
 # Rate-limit aggressive SEO crawlers
 User-agent: AhrefsBot
 Crawl-delay: 10

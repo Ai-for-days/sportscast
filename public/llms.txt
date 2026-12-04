@@ -1,0 +1,59 @@
+# Wager on Weather
+
+> Weather data for sports venues and weather markets in the United States.
+> Hourly and 15-day forecasts for US ZIP codes and for the stadiums and arenas
+> of MLB, NFL, MLS, college football and college basketball, alongside the
+> betting lines posted for each game. Weather markets on this site settle on
+> documented National Weather Service observations for a stated location and
+> date. Play on this site is practice play only.
+
+## What is unique here
+
+- Game-day weather tied to a specific venue, with that venue's street address
+  and coordinates, rather than to a city centroid.
+- A dated archive of finished game days: each one records the closing line a
+  game started at alongside the weather at that venue.
+- Indoor venues are labelled as indoor. An arena page states plainly that the
+  game is played inside and that the weather does not affect play.
+
+## Weather reports
+
+- [NFL weather](https://wageronweather.com/nfl-weather): the current week's NFL
+  slate with each stadium's game-time forecast.
+- [College football weather](https://wageronweather.com/college-football-weather):
+  the current week's FBS slate.
+- [MLB weather](https://wageronweather.com/mlb-weather): today's MLB games and
+  ballpark weather.
+
+## Venues
+
+- [All venues](https://wageronweather.com/venues)
+- [Arenas](https://wageronweather.com/venues/arenas): NBA, NHL and Division I
+  college basketball arenas, with addresses and the weather outside.
+- By league: [MLB](https://wageronweather.com/venues/mlb) ·
+  [NFL](https://wageronweather.com/venues/nfl) ·
+  [College football](https://wageronweather.com/venues/ncaa-football) ·
+  [MLS](https://wageronweather.com/venues/mls)
+
+## Boards and archive
+
+- [Weatherboard](https://wageronweather.com/weatherboard): the current board.
+- [Results archive](https://wageronweather.com/weatherboard/history): every game
+  day on record, each opening the finished board.
+- [Historical weather](https://wageronweather.com/historical)
+- [How the score works](https://wageronweather.com/wow-score)
+
+## Sourcing
+
+- Observations and market settlement: National Weather Service.
+- Radar: RainViewer; NEXRAD via Iowa State Mesonet.
+- Maps: OpenStreetMap, CARTO, Leaflet.
+- Forecasts are produced by Wager on Weather and cover the next 15 days,
+  hourly for the near term.
+
+## Notes for citation
+
+- Forecasts change. Cite a forecast with the date and time it was read.
+- Weather figures are provided for information. Always follow official weather
+  warnings and local authority guidance.
+- Times shown on the site are US Eastern.

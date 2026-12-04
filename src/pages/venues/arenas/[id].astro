@@ -77,7 +77,7 @@ const jsonLd = [
     name: arena.name,
     address: {
       '@type': 'PostalAddress',
-      streetAddress: arena.street,
+      ...(arena.street ? { streetAddress: arena.street } : {}),
       addressLocality: arena.city,
       addressRegion: arena.state,
       ...(arena.zip ? { postalCode: arena.zip } : {}),
