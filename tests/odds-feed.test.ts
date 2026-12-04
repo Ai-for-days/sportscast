@@ -185,3 +185,43 @@ test('feed names fit both our venue name and the ESPN name for the 2026-11-11 mi
   assert.equal(nameScore('ncaa-football', 'South Florida', 'South Carolina Gamecocks'), 0);
   assert.equal(nameScore('ncaa-football', 'UL Monroe', "Louisiana Ragin' Cajuns"), 0);
 });
+
+// DBD 2026-12-03, "yes on items 3 and 4": Bovada's NHL coupon carried
+// "Away Goals @ Home Goals" (total 75.5) beside the 12 real games, and it
+// reached the public Place a Bet sidebar as a fake matchup. ESPN listed 12
+// games that night; we were holding 13.
+test('an aggregate proposition dressed up as a game is refused', () => {
+  const fake = game({
+    id: '34511995', league: 'nhl', description: 'Away Goals @ Home Goals',
+    competitors: [{ name: 'Home Goals', home: true }, { name: 'Away Goals', home: false }],
+  });
+  const r = parseFeedPayload({ v: 1, source: 'scraper', sentAt: 1, games: [fake, game()], seen: [] });
+  assert.ok(r.ok);
+  if (!r.ok) return;
+  // The real game in the same push is kept: one bad game never costs the others.
+  assert.equal(r.value.payload.games.length, 1);
+  assert.equal(r.value.payload.games[0].league, 'ncaa-football');
+  assert.equal(r.value.dropped.length, 1);
+  assert.equal(r.value.dropped[0].id, '34511995');
+  assert.match(r.value.dropped[0].reason, /placeholders, not teams/);
+  // The reason names them, so the admin page says WHICH push was refused and why.
+  assert.match(r.value.dropped[0].reason, /Home Goals \/ Away Goals/);
+});
+
+test('placeholder competitors are caught whatever the noun, and real teams never are', () => {
+  const refused = (cs: { name: string; home: boolean }[]) => {
+    const r = parseFeedPayload({ v: 1, source: 'scraper', sentAt: 1, games: [game({ competitors: cs })], seen: [] });
+    return r.ok && r.value.payload.games.length === 0;
+  };
+  assert.ok(refused([{ name: 'Home Team', home: true }, { name: 'Away Team', home: false }]));
+  assert.ok(refused([{ name: 'Home Goals', home: true }, { name: 'Away Points', home: false }]));
+  assert.ok(refused([{ name: 'home runs', home: true }, { name: 'away runs', home: false }]));
+  assert.ok(refused([{ name: 'AWAY GOALS', home: false }, { name: 'HOME GOALS', home: true }]));
+  // Tonight's real NHL games must still go through, multi-word cities and all.
+  assert.equal(refused([{ name: 'Toronto Maple Leafs', home: true }, { name: 'Florida Panthers', home: false }]), false);
+  assert.equal(refused([{ name: 'Los Angeles Kings', home: true }, { name: 'Minnesota Wild', home: false }]), false);
+  assert.equal(refused([{ name: 'Vegas Golden Knights', home: true }, { name: 'Utah Mammoth', home: false }]), false);
+  // This rule must not be the thing that refuses a one-sided or unnamed entry.
+  assert.equal(refused([{ name: 'Home Goals', home: true }]), false);
+  assert.equal(refused([{ name: '', home: true }, { name: '', home: false }]), false);
+});

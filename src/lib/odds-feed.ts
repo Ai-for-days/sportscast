@@ -191,6 +191,23 @@ function parseMarket(m: any): FeedMarket | null {
   };
 }
 
+/**
+ * Bovada's coupon carries aggregate propositions beside the real games. On
+ * 2026-12-03 the NHL list held "Away Goals @ Home Goals" (total 75.5) next to
+ * the 12 genuine games; it passed validation and reached the public Place a Bet
+ * sidebar as a fake matchup. No real team name begins with "home " or "away ",
+ * and two real teams can never share a name once that side prefix is removed,
+ * so this identifies placeholder pairs without a blocklist and cannot refuse a
+ * real game.
+ */
+function placeholderCompetitors(cs: { name: string }[]): boolean {
+  const names = cs.map((c) => c.name.trim().toLowerCase()).filter((n) => n.length > 0);
+  if (names.length < 2) return false;
+  if (names.every((n) => /^(home|away)\s+\S/.test(n))) return true;
+  const bare = names.map((n) => n.replace(/^(home|away)\s+/, '').trim());
+  return bare.every((b) => b.length > 0) && new Set(bare).size === 1;
+}
+
 function parseGame(g: any): Result<FeedGame> {
   const id = idOf(g?.id);
   if (!id) return { ok: false, error: 'game id missing or malformed' };
@@ -211,6 +228,15 @@ function parseGame(g: any): Result<FeedGame> {
       markets: grp.markets.map(parseMarket).filter((m: FeedMarket | null): m is FeedMarket => m !== null),
     });
   }
+  const competitors = g.competitors.slice(0, 4).map((c: any) => ({
+    id: str(c?.id, 64),
+    name: str(c?.name, 120) ?? '',
+    shortName: str(c?.shortName, 120),
+    home: c?.home === true,
+  }));
+  if (placeholderCompetitors(competitors)) {
+    return { ok: false, error: `game ${id}: competitors are placeholders, not teams (${competitors.map((c: { name: string }) => c.name).join(' / ')})` };
+  }
   return {
     ok: true,
     value: {
@@ -224,12 +250,7 @@ function parseGame(g: any): Result<FeedGame> {
       live: g.live === true,
       status: str(g.status, 4),
       numMarkets: Number.isFinite(g.numMarkets) ? g.numMarkets : null,
-      competitors: g.competitors.slice(0, 4).map((c: any) => ({
-        id: str(c?.id, 64),
-        name: str(c?.name, 120) ?? '',
-        shortName: str(c?.shortName, 120),
-        home: c?.home === true,
-      })),
+      competitors,
       scope: g.scope === 'full' ? 'full' : 'main',
       groups,
     },
