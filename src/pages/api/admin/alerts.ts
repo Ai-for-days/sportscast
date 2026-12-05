@@ -7,6 +7,8 @@ import {
   resolveAlert,
   clearResolved,
   getAlertSummary,
+  resolveStaleOpenAlerts,
+  STALE_SWEEP_MIN_AGE_MS,
 } from '../../../lib/alerts';
 import { runHealthChecks, computeHealthOverview } from '../../../lib/execution-health';
 import { logAuditEvent } from '../../../lib/audit-log';
@@ -88,6 +90,24 @@ export const POST: APIRoute = async ({ request }) => {
       case 'clear-resolved': {
         const count = await clearResolved();
         return new Response(JSON.stringify({ ok: true, cleared: count }), { status: 200 });
+      }
+
+      // Close the pre-2026-12-05 backlog, which holds no recovery pointer and
+      // so can never close itself. Operator-driven and dated on purpose: it is
+      // a one-off tidy-up, not a scheduled job, and it resolves without
+      // deleting anything.
+      case 'resolve-stale-alerts': {
+        const cutoff = Date.parse(String(body.before ?? ''));
+        if (!Number.isFinite(cutoff)) {
+          return new Response(JSON.stringify({ error: 'before must be a date, e.g. 2026-12-01' }), { status: 400 });
+        }
+        if (cutoff > Date.now() - STALE_SWEEP_MIN_AGE_MS) {
+          return new Response(JSON.stringify({
+            error: 'before must be at least 24 hours ago, so a sweep cannot take out current alerts',
+          }), { status: 400 });
+        }
+        const swept = await resolveStaleOpenAlerts(cutoff);
+        return new Response(JSON.stringify({ ok: true, ...swept }), { status: 200 });
       }
 
       default:

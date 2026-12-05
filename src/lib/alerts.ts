@@ -200,6 +200,103 @@ export async function listAlertsSince(sinceMs: number): Promise<Alert[]> {
   return alerts;
 }
 
+export interface StaleSweepResult {
+  cutoff: string;
+  scanned: number;
+  missing: number;
+  alreadyClosed: number;
+  /** In range by index score, but raised after the cutoff -- see below. */
+  tooNew: number;
+  resolved: number;
+}
+
+/** Nothing may sweep alerts newer than this, however the caller asks. */
+export const STALE_SWEEP_MIN_AGE_MS = 24 * 60 * 60 * 1000;
+/** A bound on one sweep, so a slip cannot spend the database. */
+export const STALE_SWEEP_MAX = 20000;
+
+/**
+ * Close the open alerts left behind by the years before anything resolved them.
+ *
+ * On 2026-12-05 `alerts:all` held 5,000 alerts -- its whole ALERT_KEEP ceiling
+ * -- and every one of them was `open` and `critical`: 4,930 `data_source_dark`
+ * plus 70 from the auto-market engines, dated 11-02 to 11-30 at a few hundred a
+ * day. They are open because until that day `resolveAlert` was reachable only
+ * from the admin UI, so nothing ever closed one when its cause passed. The
+ * recovery fix added the same day only carries NEW alerts, which hold a pointer;
+ * these hold none, and they pre-date the 30-day TTL, so they would have stayed
+ * open for ever and gone on drowning the only number the alert system exists to
+ * report. Resolving by hand was 5,000 clicks.
+ *
+ * It resolves. It never deletes: removing them is `clearResolved`, an operator's
+ * decision, and this leaves that decision intact.
+ *
+ * Cost: one ZRANGE by score, one MGET per 400, one SET per alert actually
+ * closed, and ONE audit event for the sweep rather than one per alert (5,000
+ * audit events would be 15,000 commands to say one thing). About 5,000 commands
+ * for the backlog above, roughly a cent at this plan's $0.20/100K.
+ *
+ * SET carries `keepTtl` so a sweep cannot resurrect a key that was already
+ * counting down, which is what a bare SET would do.
+ */
+export async function resolveStaleOpenAlerts(beforeMs: number, max = STALE_SWEEP_MAX): Promise<StaleSweepResult> {
+  const now = Date.now();
+  if (!Number.isFinite(beforeMs)) throw new Error('resolveStaleOpenAlerts: cutoff is not a time');
+  if (beforeMs > now - STALE_SWEEP_MIN_AGE_MS) {
+    throw new Error('resolveStaleOpenAlerts: refusing a cutoff inside the last 24 hours');
+  }
+  const redis = getRedis();
+  const result: StaleSweepResult = {
+    cutoff: new Date(beforeMs).toISOString(), scanned: 0, missing: 0, alreadyClosed: 0, tooNew: 0, resolved: 0,
+  };
+  // The index is scored by creation time, so the old ones come back by score
+  // in one command -- no need to read 5,000 alerts to find out which are old.
+  const ids = ((await redis.zrange(ALERT_SET, 0, beforeMs, { byScore: true })) as string[] ?? []).slice(0, Math.max(0, max));
+  result.scanned = ids.length;
+  if (!ids.length) return result;
+
+  const stamp = new Date(now).toISOString();
+  for (let i = 0; i < ids.length; i += 400) {
+    const batch = ids.slice(i, i + 400);
+    const raw = (await redis.mget(...batch.map((id) => `${ALERT_PREFIX}${id}`))) as unknown[];
+    const writes: { key: string; value: string }[] = [];
+    for (const v of raw ?? []) {
+      if (!v) { result.missing += 1; continue; }
+      const alert = (typeof v === 'string' ? JSON.parse(v) : v) as Alert;
+      if (alert.status !== 'open') { result.alreadyClosed += 1; continue; }
+      // The index score is when the alert was last WRITTEN, not when it was
+      // raised: saveAlert re-scores it on every save, so acknowledging an alert
+      // makes it look new. Narrowing by score is only the cheap first pass; the
+      // alert's own createdAt decides, so a sweep can never close something
+      // raised after the cutoff.
+      const born = Date.parse(alert.createdAt);
+      if (!Number.isFinite(born) || born >= beforeMs) { result.tooNew += 1; continue; }
+      alert.status = 'resolved';
+      alert.resolvedAt = stamp;
+      alert.metadata = { ...(alert.metadata ?? {}), resolvedBy: 'stale-sweep' };
+      writes.push({ key: `${ALERT_PREFIX}${alert.id}`, value: JSON.stringify(alert) });
+    }
+    // Write in smaller pipelines: one request per 250 keeps the body well
+    // inside the 10 MB request limit at ~500 bytes an alert.
+    for (let j = 0; j < writes.length; j += 250) {
+      const p = redis.pipeline();
+      for (const w of writes.slice(j, j + 250)) p.set(w.key, w.value, { keepTtl: true });
+      await p.exec();
+    }
+    result.resolved += writes.length;
+  }
+
+  await logAuditEvent({
+    actor: 'admin',
+    eventType: 'alerts_stale_swept',
+    targetType: 'system',
+    targetId: 'alerts',
+    summary: `Stale alert sweep: ${result.resolved} resolved of ${result.scanned} created before ${result.cutoff}`
+      + ` (${result.alreadyClosed} already closed, ${result.tooNew} raised later, ${result.missing} already expired).`,
+  });
+  return result;
+}
+
 export async function clearResolved(): Promise<number> {
   const alerts = await listAlerts(500);
   const resolved = alerts.filter(a => a.status === 'resolved');

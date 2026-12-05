@@ -72,6 +72,7 @@ export default function AlertCenter() {
   const [summary, setSummary] = useState<AlertSummary | null>(null);
   const [loading, setLoading] = useState(true);
   const [msg, setMsg] = useState('');
+  const [sweepArmed, setSweepArmed] = useState(false);
   const [tab, setTab] = useState<'overview' | 'health' | 'alerts'>('overview');
 
   const fetchData = async () => {
@@ -99,6 +100,29 @@ export default function AlertCenter() {
       const j = await res.json();
       if (!res.ok) { setMsg(j.error || 'Error'); return; }
       setMsg('Done');
+      await fetchData();
+    } catch (e: any) { setMsg(e.message); }
+  };
+
+  // The stale sweep is armed by a first click rather than a confirm() dialog:
+  // a browser modal blocks automated clients outright, and this admin page is
+  // driven by one (2026-12-05).
+  const sweepCutoff = new Date(Date.now() - 48 * 60 * 60 * 1000);
+  const sweepLabel = sweepCutoff.toISOString().slice(0, 10);
+  const sweep = async () => {
+    if (!sweepArmed) { setSweepArmed(true); return; }
+    setSweepArmed(false);
+    setMsg('Sweeping...');
+    try {
+      const res = await fetch('/api/admin/alerts', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ action: 'resolve-stale-alerts', before: sweepCutoff.toISOString() }),
+      });
+      const j = await res.json();
+      if (!res.ok) { setMsg(j.error || 'Error'); return; }
+      setMsg(`Resolved ${j.resolved} of ${j.scanned} alerts before ${String(j.cutoff).slice(0, 10)}`
+        + ` (${j.alreadyClosed} already closed, ${j.missing} already expired). Nothing was deleted.`);
       await fetchData();
     } catch (e: any) { setMsg(e.message); }
   };
@@ -169,6 +193,12 @@ export default function AlertCenter() {
       <div style={{ display: 'flex', gap: 8, marginBottom: 16, flexWrap: 'wrap' }}>
         <button onClick={() => post({ action: 'run-health-checks' })} style={btn('#22c55e')}>Run Health Checks</button>
         <button onClick={() => post({ action: 'clear-resolved' })} style={btn('#334155')}>Clear Resolved</button>
+        <button onClick={sweep} style={btn(sweepArmed ? '#dc2626' : '#334155')}>
+          {sweepArmed ? `Confirm: resolve every open alert before ${sweepLabel}` : 'Resolve Stale Alerts'}
+        </button>
+        {sweepArmed && (
+          <button onClick={() => setSweepArmed(false)} style={btn('#475569')}>Cancel</button>
+        )}
       </div>
 
       {/* Tabs */}

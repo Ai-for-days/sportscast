@@ -46,12 +46,14 @@ export class FakeRedis {
     this.log('mget', keys.join(','), keys);
     return keys.map((k) => (this.kv.has(k) ? this.kv.get(k) : null));
   }
-  async set(key: string, value: unknown, opts: { ex?: number; nx?: boolean } = {}) {
+  async set(key: string, value: unknown, opts: { ex?: number; nx?: boolean; keepTtl?: boolean } = {}) {
     this.log('set', key, [value, opts]);
     if (opts.nx && this.kv.has(key)) return null;
     this.kv.set(key, value);
+    // A bare SET drops the TTL, which is why keepTtl exists; modelling it the
+    // other way round would hide a sweep resurrecting an expiring key.
     if (opts.ex) this.ttl.set(key, opts.ex);
-    else this.ttl.delete(key);
+    else if (!opts.keepTtl) this.ttl.delete(key);
     return 'OK';
   }
   async hgetall(key: string) {
