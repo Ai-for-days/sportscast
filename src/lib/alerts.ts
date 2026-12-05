@@ -32,6 +32,17 @@ const ALERT_PREFIX = 'alert:';
 const ALERT_SET = 'alerts:all';
 /** One dedupe slot per type+severity+source; see createAlert. */
 const ALERT_DEDUPE_PREFIX = 'alert-dedupe:';
+
+/**
+ * Which alert is currently open for a type+source, so a recovery can close it
+ * without reading the alert list. The dedupe slot above holds the same id but
+ * expires in 10 minutes; a source can be dark for hours, so recovery needs a
+ * pointer that lasts as long as the alert does.
+ */
+const ALERT_OPEN_PREFIX = 'alert-open:';
+function openAlertKey(type: string, source: string): string {
+  return `${ALERT_OPEN_PREFIX}${type}:${source}`;
+}
 const DEDUPE_WINDOW_SECONDS = 600;
 /**
  * Alerts are operational notices, not records: the digest reads the last day
@@ -52,10 +63,13 @@ const ALERT_KEEP = 5000;
 /*  CRUD                                                                */
 /* ------------------------------------------------------------------ */
 
-async function saveAlert(alert: Alert): Promise<void> {
+async function saveAlert(alert: Alert, openPointer?: string): Promise<void> {
   const redis = getRedis();
   const p = redis.pipeline();
   p.set(`${ALERT_PREFIX}${alert.id}`, JSON.stringify(alert), { ex: ALERT_TTL_SECONDS });
+  // Same round trip as the alert itself: one more billed command on the rare
+  // create path, and it is what lets recovery cost nothing on the hot path.
+  if (openPointer) p.set(openPointer, alert.id, { ex: ALERT_TTL_SECONDS });
   p.zadd(ALERT_SET, { score: Date.now(), member: alert.id });
   // Trim by rank in the same round trip: this keeps the newest ALERT_KEEP
   // whatever else is writing at the same moment, so it needs no count read
@@ -105,20 +119,68 @@ export async function acknowledgeAlert(id: string): Promise<Alert | null> {
   return alert;
 }
 
-export async function resolveAlert(id: string): Promise<Alert | null> {
+export async function resolveAlert(id: string, by: 'admin' | 'system' = 'admin'): Promise<Alert | null> {
   const alert = await getAlert(id);
   if (!alert) return null;
   alert.status = 'resolved';
   alert.resolvedAt = new Date().toISOString();
   await saveAlert(alert);
+  // Nothing is open for this type+source any more. On the recovery path the
+  // pointer has already been claimed with GETDEL, so this is one wasted
+  // command there; keeping it unconditional is worth more than saving it,
+  // because an operator resolving by hand must not leave a pointer behind
+  // that a later recovery would try to resolve a second time.
+  const source = alert.metadata?.source;
+  if (source) await getRedis().del(openAlertKey(alert.type, String(source)));
   await logAuditEvent({
-    actor: 'admin',
+    actor: by,
     eventType: 'alert_resolved',
     targetType: 'alert',
     targetId: id,
-    summary: `Alert resolved: ${alert.title}`,
+    summary: by === 'system'
+      ? `Alert resolved automatically, the condition recovered: ${alert.title}`
+      : `Alert resolved: ${alert.title}`,
   });
   return alert;
+}
+
+/**
+ * Close the alerts a source raised, because the source is answering again.
+ *
+ * Until 2026-12-05 nothing did this: `resolveAlert` was reachable only from the
+ * admin UI, so every alert ever raised stayed `open` for good. 37 of the 60
+ * newest alerts were `data_source_dark`, and the newest of them named
+ * Open-Meteo as not answering while Open-Meteo was in fact answering 200 --
+ * the outage was a 429 burst lasting under a minute. The effect was that
+ * "open critical alerts" counted history rather than state, and so could not
+ * say whether anything was wrong now.
+ *
+ * Cost, which is why this is a pointer and not a scan: `recordSourceSuccess`
+ * runs on every healthy fetch, and reading the alert list on each one is the
+ * mistake that rate-limited the database in the first place (see createAlert).
+ * This runs ONLY on the transition back to healthy -- proved by the DEL of the
+ * failure key removing something -- and costs one GETDEL per alert type, plus
+ * a resolve only if a pointer was actually held.
+ *
+ * GETDEL, not GET then DEL, so that when several instances recover at once
+ * exactly one of them claims the alert and writes the audit entry.
+ */
+export async function resolveAlertsOnRecovery(source: string, types: string[]): Promise<string[]> {
+  if (!types.length) return [];
+  const redis = getRedis();
+  const p = redis.pipeline();
+  for (const type of types) p.getdel(openAlertKey(type, source));
+  const ids = (await p.exec()) as (string | null)[];
+  const resolved: string[] = [];
+  for (const id of ids) {
+    if (!id) continue;
+    const alert = await getAlert(id);
+    // Acknowledged or already resolved: leave the operator's decision alone.
+    if (!alert || alert.status !== 'open') continue;
+    await resolveAlert(id, 'system');
+    resolved.push(id);
+  }
+  return resolved;
 }
 
 /** Every alert created at or after `sinceMs`, oldest first (alerts:all is scored by creation ms). */
@@ -200,7 +262,7 @@ async function createAlert(
     metadata,
   };
 
-  await saveAlert(alert);
+  await saveAlert(alert, metadata?.source ? openAlertKey(type, String(metadata.source)) : undefined);
 
   await logAuditEvent({
     actor: 'system',

@@ -26,7 +26,7 @@
 // be the reason a page or a cron fails.
 
 import { getRedis } from './redis';
-import { raiseAlert } from './alerts';
+import { raiseAlert, resolveAlertsOnRecovery } from './alerts';
 
 /** Every upstream whose silence would change what the site shows. */
 export type DataSource =
@@ -156,6 +156,10 @@ interface FailureRecord {
  * A source answered. Clears any failure streak, and raises nothing: recovery
  * is visible in the health table, and an alert per recovery would train
  * operators to ignore this alert type.
+ *
+ * It does now CLOSE what the outage opened (2026-12-05). Nothing used to, so
+ * every `data_source_dark` alert stayed open for ever and the open-critical
+ * count described history rather than the present.
  */
 export async function recordSourceSuccess(source: DataSource): Promise<void> {
   try {
@@ -164,10 +168,17 @@ export async function recordSourceSuccess(source: DataSource): Promise<void> {
     if (now - last < SUCCESS_WRITE_THROTTLE_MS) return;
     lastSuccessWriteAt.set(source, now);
     const redis = getRedis();
-    await Promise.all([
+    const [, cleared] = await Promise.all([
       redis.set(okKey(source), new Date(now).toISOString(), { ex: RECORD_TTL_SECONDS }),
       redis.del(failKey(source)),
     ]);
+    // DEL answers how many keys it removed, so the transition back to healthy
+    // is free to detect: nothing removed means there was no streak and this is
+    // an ordinary success, which is almost every call. Only a real recovery
+    // reaches the alert keys, so the hot path costs exactly what it did before.
+    if (Number(cleared) > 0) {
+      await resolveAlertsOnRecovery(source, ['data_source_dark', 'data_source_degraded']);
+    }
   } catch {
     /* health bookkeeping must never break the caller */
   }

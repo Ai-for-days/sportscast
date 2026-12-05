@@ -24,6 +24,24 @@ export class FakeRedis {
     this.log('get', key, []);
     return this.kv.has(key) ? this.kv.get(key) : null;
   }
+  /** DEL answers how many keys it removed; recovery detection depends on that. */
+  async del(...keys: string[]) {
+    this.log('del', keys.join(','), keys);
+    let n = 0;
+    for (const k of keys) {
+      if (this.kv.delete(k) || this.hashes.delete(k) || this.zsets.delete(k)) n++;
+      this.ttl.delete(k);
+    }
+    return n;
+  }
+  /** Reads and removes in one command, so only one caller can claim a value. */
+  async getdel(key: string) {
+    this.log('getdel', key, []);
+    const had = this.kv.has(key) ? this.kv.get(key) : null;
+    this.kv.delete(key);
+    this.ttl.delete(key);
+    return had;
+  }
   async mget(...keys: string[]) {
     this.log('mget', keys.join(','), keys);
     return keys.map((k) => (this.kv.has(k) ? this.kv.get(k) : null));

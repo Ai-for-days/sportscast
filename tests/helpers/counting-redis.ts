@@ -84,6 +84,12 @@ export class CountingRedis extends FakeRedis {
     for (const k of keys) if (this.kv.delete(k) || this.hashes.delete(k) || this.zsets.delete(k) || this.sets.delete(k)) n++;
     return n;
   }
+  async getdel(key: string) {
+    this.rec('getdel', key, []);
+    const had = this.kv.has(key) ? this.kv.get(key) : null;
+    this.kv.delete(key);
+    return had ?? null;
+  }
   async exists(...keys: string[]) {
     this.rec('exists', keys.join(','), keys);
     return keys.filter((k) => this.kv.has(k) || this.hashes.has(k) || this.zsets.has(k) || this.sets.has(k)).length;
