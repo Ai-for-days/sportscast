@@ -12,7 +12,6 @@
 // Pure: builds URL lists from imported data. **Never throws.** All
 // emitted URLs are non-www absolute against `https://wageronweather.com`.
 
-import { ARENAS, arenaHref } from '../arena-data';
 import zipData from '../../data/us-zip-codes.json';
 import { STATE_ABBR_TO_FULL, stateAbbrToSlug } from '../state-names';
 import {
@@ -22,8 +21,6 @@ import {
 } from './zip-priority';
 import { isNoIndexPathname } from './noindex-policy';
 import { shouldIndexLocationPage, getIndexableUrlPath } from './location-indexability';
-import { venues } from '../venue-data';
-import { getVenueHref } from '../venue-slug';
 
 export const CANONICAL_HOST = 'https://wageronweather.com';
 
@@ -90,7 +87,14 @@ export function buildPagesShard(): SitemapUrlEntry[] {
     { loc: `${CANONICAL_HOST}/venues/community`, priority: 0.8, changefreq: 'weekly' },
     // 2026-12-03: NBA and NHL arenas (arena-data.ts).
     { loc: `${CANONICAL_HOST}/venues/arenas`, priority: 0.7, changefreq: 'weekly' },
-    ...ARENAS.map((a): SitemapUrlEntry => ({ loc: `${CANONICAL_HOST}${arenaHref(a)}`, priority: 0.6, changefreq: 'daily' })),
+    // 2026-12-05 (DBD's yes): the individual arena pages are OUT of the
+    // sitemap and carry `noindex, follow`. Search Console, last 28 days:
+    // 45 impressions and 2 clicks across 1,060 URLs, with every impression
+    // on five hub pages and none on an arena, venue, game or ZIP page. The
+    // 365 college arena pages carry ~40 unique words each. Same discipline
+    // Step 178 applied to ZIPs: the pages stay fully useful to visitors and
+    // keep passing link equity, they just stop diluting a domain that
+    // cannot afford it. The arena INDEX stays in, as the crawl path.
     { loc: `${CANONICAL_HOST}/map`, priority: 0.7, changefreq: 'daily' },
     { loc: `${CANONICAL_HOST}/historical`, priority: 0.6, changefreq: 'monthly' },
     // WOW-025 R0: the score explainer (the old WES explainer URL 301s here).
@@ -118,13 +122,11 @@ export function buildPagesShard(): SitemapUrlEntry[] {
     // sitemap that grows by a URL a day is the "discovered, not indexed"
     // problem this site already has, not a fix for it.
     { loc: `${CANONICAL_HOST}/weatherboard/history`, priority: 0.7, changefreq: 'daily' },
-    // Step 180: individual venue game-day-weather pages (now real destinations,
-    // no longer redirects to ZIP pages) — the niche/venue SEO surface.
-    ...venues.map((v) => ({
-      loc: `${CANONICAL_HOST}${getVenueHref(v)}`,
-      priority: 0.6,
-      changefreq: 'weekly' as const,
-    })),
+    // Step 180 / 2026-12-05: the individual venue game-day-weather pages are
+    // OUT of the sitemap and carry `noindex, follow`, for the reason recorded
+    // on the arena block above. They remain real destinations for visitors and
+    // are still reachable from /venues and the five league hubs, which stay
+    // indexable.
   ];
   // Belt-and-suspenders: every URL must be a non-www, non-noindex path.
   return entries.filter((e) => isClean(e.loc));

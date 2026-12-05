@@ -77,7 +77,7 @@ const jsonLd = [
 Astro.response.headers.set('Cache-Control', VENUE_PAGE_CACHE_CONTROL);
 ---
 
-<BaseLayout title={title} description={description} jsonLd={jsonLd}>
+<BaseLayout title={title} description={description} jsonLd={jsonLd} noIndexFollow>
   <div class="mx-auto max-w-5xl px-4 py-6">
     <Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: 'Venues', href: '/venues' }, { label: leagueName, href: `/venues/${venue.league ?? ''}` }, { label: venue.name }]} />
 

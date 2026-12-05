@@ -92,10 +92,17 @@ describe('arena data', () => {
     }
   });
 
-  it('the sitemap lists the arena index and every arena page', () => {
+  // 2026-12-05 (DBD's yes): reversed deliberately. The arena index stays in
+  // the sitemap as the crawl path; the individual arena pages are out of it
+  // and carry `noindex, follow`, because 1,060 indexable URLs earned 45
+  // impressions in 28 days and none of them were arena pages. This test now
+  // guards that decision instead of the old one.
+  it('the sitemap lists the arena index but not the individual arena pages', () => {
     const locs = buildPagesShard().map((e) => e.loc);
     assert.ok(locs.some((l) => l.endsWith('/venues/arenas')));
-    for (const a of ARENAS) assert.ok(locs.some((l) => l.endsWith(`/venues/arenas/${a.id}`)), a.id);
+    for (const a of ARENAS) {
+      assert.ok(!locs.some((l) => l.endsWith(`/venues/arenas/${a.id}`)), a.id);
+    }
   });
 
   // DBD 2026-12-03: "where ALL games in ALL sports is being played". The
