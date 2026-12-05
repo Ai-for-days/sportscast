@@ -306,22 +306,28 @@ export async function ingestFeed(payload: FeedPayload, now = Date.now(), redis: 
     markDirty(s.league, cur);
   }
 
+  // Every write below is conditional, so a no-op push can queue nothing at all
+  // -- and @upstash/redis throws "Pipeline is empty" from exec() rather than
+  // doing nothing. That failed the whole push with a 500 (2026-12-04, 21 times).
+  // Until 9629a47 the lastIngest write was unconditional and always kept the
+  // pipeline occupied; counting what we queue is what makes that safe to lose.
   const p = redis.pipeline();
-  for (const [league, fields] of dirty) p.hset(k.summary(league), fields);
-  for (const c of closes) p.set(k.close(c.feedId), JSON.stringify(c), { ex: CLOSE_OPEN_TTL });
-  for (const o of opens) p.set(k.open(o.feedId), JSON.stringify(o), { ex: CLOSE_OPEN_TTL, nx: true });
+  let queued = 0;
+  for (const [league, fields] of dirty) { p.hset(k.summary(league), fields); queued += 1; }
+  for (const c of closes) { p.set(k.close(c.feedId), JSON.stringify(c), { ex: CLOSE_OPEN_TTL }); queued += 1; }
+  for (const o of opens) { p.set(k.open(o.feedId), JSON.stringify(o), { ex: CLOSE_OPEN_TTL, nx: true }); queued += 1; }
   // Finished games drop off the summary on the hourly full read (above).
   for (const league of cleaned) {
     const old = Object.values(summaries.get(league)!).filter((s) => s.startTime < now - SUMMARY_KEEP_AFTER_START_MS).map((s) => s.id);
-    if (old.length) p.hdel(k.summary(league), ...old);
+    if (old.length) { p.hdel(k.summary(league), ...old); queued += 1; }
   }
   const last: LastIngest = { at: now, source: payload.source, games: payload.games.length, stored: result.stored, rejected: result.rejected.length };
   const lastDue = !lastIngestWritten || lastIngestWritten.source !== payload.source || result.rejected.length > 0
     || now - lastIngestWritten.at >= LAST_INGEST_WRITE_MS || now < lastIngestWritten.at;
-  if (lastDue) p.set(k.lastIngest, JSON.stringify(last));
-  for (const r of result.rejected) p.lpush(k.rejected, JSON.stringify({ ...r, at: now }));
-  if (result.rejected.length) p.ltrim(k.rejected, 0, REJECTED_KEEP - 1);
-  await p.exec();
+  if (lastDue) { p.set(k.lastIngest, JSON.stringify(last)); queued += 1; }
+  for (const r of result.rejected) { p.lpush(k.rejected, JSON.stringify({ ...r, at: now })); queued += 1; }
+  if (result.rejected.length) { p.ltrim(k.rejected, 0, REJECTED_KEEP - 1); queued += 1; }
+  if (queued) await p.exec();
   if (lastDue) lastIngestWritten = { at: now, source: payload.source };
   for (const league of cleaned) lastCleanupAt.set(league, now);
   return result;

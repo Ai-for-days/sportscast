@@ -133,7 +133,13 @@ export class FakeRedis {
     const self = this;
     const p: any = new Proxy({}, {
       get(_t, prop: string) {
-        if (prop === 'exec') return async () => { const out = []; for (const q of queue) out.push(await q()); return out; };
+        // @upstash/redis refuses an empty pipeline instead of doing nothing;
+        // the fake let it pass, which is why WOW's no-op push shipped broken
+        // (2026-12-04). Faithful here, so a later empty exec() fails a test.
+        if (prop === 'exec') return async () => {
+          if (!queue.length) throw new Error('Pipeline is empty');
+          const out = []; for (const q of queue) out.push(await q()); return out;
+        };
         const fn = (self as any)[prop];
         if (typeof fn !== 'function') return undefined;
         return (...args: unknown[]) => { queue.push(() => fn.apply(self, args)); return p; };
